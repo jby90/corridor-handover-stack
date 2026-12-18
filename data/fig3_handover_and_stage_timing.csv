@@ -1,0 +1,4 @@
+arm,unseen_h20_fallback_total,h12_endpoint_screen_rejected_count,h12_no_verified_local_plan_count,bridge_h12_query_s,bridge_h20_query_s,upstream_planning_s,bridge_total_s,point_proj_hard_plus_soft_s,world_step_plus_glue_s,total_internal_elapsed_s
+point_proj,0,0,0,230.812697,0.000000,213.539447,230.985157,230.986913,156.868169,832.379687
+v3_ungated,6,3,3,218.687110,445.129950,309.523610,664.007501,253.570419,178.061927,1405.163457
+v3_b_exit_base,0,0,0,248.292578,0.000000,317.254242,248.473534,257.816613,171.382363,994.926751

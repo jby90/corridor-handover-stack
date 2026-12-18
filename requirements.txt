@@ -1,0 +1,6 @@
+numpy>=1.24
+scipy>=1.11
+torch>=2.1
+vmas==1.5.2
+osqp>=0.6.3
+clarabel>=0.6.0

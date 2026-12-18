@@ -1,0 +1,7081 @@
+{
+  "experiment": "asymmetric_offset_corridor_v1",
+  "asymmetric_geometry_parameters": {
+    "lateral_offset_abs_range_m": [
+      0.3,
+      0.42
+    ],
+    "longitudinal_offset_range_m": [
+      -0.08,
+      0.08
+    ],
+    "skew_angle_abs_range_deg": [
+      6.0,
+      12.0
+    ]
+  },
+  "paired_geometry_and_fault_tapes_exact_across_all_5_arms": {
+    "a0": true,
+    "a1": true,
+    "a2": true,
+    "a3": true
+  },
+  "aggregate_24_asymmetric_scenes": {
+    "pd_cbf_only": {
+      "completed_24": 12,
+      "safe_completed_24": 8,
+      "stage_A_completed_24": 24,
+      "stage_B_completed_24": 12,
+      "mean_A_completed": 79.3333,
+      "mean_B_completed": 383.9167,
+      "mean_C_completed_only": 463.9167,
+      "mean_C_capped": 531.9583,
+      "median_C_capped": 598.5,
+      "capped_C_frames": [
+        600,
+        600,
+        389,
+        600,
+        594,
+        414,
+        600,
+        600,
+        528,
+        417,
+        600,
+        348,
+        600,
+        600,
+        379,
+        600,
+        597,
+        395,
+        583,
+        600,
+        391,
+        600,
+        532,
+        600
+      ],
+      "active_contact_episodes": 7,
+      "active_contact_frames": 248,
+      "all600_contact_episodes": 7,
+      "all600_contact_frames": 248,
+      "active_overlap_episodes": 6,
+      "active_overlap_frames": 258,
+      "all600_overlap_episodes": 6,
+      "all600_overlap_frames": 258,
+      "min_literal_gap_mm": -4.2144,
+      "scenes_below_8mm": 11,
+      "min_literal_gap_mm_per_scene": [
+        11.973563969469915,
+        8.144959637346682,
+        1.935818328847233,
+        13.68927588562538,
+        13.116836275228415,
+        -0.7186845806579911,
+        -2.3793731125329733,
+        6.1139885165417684,
+        9.104530011449647,
+        1.8564970936747194,
+        8.90456296404446,
+        10.287380494629655,
+        -1.6302950919265813,
+        10.85333057804902,
+        -3.086261609290708,
+        6.8829970189351055,
+        -2.507473274857536,
+        16.154083754828243,
+        10.6202898953556,
+        9.035229831944658,
+        -4.21441072452236,
+        7.534351793830635,
+        16.561343914924475,
+        11.286787825356914
+      ],
+      "entrance_occ_frames": 1347,
+      "bridge_attempted_24": 0,
+      "direct_stageB_without_bridge_24": 12,
+      "bridge_h12_accepted_24": 0,
+      "bridge_h12_reject_reasons": {},
+      "bridge_h20_triggered_24": 0,
+      "bridge_h20_accepted_24": 0,
+      "bridge_both_failed_24": 0,
+      "bridge_plan_exhausted_frames": 0,
+      "bridge_query_ferr_mean": null,
+      "per_batch_h12_acc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_batch_h20_trig": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_batch_h20_acc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_batch_both_fail": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "hard_osqp_calls": 0,
+      "hard_osqp_iters": 0,
+      "soft_lp_calls": 0,
+      "soft_osqp_calls": 0,
+      "soft_osqp_iters": 0,
+      "total_osqp_calls": 0,
+      "total_osqp_iters": 0,
+      "upstream_planning_seconds": 12.0757,
+      "bridge_wall_seconds": 0.0609,
+      "bridge_h12_query_seconds": 0.0,
+      "bridge_h20_query_seconds": 0.0,
+      "qp_wall_seconds": 1.3278,
+      "world_step_seconds": 16.9719,
+      "residual_glue_seconds": 131.4295,
+      "elapsed_seconds": 161.8659
+    },
+    "pd_point_proj": {
+      "completed_24": 11,
+      "safe_completed_24": 11,
+      "stage_A_completed_24": 24,
+      "stage_B_completed_24": 12,
+      "mean_A_completed": 86.75,
+      "mean_B_completed": 397.4167,
+      "mean_C_completed_only": 463.3636,
+      "mean_C_capped": 537.375,
+      "median_C_capped": 600.0,
+      "capped_C_frames": [
+        600,
+        600,
+        388,
+        600,
+        590,
+        553,
+        600,
+        600,
+        529,
+        405,
+        600,
+        348,
+        600,
+        600,
+        379,
+        600,
+        600,
+        395,
+        583,
+        600,
+        395,
+        600,
+        532,
+        600
+      ],
+      "active_contact_episodes": 0,
+      "active_contact_frames": 0,
+      "all600_contact_episodes": 0,
+      "all600_contact_frames": 0,
+      "active_overlap_episodes": 0,
+      "active_overlap_frames": 0,
+      "all600_overlap_episodes": 0,
+      "all600_overlap_frames": 0,
+      "min_literal_gap_mm": 4.6442,
+      "scenes_below_8mm": 10,
+      "min_literal_gap_mm_per_scene": [
+        12.037374016594244,
+        10.06985477989869,
+        5.307944793436381,
+        13.566653736959367,
+        13.116241556278274,
+        5.647323929328929,
+        7.90544573327287,
+        9.469031838179085,
+        5.152716406220891,
+        7.999992606932905,
+        8.355223331700218,
+        10.067918700509965,
+        6.640584943952366,
+        10.85321782361634,
+        7.849223799164834,
+        10.437290481547345,
+        4.644186466504053,
+        16.03114344037346,
+        10.620756912676027,
+        9.99730646439051,
+        7.967924534669324,
+        7.944184856664426,
+        16.575461507484373,
+        11.286567851082452
+      ],
+      "entrance_occ_frames": 1361,
+      "bridge_attempted_24": 0,
+      "direct_stageB_without_bridge_24": 12,
+      "bridge_h12_accepted_24": 0,
+      "bridge_h12_reject_reasons": {},
+      "bridge_h20_triggered_24": 0,
+      "bridge_h20_accepted_24": 0,
+      "bridge_both_failed_24": 0,
+      "bridge_plan_exhausted_frames": 0,
+      "bridge_query_ferr_mean": null,
+      "per_batch_h12_acc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_batch_h20_trig": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_batch_h20_acc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_batch_both_fail": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "hard_osqp_calls": 2219,
+      "hard_osqp_iters": 1191750,
+      "soft_lp_calls": 97,
+      "soft_osqp_calls": 97,
+      "soft_osqp_iters": 113400,
+      "total_osqp_calls": 2316,
+      "total_osqp_iters": 1305150,
+      "upstream_planning_seconds": 11.8996,
+      "bridge_wall_seconds": 0.061,
+      "bridge_h12_query_seconds": 0.0,
+      "bridge_h20_query_seconds": 0.0,
+      "qp_wall_seconds": 135.5356,
+      "world_step_seconds": 17.0724,
+      "residual_glue_seconds": 129.8335,
+      "elapsed_seconds": 294.4023
+    },
+    "point_proj_serial_gpu0": {
+      "completed_24": 19,
+      "safe_completed_24": 19,
+      "stage_A_completed_24": 24,
+      "stage_B_completed_24": 20,
+      "mean_A_completed": 59.7083,
+      "mean_B_completed": 292.9,
+      "mean_C_completed_only": 345.5263,
+      "mean_C_capped": 398.5417,
+      "median_C_capped": 369.0,
+      "capped_C_frames": [
+        499,
+        385,
+        296,
+        600,
+        325,
+        279,
+        379,
+        380,
+        299,
+        335,
+        382,
+        297,
+        600,
+        362,
+        293,
+        376,
+        331,
+        304,
+        362,
+        600,
+        297,
+        600,
+        384,
+        600
+      ],
+      "active_contact_episodes": 0,
+      "active_contact_frames": 0,
+      "all600_contact_episodes": 0,
+      "all600_contact_frames": 0,
+      "active_overlap_episodes": 0,
+      "active_overlap_frames": 0,
+      "all600_overlap_episodes": 0,
+      "all600_overlap_frames": 0,
+      "min_literal_gap_mm": 1.3316,
+      "scenes_below_8mm": 9,
+      "min_literal_gap_mm_per_scene": [
+        9.910797189457949,
+        7.515302554291864,
+        5.957670393103021,
+        8.497076633988993,
+        8.21029093875081,
+        5.677059043638688,
+        12.874027298459156,
+        11.203100492456597,
+        13.306979616301797,
+        9.181748455334427,
+        7.78240567300334,
+        7.332869732389058,
+        3.2453556658952607,
+        11.014367867648339,
+        9.049857312025205,
+        7.904420727537664,
+        11.112563534902781,
+        12.35172106368232,
+        11.206843395833943,
+        11.382216380414146,
+        7.825683742845979,
+        8.451183175578942,
+        1.3316466650657444,
+        13.066818036350124
+      ],
+      "entrance_occ_frames": 4567,
+      "bridge_attempted_24": 16,
+      "direct_stageB_without_bridge_24": 4,
+      "bridge_h12_accepted_24": 14,
+      "bridge_h12_reject_reasons": {
+        "free_endpoint_relaxation_excludes_capture": 2
+      },
+      "bridge_h20_triggered_24": 2,
+      "bridge_h20_accepted_24": 2,
+      "bridge_both_failed_24": 0,
+      "bridge_plan_exhausted_frames": 1,
+      "bridge_query_ferr_mean": 0.248,
+      "per_batch_h12_acc": [
+        3,
+        4,
+        4,
+        3
+      ],
+      "per_batch_h20_trig": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "per_batch_h20_acc": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "per_batch_both_fail": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "hard_osqp_calls": 9492,
+      "hard_osqp_iters": 3564250,
+      "soft_lp_calls": 294,
+      "soft_osqp_calls": 294,
+      "soft_osqp_iters": 987725,
+      "total_osqp_calls": 9786,
+      "total_osqp_iters": 4551975,
+      "upstream_planning_seconds": 40.4228,
+      "bridge_wall_seconds": 268.48,
+      "bridge_h12_query_seconds": 137.0605,
+      "bridge_h20_query_seconds": 131.2475,
+      "qp_wall_seconds": 506.4638,
+      "world_step_seconds": 41.096,
+      "residual_glue_seconds": 930.0303,
+      "elapsed_seconds": 1786.4929
+    },
+    "v3_ungated_serial_gpu0": {
+      "completed_24": 24,
+      "safe_completed_24": 24,
+      "stage_A_completed_24": 24,
+      "stage_B_completed_24": 24,
+      "mean_A_completed": 56.875,
+      "mean_B_completed": 233.0833,
+      "mean_C_completed_only": 304.7917,
+      "mean_C_capped": 304.7917,
+      "median_C_capped": 301.5,
+      "capped_C_frames": [
+        331,
+        298,
+        299,
+        320,
+        311,
+        279,
+        299,
+        288,
+        285,
+        312,
+        306,
+        291,
+        348,
+        306,
+        282,
+        298,
+        299,
+        304,
+        312,
+        327,
+        289,
+        320,
+        298,
+        313
+      ],
+      "active_contact_episodes": 0,
+      "active_contact_frames": 0,
+      "all600_contact_episodes": 0,
+      "all600_contact_frames": 0,
+      "active_overlap_episodes": 0,
+      "active_overlap_frames": 0,
+      "all600_overlap_episodes": 0,
+      "all600_overlap_frames": 0,
+      "min_literal_gap_mm": 3.3173,
+      "scenes_below_8mm": 8,
+      "min_literal_gap_mm_per_scene": [
+        9.281222355184166,
+        7.839326677668873,
+        5.529390362650682,
+        7.561230380839418,
+        9.964880594147768,
+        3.9594503061388675,
+        12.551200339226353,
+        8.151259599650295,
+        8.373881903089437,
+        11.565175854123922,
+        9.380487238747737,
+        4.789547262242122,
+        3.317268315641664,
+        11.129283552130525,
+        8.808465070963056,
+        9.07332960556731,
+        9.821603716882704,
+        10.029126852729163,
+        13.116748466615618,
+        7.989761826649177,
+        9.830346584749627,
+        3.402529634034701,
+        14.054669010163028,
+        14.42662952970894
+      ],
+      "entrance_occ_frames": 983,
+      "bridge_attempted_24": 19,
+      "direct_stageB_without_bridge_24": 5,
+      "bridge_h12_accepted_24": 19,
+      "bridge_h12_reject_reasons": {},
+      "bridge_h20_triggered_24": 0,
+      "bridge_h20_accepted_24": 0,
+      "bridge_both_failed_24": 0,
+      "bridge_plan_exhausted_frames": 2,
+      "bridge_query_ferr_mean": 0.2501,
+      "per_batch_h12_acc": [
+        5,
+        6,
+        4,
+        4
+      ],
+      "per_batch_h20_trig": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_batch_h20_acc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_batch_both_fail": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "hard_osqp_calls": 5031,
+      "hard_osqp_iters": 2271825,
+      "soft_lp_calls": 337,
+      "soft_osqp_calls": 337,
+      "soft_osqp_iters": 433600,
+      "total_osqp_calls": 5368,
+      "total_osqp_iters": 2705425,
+      "upstream_planning_seconds": 105.697,
+      "bridge_wall_seconds": 178.3761,
+      "bridge_h12_query_seconds": 178.2108,
+      "bridge_h20_query_seconds": 0.0,
+      "qp_wall_seconds": 271.1548,
+      "world_step_seconds": 16.5664,
+      "residual_glue_seconds": 323.2541,
+      "elapsed_seconds": 895.0484
+    },
+    "v3_b_exit_base_serial_gpu0": {
+      "completed_24": 24,
+      "safe_completed_24": 24,
+      "stage_A_completed_24": 24,
+      "stage_B_completed_24": 24,
+      "mean_A_completed": 56.875,
+      "mean_B_completed": 262.5833,
+      "mean_C_completed_only": 328.7083,
+      "mean_C_capped": 328.7083,
+      "median_C_capped": 333.0,
+      "capped_C_frames": [
+        378,
+        336,
+        300,
+        381,
+        284,
+        279,
+        341,
+        333,
+        284,
+        355,
+        349,
+        292,
+        379,
+        343,
+        286,
+        333,
+        300,
+        305,
+        321,
+        379,
+        291,
+        385,
+        303,
+        352
+      ],
+      "active_contact_episodes": 0,
+      "active_contact_frames": 0,
+      "all600_contact_episodes": 0,
+      "all600_contact_frames": 0,
+      "active_overlap_episodes": 0,
+      "active_overlap_frames": 0,
+      "all600_overlap_episodes": 0,
+      "all600_overlap_frames": 0,
+      "min_literal_gap_mm": 3.3173,
+      "scenes_below_8mm": 7,
+      "min_literal_gap_mm_per_scene": [
+        8.86712614278229,
+        7.839326677668873,
+        4.184218460545786,
+        10.796341408991953,
+        12.485684172118011,
+        3.9594503061388675,
+        11.830918214846802,
+        8.151259599650295,
+        9.205122923039932,
+        11.73617838929189,
+        7.7142101648739745,
+        9.100737487053506,
+        3.317268315641664,
+        8.724141819072633,
+        7.7863854051104795,
+        11.536593173623489,
+        9.821795162218622,
+        11.416314927515936,
+        7.7088737290842975,
+        10.243995661919609,
+        8.355936762462878,
+        10.387043630490616,
+        14.054768965808067,
+        14.107929134571096
+      ],
+      "entrance_occ_frames": 1040,
+      "bridge_attempted_24": 12,
+      "direct_stageB_without_bridge_24": 12,
+      "bridge_h12_accepted_24": 12,
+      "bridge_h12_reject_reasons": {},
+      "bridge_h20_triggered_24": 0,
+      "bridge_h20_accepted_24": 0,
+      "bridge_both_failed_24": 0,
+      "bridge_plan_exhausted_frames": 1,
+      "bridge_query_ferr_mean": 0.2551,
+      "per_batch_h12_acc": [
+        3,
+        4,
+        3,
+        2
+      ],
+      "per_batch_h20_trig": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_batch_h20_acc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_batch_both_fail": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "hard_osqp_calls": 5598,
+      "hard_osqp_iters": 2411200,
+      "soft_lp_calls": 290,
+      "soft_osqp_calls": 290,
+      "soft_osqp_iters": 395425,
+      "total_osqp_calls": 5888,
+      "total_osqp_iters": 2806625,
+      "upstream_planning_seconds": 183.9902,
+      "bridge_wall_seconds": 113.2316,
+      "bridge_h12_query_seconds": 113.075,
+      "bridge_h20_query_seconds": 0.0,
+      "qp_wall_seconds": 299.2023,
+      "world_step_seconds": 21.4192,
+      "residual_glue_seconds": 324.4142,
+      "elapsed_seconds": 942.2574
+    }
+  },
+  "paired_comparisons": {
+    "gate_vs_pd_cbf_only": {
+      "diffs": [
+        -222,
+        -264,
+        -89,
+        -219,
+        -310,
+        -135,
+        -259,
+        -267,
+        -244,
+        -62,
+        -251,
+        -56,
+        -221,
+        -257,
+        -93,
+        -267,
+        -297,
+        -90,
+        -262,
+        -221,
+        -100,
+        -215,
+        -229,
+        -248
+      ],
+      "net_steps": -4878,
+      "mean_diff": -203.25,
+      "median_diff": -225.5,
+      "fewer_tie_more": [
+        24,
+        0,
+        0
+      ],
+      "largest_gain_scene_idx": 4,
+      "largest_gain_steps": -310,
+      "loo_23_mean": -198.6087,
+      "loo_23_median": -222.0
+    },
+    "gate_vs_pd_point_proj": {
+      "diffs": [
+        -222,
+        -264,
+        -88,
+        -219,
+        -306,
+        -274,
+        -259,
+        -267,
+        -245,
+        -50,
+        -251,
+        -56,
+        -221,
+        -257,
+        -93,
+        -267,
+        -300,
+        -90,
+        -262,
+        -221,
+        -104,
+        -215,
+        -229,
+        -248
+      ],
+      "net_steps": -5008,
+      "mean_diff": -208.6667,
+      "median_diff": -237.0,
+      "fewer_tie_more": [
+        24,
+        0,
+        0
+      ],
+      "largest_gain_scene_idx": 4,
+      "largest_gain_steps": -306,
+      "loo_23_mean": -204.4348,
+      "loo_23_median": -229.0
+    },
+    "gate_vs_point_proj_serial_gpu0": {
+      "diffs": [
+        -121,
+        -49,
+        4,
+        -219,
+        -41,
+        0,
+        -38,
+        -47,
+        -15,
+        20,
+        -33,
+        -5,
+        -221,
+        -19,
+        -7,
+        -43,
+        -31,
+        1,
+        -41,
+        -221,
+        -6,
+        -215,
+        -81,
+        -248
+      ],
+      "net_steps": -1676,
+      "mean_diff": -69.8333,
+      "median_diff": -39.5,
+      "fewer_tie_more": [
+        20,
+        1,
+        3
+      ],
+      "largest_gain_scene_idx": 23,
+      "largest_gain_steps": -248,
+      "loo_23_mean": -62.087,
+      "loo_23_median": -38.0
+    },
+    "gate_vs_v3_ungated_serial_gpu0": {
+      "diffs": [
+        47,
+        38,
+        1,
+        61,
+        -27,
+        0,
+        42,
+        45,
+        -1,
+        43,
+        43,
+        1,
+        31,
+        37,
+        4,
+        35,
+        1,
+        1,
+        9,
+        52,
+        2,
+        65,
+        5,
+        39
+      ],
+      "net_steps": 574,
+      "mean_diff": 23.9167,
+      "median_diff": 33.0,
+      "fewer_tie_more": [
+        2,
+        1,
+        21
+      ],
+      "largest_gain_scene_idx": 4,
+      "largest_gain_steps": -27,
+      "loo_23_mean": 26.1304,
+      "loo_23_median": 35.0
+    },
+    "ung_vs_pp": {
+      "diffs": [
+        -168,
+        -87,
+        3,
+        -280,
+        -14,
+        0,
+        -80,
+        -92,
+        -14,
+        -23,
+        -76,
+        -6,
+        -252,
+        -56,
+        -11,
+        -78,
+        -32,
+        0,
+        -50,
+        -273,
+        -8,
+        -280,
+        -86,
+        -287
+      ],
+      "net_steps": -2250,
+      "mean_diff": -93.75,
+      "median_diff": -66.0,
+      "fewer_tie_more": [
+        21,
+        2,
+        1
+      ],
+      "largest_gain_scene_idx": 23,
+      "largest_gain_steps": -287,
+      "loo_23_mean": -85.3478,
+      "loo_23_median": -56.0
+    }
+  },
+  "gap_wider_tie_narrower_gate_vs_pp_001mm": [
+    11,
+    0,
+    13
+  ],
+  "gap_wider_tie_narrower_gate_vs_ung_001mm": [
+    9,
+    6,
+    9
+  ],
+  "per_batch": {
+    "a0": {
+      "pd_cbf_only": {
+        "arm_mode": "pd_cbf_only",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "b77794e92f207efd15317be971fda26ca36a7adfb654da88f29ca40ec67fceea",
+        "fault_sha256": "3dbe5f49f75d2b364e110a6207822e4bf25bd4a30ab915908fccb210d540a89e",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              -0.06660863757133484,
+              0.048072680830955505
+            ],
+            [
+              0.04871498793363571,
+              -0.03402342647314072
+            ],
+            [
+              -0.061674535274505615,
+              -0.06239188462495804
+            ],
+            [
+              -0.012738630175590515,
+              0.06078271567821503
+            ],
+            [
+              0.0511629655957222,
+              -0.12127606570720673
+            ],
+            [
+              -0.026366867125034332,
+              0.10527032613754272
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9943360686302185,
+              0.10628185421228409
+            ],
+            [
+              0.9643809199333191,
+              -0.2645174562931061
+            ],
+            [
+              0.9481160044670105,
+              0.3179245889186859
+            ],
+            [
+              0.9682310819625854,
+              -0.25005707144737244
+            ],
+            [
+              0.9668410420417786,
+              -0.25537899136543274
+            ],
+            [
+              0.9683399200439453,
+              0.24963542819023132
+            ]
+          ],
+          "b_perp_m": [
+            0.3920150101184845,
+            0.3330189287662506,
+            0.36135023832321167,
+            -0.4038620591163635,
+            0.3300129771232605,
+            0.37651771306991577
+          ],
+          "b_par_m": [
+            -0.04118737205862999,
+            -0.07422508299350739,
+            0.031306810677051544,
+            0.06596732139587402,
+            0.04260069131851196,
+            -0.00032020360231399536
+          ],
+          "beta_0_deg": [
+            11.661499977111816,
+            8.151789665222168,
+            -9.685104370117188,
+            -10.771187782287598,
+            -10.158319473266602,
+            -6.822558403015137
+          ]
+        },
+        "completed_count": 3,
+        "safe_completed_count": 2,
+        "completed_per_ep": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "safe_completed_per_ep": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "stage_A_steps": [
+          70,
+          57,
+          79,
+          72,
+          82,
+          101
+        ],
+        "stage_B_steps": [
+          null,
+          null,
+          304,
+          null,
+          517,
+          335
+        ],
+        "stage_C_uncapped": [
+          null,
+          null,
+          389,
+          null,
+          594,
+          414
+        ],
+        "capped_C_steps": [
+          600,
+          600,
+          389,
+          600,
+          594,
+          414
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "min_literal_gap_mm_per_ep": [
+          11.973563969469915,
+          8.144959637346682,
+          1.935818328847233,
+          13.68927588562538,
+          13.116836275228415,
+          -0.7186845806579911
+        ],
+        "ent_frames_per_ep": [
+          66,
+          35,
+          7,
+          98,
+          57,
+          23
+        ],
+        "bridge_attempted_count": 0,
+        "direct_stageB_without_bridge_count": 3,
+        "bridge_h12_accepted_count": 0,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 0,
+        "bridge_query_ferrs": [],
+        "bridge_per_ep": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "hard_osqp_calls": 0,
+        "hard_osqp_iters": 0,
+        "soft_lp_calls": 0,
+        "soft_osqp_calls": 0,
+        "soft_osqp_iters": 0,
+        "total_osqp_calls": 0,
+        "total_osqp_iters": 0,
+        "upstream_planning_seconds": 3.0190142021747306,
+        "bridge_wall_seconds": 0.015621198806911707,
+        "bridge_h12_query_seconds": 0.0,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 0.34047270147129893,
+        "world_step_seconds": 4.42746279889252,
+        "residual_glue_seconds": 33.423806498758495,
+        "elapsed_seconds": 41.22637740010396
+      },
+      "pd_point_proj": {
+        "arm_mode": "pd_point_proj",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "b77794e92f207efd15317be971fda26ca36a7adfb654da88f29ca40ec67fceea",
+        "fault_sha256": "3dbe5f49f75d2b364e110a6207822e4bf25bd4a30ab915908fccb210d540a89e",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              -0.06660863757133484,
+              0.048072680830955505
+            ],
+            [
+              0.04871498793363571,
+              -0.03402342647314072
+            ],
+            [
+              -0.061674535274505615,
+              -0.06239188462495804
+            ],
+            [
+              -0.012738630175590515,
+              0.06078271567821503
+            ],
+            [
+              0.0511629655957222,
+              -0.12127606570720673
+            ],
+            [
+              -0.026366867125034332,
+              0.10527032613754272
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9943360686302185,
+              0.10628185421228409
+            ],
+            [
+              0.9643809199333191,
+              -0.2645174562931061
+            ],
+            [
+              0.9481160044670105,
+              0.3179245889186859
+            ],
+            [
+              0.9682310819625854,
+              -0.25005707144737244
+            ],
+            [
+              0.9668410420417786,
+              -0.25537899136543274
+            ],
+            [
+              0.9683399200439453,
+              0.24963542819023132
+            ]
+          ],
+          "b_perp_m": [
+            0.3920150101184845,
+            0.3330189287662506,
+            0.36135023832321167,
+            -0.4038620591163635,
+            0.3300129771232605,
+            0.37651771306991577
+          ],
+          "b_par_m": [
+            -0.04118737205862999,
+            -0.07422508299350739,
+            0.031306810677051544,
+            0.06596732139587402,
+            0.04260069131851196,
+            -0.00032020360231399536
+          ],
+          "beta_0_deg": [
+            11.661499977111816,
+            8.151789665222168,
+            -9.685104370117188,
+            -10.771187782287598,
+            -10.158319473266602,
+            -6.822558403015137
+          ]
+        },
+        "completed_count": 3,
+        "safe_completed_count": 3,
+        "completed_per_ep": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "safe_completed_per_ep": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "stage_A_steps": [
+          70,
+          57,
+          77,
+          72,
+          82,
+          272
+        ],
+        "stage_B_steps": [
+          null,
+          null,
+          303,
+          null,
+          512,
+          473
+        ],
+        "stage_C_uncapped": [
+          null,
+          null,
+          388,
+          null,
+          590,
+          553
+        ],
+        "capped_C_steps": [
+          600,
+          600,
+          388,
+          600,
+          590,
+          553
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          12.037374016594244,
+          10.06985477989869,
+          5.307944793436381,
+          13.566653736959367,
+          13.116241556278274,
+          5.647323929328929
+        ],
+        "ent_frames_per_ep": [
+          66,
+          35,
+          6,
+          99,
+          57,
+          8
+        ],
+        "bridge_attempted_count": 0,
+        "direct_stageB_without_bridge_count": 3,
+        "bridge_h12_accepted_count": 0,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 0,
+        "bridge_query_ferrs": [],
+        "bridge_per_ep": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "hard_osqp_calls": 271,
+        "hard_osqp_iters": 106325,
+        "soft_lp_calls": 5,
+        "soft_osqp_calls": 5,
+        "soft_osqp_iters": 20550,
+        "total_osqp_calls": 276,
+        "total_osqp_iters": 126875,
+        "upstream_planning_seconds": 2.896649804431945,
+        "bridge_wall_seconds": 0.015103498240932822,
+        "bridge_h12_query_seconds": 0.0,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 17.06838190194685,
+        "world_step_seconds": 4.1056469992036,
+        "residual_glue_seconds": 31.909381096134894,
+        "elapsed_seconds": 55.99516329995822
+      },
+      "point_proj_serial_gpu0": {
+        "arm_mode": "point_proj_serial_gpu0",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "b77794e92f207efd15317be971fda26ca36a7adfb654da88f29ca40ec67fceea",
+        "fault_sha256": "3dbe5f49f75d2b364e110a6207822e4bf25bd4a30ab915908fccb210d540a89e",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              -0.06660863757133484,
+              0.048072680830955505
+            ],
+            [
+              0.04871498793363571,
+              -0.03402342647314072
+            ],
+            [
+              -0.061674535274505615,
+              -0.06239188462495804
+            ],
+            [
+              -0.012738630175590515,
+              0.06078271567821503
+            ],
+            [
+              0.0511629655957222,
+              -0.12127606570720673
+            ],
+            [
+              -0.026366867125034332,
+              0.10527032613754272
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9943360686302185,
+              0.10628185421228409
+            ],
+            [
+              0.9643809199333191,
+              -0.2645174562931061
+            ],
+            [
+              0.9481160044670105,
+              0.3179245889186859
+            ],
+            [
+              0.9682310819625854,
+              -0.25005707144737244
+            ],
+            [
+              0.9668410420417786,
+              -0.25537899136543274
+            ],
+            [
+              0.9683399200439453,
+              0.24963542819023132
+            ]
+          ],
+          "b_perp_m": [
+            0.3920150101184845,
+            0.3330189287662506,
+            0.36135023832321167,
+            -0.4038620591163635,
+            0.3300129771232605,
+            0.37651771306991577
+          ],
+          "b_par_m": [
+            -0.04118737205862999,
+            -0.07422508299350739,
+            0.031306810677051544,
+            0.06596732139587402,
+            0.04260069131851196,
+            -0.00032020360231399536
+          ],
+          "beta_0_deg": [
+            11.661499977111816,
+            8.151789665222168,
+            -9.685104370117188,
+            -10.771187782287598,
+            -10.158319473266602,
+            -6.822558403015137
+          ]
+        },
+        "completed_count": 5,
+        "safe_completed_count": 5,
+        "completed_per_ep": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "safe_completed_per_ep": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "stage_A_steps": [
+          57,
+          48,
+          69,
+          59,
+          65,
+          57
+        ],
+        "stage_B_steps": [
+          454,
+          322,
+          216,
+          null,
+          257,
+          213
+        ],
+        "stage_C_uncapped": [
+          499,
+          385,
+          296,
+          null,
+          325,
+          279
+        ],
+        "capped_C_steps": [
+          499,
+          385,
+          296,
+          600,
+          325,
+          279
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          9.910797189457949,
+          7.515302554291864,
+          5.957670393103021,
+          8.497076633988993,
+          8.21029093875081,
+          5.677059043638688
+        ],
+        "ent_frames_per_ep": [
+          340,
+          110,
+          32,
+          526,
+          93,
+          12
+        ],
+        "bridge_attempted_count": 4,
+        "direct_stageB_without_bridge_count": 1,
+        "bridge_h12_accepted_count": 3,
+        "bridge_h12_reject_reasons": {
+          "free_endpoint_relaxation_excludes_capture": 1
+        },
+        "bridge_h20_triggered_count": 1,
+        "bridge_h20_accepted_count": 1,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 0,
+        "bridge_query_ferrs": [
+          0.35643401741981506,
+          0.3079773783683777,
+          0.1916264146566391,
+          0.24011626839637756
+        ],
+        "bridge_per_ep": [
+          {
+            "attempted": true,
+            "entry_root_frame": 434,
+            "public_center_distance": 0.15728068351745605,
+            "query_ferr": 0.35643401741981506,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 20,
+            "h12_reason": "free_endpoint_relaxation_excludes_capture",
+            "h12_lower_bound": 0.18300136492499255,
+            "h12_seconds": 0.12581570004113019,
+            "h20_triggered": true,
+            "h20_reason": "accepted_nominal_only",
+            "h20_seconds": 72.28478580003139,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 206,
+            "public_center_distance": 0.1573142260313034,
+            "query_ferr": 0.3079773783683777,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.11420244529287736,
+            "h12_seconds": 13.323409000062384,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 251,
+            "public_center_distance": 0.14655627310276031,
+            "query_ferr": 0.1916264146566391,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.015631391295891348,
+            "h12_seconds": 10.85568209993653,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 201,
+            "public_center_distance": 0.159373477101326,
+            "query_ferr": 0.24011626839637756,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.10365470454461043,
+            "h12_seconds": 11.218636600067839,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          }
+        ],
+        "hard_osqp_calls": 2250,
+        "hard_osqp_iters": 748825,
+        "soft_lp_calls": 78,
+        "soft_osqp_calls": 78,
+        "soft_osqp_iters": 207950,
+        "total_osqp_calls": 2328,
+        "total_osqp_iters": 956775,
+        "upstream_planning_seconds": 0.0,
+        "bridge_wall_seconds": 107.85865779977757,
+        "bridge_h12_query_seconds": 35.52354340010788,
+        "bridge_h20_query_seconds": 72.28478580003139,
+        "qp_wall_seconds": 142.45490380201954,
+        "world_step_seconds": 12.588729797746055,
+        "residual_glue_seconds": 334.506263400428,
+        "elapsed_seconds": 597.4085547999712
+      },
+      "v3_ungated_serial_gpu0": {
+        "arm_mode": "v3_ungated_serial_gpu0",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "b77794e92f207efd15317be971fda26ca36a7adfb654da88f29ca40ec67fceea",
+        "fault_sha256": "3dbe5f49f75d2b364e110a6207822e4bf25bd4a30ab915908fccb210d540a89e",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              -0.06660863757133484,
+              0.048072680830955505
+            ],
+            [
+              0.04871498793363571,
+              -0.03402342647314072
+            ],
+            [
+              -0.061674535274505615,
+              -0.06239188462495804
+            ],
+            [
+              -0.012738630175590515,
+              0.06078271567821503
+            ],
+            [
+              0.0511629655957222,
+              -0.12127606570720673
+            ],
+            [
+              -0.026366867125034332,
+              0.10527032613754272
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9943360686302185,
+              0.10628185421228409
+            ],
+            [
+              0.9643809199333191,
+              -0.2645174562931061
+            ],
+            [
+              0.9481160044670105,
+              0.3179245889186859
+            ],
+            [
+              0.9682310819625854,
+              -0.25005707144737244
+            ],
+            [
+              0.9668410420417786,
+              -0.25537899136543274
+            ],
+            [
+              0.9683399200439453,
+              0.24963542819023132
+            ]
+          ],
+          "b_perp_m": [
+            0.3920150101184845,
+            0.3330189287662506,
+            0.36135023832321167,
+            -0.4038620591163635,
+            0.3300129771232605,
+            0.37651771306991577
+          ],
+          "b_par_m": [
+            -0.04118737205862999,
+            -0.07422508299350739,
+            0.031306810677051544,
+            0.06596732139587402,
+            0.04260069131851196,
+            -0.00032020360231399536
+          ],
+          "beta_0_deg": [
+            11.661499977111816,
+            8.151789665222168,
+            -9.685104370117188,
+            -10.771187782287598,
+            -10.158319473266602,
+            -6.822558403015137
+          ]
+        },
+        "completed_count": 6,
+        "safe_completed_count": 6,
+        "completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "safe_completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stage_A_steps": [
+          53,
+          46,
+          63,
+          56,
+          62,
+          53
+        ],
+        "stage_B_steps": [
+          253,
+          233,
+          220,
+          257,
+          234,
+          211
+        ],
+        "stage_C_uncapped": [
+          331,
+          298,
+          299,
+          320,
+          311,
+          279
+        ],
+        "capped_C_steps": [
+          331,
+          298,
+          299,
+          320,
+          311,
+          279
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          9.281222355184166,
+          7.839326677668873,
+          5.529390362650682,
+          7.561230380839418,
+          9.964880594147768,
+          3.9594503061388675
+        ],
+        "ent_frames_per_ep": [
+          61,
+          34,
+          38,
+          64,
+          55,
+          9
+        ],
+        "bridge_attempted_count": 5,
+        "direct_stageB_without_bridge_count": 1,
+        "bridge_h12_accepted_count": 5,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 1,
+        "bridge_query_ferrs": [
+          0.15369419753551483,
+          0.22899718582630157,
+          0.3342784643173218,
+          0.323036253452301,
+          0.2606593072414398
+        ],
+        "bridge_per_ep": [
+          {
+            "attempted": true,
+            "entry_root_frame": 252,
+            "public_center_distance": 0.15867936611175537,
+            "query_ferr": 0.15369419753551483,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.02127605762738921,
+            "h12_seconds": 9.607850900036283,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 224,
+            "public_center_distance": 0.15649916231632233,
+            "query_ferr": 0.22899718582630157,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.0030932040604749415,
+            "h12_seconds": 9.968467900063843,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 208,
+            "public_center_distance": 0.1584765762090683,
+            "query_ferr": 0.3342784643173218,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.15226291355007715,
+            "h12_seconds": 9.83340300002601,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 222,
+            "public_center_distance": 0.15910561382770538,
+            "query_ferr": 0.323036253452301,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.1354430968719426,
+            "h12_seconds": 9.49020300002303,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 198,
+            "public_center_distance": 0.15685473382472992,
+            "query_ferr": 0.2606593072414398,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.12210710874737088,
+            "h12_seconds": 9.920791300013661,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "plan_exhausted"
+            ]
+          }
+        ],
+        "hard_osqp_calls": 1220,
+        "hard_osqp_iters": 550650,
+        "soft_lp_calls": 84,
+        "soft_osqp_calls": 84,
+        "soft_osqp_iters": 128950,
+        "total_osqp_calls": 1304,
+        "total_osqp_iters": 679600,
+        "upstream_planning_seconds": 22.577925898716785,
+        "bridge_wall_seconds": 48.86451749992557,
+        "bridge_h12_query_seconds": 48.82071610016283,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 68.95883660484105,
+        "world_step_seconds": 3.980469098663889,
+        "residual_glue_seconds": 84.76409589790273,
+        "elapsed_seconds": 229.14584500005003
+      },
+      "v3_b_exit_base_serial_gpu0": {
+        "arm_mode": "v3_b_exit_base_serial_gpu0",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "b77794e92f207efd15317be971fda26ca36a7adfb654da88f29ca40ec67fceea",
+        "fault_sha256": "3dbe5f49f75d2b364e110a6207822e4bf25bd4a30ab915908fccb210d540a89e",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              -0.06660863757133484,
+              0.048072680830955505
+            ],
+            [
+              0.04871498793363571,
+              -0.03402342647314072
+            ],
+            [
+              -0.061674535274505615,
+              -0.06239188462495804
+            ],
+            [
+              -0.012738630175590515,
+              0.06078271567821503
+            ],
+            [
+              0.0511629655957222,
+              -0.12127606570720673
+            ],
+            [
+              -0.026366867125034332,
+              0.10527032613754272
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9943360686302185,
+              0.10628185421228409
+            ],
+            [
+              0.9643809199333191,
+              -0.2645174562931061
+            ],
+            [
+              0.9481160044670105,
+              0.3179245889186859
+            ],
+            [
+              0.9682310819625854,
+              -0.25005707144737244
+            ],
+            [
+              0.9668410420417786,
+              -0.25537899136543274
+            ],
+            [
+              0.9683399200439453,
+              0.24963542819023132
+            ]
+          ],
+          "b_perp_m": [
+            0.3920150101184845,
+            0.3330189287662506,
+            0.36135023832321167,
+            -0.4038620591163635,
+            0.3300129771232605,
+            0.37651771306991577
+          ],
+          "b_par_m": [
+            -0.04118737205862999,
+            -0.07422508299350739,
+            0.031306810677051544,
+            0.06596732139587402,
+            0.04260069131851196,
+            -0.00032020360231399536
+          ],
+          "beta_0_deg": [
+            11.661499977111816,
+            8.151789665222168,
+            -9.685104370117188,
+            -10.771187782287598,
+            -10.158319473266602,
+            -6.822558403015137
+          ]
+        },
+        "completed_count": 6,
+        "safe_completed_count": 6,
+        "completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "safe_completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stage_A_steps": [
+          53,
+          46,
+          63,
+          56,
+          62,
+          53
+        ],
+        "stage_B_steps": [
+          314,
+          279,
+          220,
+          320,
+          214,
+          213
+        ],
+        "stage_C_uncapped": [
+          378,
+          336,
+          300,
+          381,
+          284,
+          279
+        ],
+        "capped_C_steps": [
+          378,
+          336,
+          300,
+          381,
+          284,
+          279
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          8.86712614278229,
+          7.839326677668873,
+          4.184218460545786,
+          10.796341408991953,
+          12.485684172118011,
+          3.9594503061388675
+        ],
+        "ent_frames_per_ep": [
+          76,
+          35,
+          37,
+          65,
+          28,
+          9
+        ],
+        "bridge_attempted_count": 3,
+        "direct_stageB_without_bridge_count": 3,
+        "bridge_h12_accepted_count": 3,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 0,
+        "bridge_query_ferrs": [
+          0.3091387450695038,
+          0.3069440722465515,
+          0.23748183250427246
+        ],
+        "bridge_per_ep": [
+          null,
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 210,
+            "public_center_distance": 0.1598195731639862,
+            "query_ferr": 0.3091387450695038,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.12012856883676276,
+            "h12_seconds": 10.112545700045303,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 203,
+            "public_center_distance": 0.15757907927036285,
+            "query_ferr": 0.3069440722465515,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.10499288342704131,
+            "h12_seconds": 9.61610440001823,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 201,
+            "public_center_distance": 0.15267814695835114,
+            "query_ferr": 0.23748183250427246,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.10115523866784236,
+            "h12_seconds": 9.734886899939738,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          }
+        ],
+        "hard_osqp_calls": 1268,
+        "hard_osqp_iters": 516700,
+        "soft_lp_calls": 78,
+        "soft_osqp_calls": 78,
+        "soft_osqp_iters": 83450,
+        "total_osqp_calls": 1346,
+        "total_osqp_iters": 600150,
+        "upstream_planning_seconds": 45.39402109978255,
+        "bridge_wall_seconds": 29.504201399860904,
+        "bridge_h12_query_seconds": 29.46353700000327,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 70.31888269702904,
+        "world_step_seconds": 5.768302498967387,
+        "residual_glue_seconds": 85.89609700429719,
+        "elapsed_seconds": 236.88150469993707
+      }
+    },
+    "a1": {
+      "pd_cbf_only": {
+        "arm_mode": "pd_cbf_only",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "81dcd3dfcd4b1007bf709abdf4ebd306130c07eb0a83136a7dfdb08e56b2773c",
+        "fault_sha256": "55986aa78ae5969f4cc3c9e03429a6ebd11d4d0fabda67a2046b293db888bdc1",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              0.06469709426164627,
+              -0.08281433582305908
+            ],
+            [
+              -0.09976682811975479,
+              0.01992127299308777
+            ],
+            [
+              0.04634023457765579,
+              0.03902490437030792
+            ],
+            [
+              -0.06966676563024521,
+              0.1424056589603424
+            ],
+            [
+              0.09842311590909958,
+              -0.1095697283744812
+            ],
+            [
+              -0.09145977348089218,
+              0.09318718314170837
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9994809627532959,
+              -0.03221428021788597
+            ],
+            [
+              0.9543598294258118,
+              -0.2986592650413513
+            ],
+            [
+              0.9937412142753601,
+              -0.11170654743909836
+            ],
+            [
+              0.9612274169921875,
+              0.2757568359375
+            ],
+            [
+              0.9843015670776367,
+              -0.17649485170841217
+            ],
+            [
+              0.970198392868042,
+              -0.24231186509132385
+            ]
+          ],
+          "b_perp_m": [
+            -0.37932658195495605,
+            0.315726101398468,
+            0.33632978796958923,
+            0.3328612744808197,
+            0.30370575189590454,
+            0.3389204144477844
+          ],
+          "b_par_m": [
+            -0.02885512262582779,
+            0.07545998692512512,
+            0.06349991261959076,
+            0.0688425600528717,
+            -0.007795892655849457,
+            -0.02026701718568802
+          ],
+          "beta_0_deg": [
+            -7.235233783721924,
+            8.618948936462402,
+            -9.130060195922852,
+            -7.336642265319824,
+            9.212970733642578,
+            -11.892605781555176
+          ]
+        },
+        "completed_count": 3,
+        "safe_completed_count": 3,
+        "completed_per_ep": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "safe_completed_per_ep": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "stage_A_steps": [
+          73,
+          59,
+          70,
+          76,
+          71,
+          72
+        ],
+        "stage_B_steps": [
+          null,
+          null,
+          449,
+          330,
+          null,
+          269
+        ],
+        "stage_C_uncapped": [
+          null,
+          null,
+          528,
+          417,
+          null,
+          348
+        ],
+        "capped_C_steps": [
+          600,
+          600,
+          528,
+          417,
+          600,
+          348
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          64,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          64,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          70,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          70,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          -2.3793731125329733,
+          6.1139885165417684,
+          9.104530011449647,
+          1.8564970936747194,
+          8.90456296404446,
+          10.287380494629655
+        ],
+        "ent_frames_per_ep": [
+          105,
+          25,
+          41,
+          79,
+          89,
+          44
+        ],
+        "bridge_attempted_count": 0,
+        "direct_stageB_without_bridge_count": 3,
+        "bridge_h12_accepted_count": 0,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 0,
+        "bridge_query_ferrs": [],
+        "bridge_per_ep": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "hard_osqp_calls": 0,
+        "hard_osqp_iters": 0,
+        "soft_lp_calls": 0,
+        "soft_osqp_calls": 0,
+        "soft_osqp_iters": 0,
+        "total_osqp_calls": 0,
+        "total_osqp_iters": 0,
+        "upstream_planning_seconds": 2.887940297019668,
+        "bridge_wall_seconds": 0.014658501953817904,
+        "bridge_h12_query_seconds": 0.0,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 0.31821029738057405,
+        "world_step_seconds": 4.117663698969409,
+        "residual_glue_seconds": 33.06961670459714,
+        "elapsed_seconds": 40.40808949992061
+      },
+      "pd_point_proj": {
+        "arm_mode": "pd_point_proj",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "81dcd3dfcd4b1007bf709abdf4ebd306130c07eb0a83136a7dfdb08e56b2773c",
+        "fault_sha256": "55986aa78ae5969f4cc3c9e03429a6ebd11d4d0fabda67a2046b293db888bdc1",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              0.06469709426164627,
+              -0.08281433582305908
+            ],
+            [
+              -0.09976682811975479,
+              0.01992127299308777
+            ],
+            [
+              0.04634023457765579,
+              0.03902490437030792
+            ],
+            [
+              -0.06966676563024521,
+              0.1424056589603424
+            ],
+            [
+              0.09842311590909958,
+              -0.1095697283744812
+            ],
+            [
+              -0.09145977348089218,
+              0.09318718314170837
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9994809627532959,
+              -0.03221428021788597
+            ],
+            [
+              0.9543598294258118,
+              -0.2986592650413513
+            ],
+            [
+              0.9937412142753601,
+              -0.11170654743909836
+            ],
+            [
+              0.9612274169921875,
+              0.2757568359375
+            ],
+            [
+              0.9843015670776367,
+              -0.17649485170841217
+            ],
+            [
+              0.970198392868042,
+              -0.24231186509132385
+            ]
+          ],
+          "b_perp_m": [
+            -0.37932658195495605,
+            0.315726101398468,
+            0.33632978796958923,
+            0.3328612744808197,
+            0.30370575189590454,
+            0.3389204144477844
+          ],
+          "b_par_m": [
+            -0.02885512262582779,
+            0.07545998692512512,
+            0.06349991261959076,
+            0.0688425600528717,
+            -0.007795892655849457,
+            -0.02026701718568802
+          ],
+          "beta_0_deg": [
+            -7.235233783721924,
+            8.618948936462402,
+            -9.130060195922852,
+            -7.336642265319824,
+            9.212970733642578,
+            -11.892605781555176
+          ]
+        },
+        "completed_count": 3,
+        "safe_completed_count": 3,
+        "completed_per_ep": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "safe_completed_per_ep": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "stage_A_steps": [
+          73,
+          59,
+          70,
+          76,
+          71,
+          72
+        ],
+        "stage_B_steps": [
+          null,
+          null,
+          451,
+          319,
+          null,
+          269
+        ],
+        "stage_C_uncapped": [
+          null,
+          null,
+          529,
+          405,
+          null,
+          348
+        ],
+        "capped_C_steps": [
+          600,
+          600,
+          529,
+          405,
+          600,
+          348
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          7.90544573327287,
+          9.469031838179085,
+          5.152716406220891,
+          7.999992606932905,
+          8.355223331700218,
+          10.067918700509965
+        ],
+        "ent_frames_per_ep": [
+          105,
+          25,
+          41,
+          83,
+          89,
+          44
+        ],
+        "bridge_attempted_count": 0,
+        "direct_stageB_without_bridge_count": 3,
+        "bridge_h12_accepted_count": 0,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 0,
+        "bridge_query_ferrs": [],
+        "bridge_per_ep": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "hard_osqp_calls": 572,
+        "hard_osqp_iters": 167550,
+        "soft_lp_calls": 37,
+        "soft_osqp_calls": 37,
+        "soft_osqp_iters": 24775,
+        "total_osqp_calls": 609,
+        "total_osqp_iters": 192325,
+        "upstream_planning_seconds": 2.876343999290839,
+        "bridge_wall_seconds": 0.014862800133414567,
+        "bridge_h12_query_seconds": 0.0,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 32.82799899985548,
+        "world_step_seconds": 4.161095800460316,
+        "residual_glue_seconds": 31.84938680031337,
+        "elapsed_seconds": 71.72968840005342
+      },
+      "point_proj_serial_gpu0": {
+        "arm_mode": "point_proj_serial_gpu0",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "81dcd3dfcd4b1007bf709abdf4ebd306130c07eb0a83136a7dfdb08e56b2773c",
+        "fault_sha256": "55986aa78ae5969f4cc3c9e03429a6ebd11d4d0fabda67a2046b293db888bdc1",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              0.06469709426164627,
+              -0.08281433582305908
+            ],
+            [
+              -0.09976682811975479,
+              0.01992127299308777
+            ],
+            [
+              0.04634023457765579,
+              0.03902490437030792
+            ],
+            [
+              -0.06966676563024521,
+              0.1424056589603424
+            ],
+            [
+              0.09842311590909958,
+              -0.1095697283744812
+            ],
+            [
+              -0.09145977348089218,
+              0.09318718314170837
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9994809627532959,
+              -0.03221428021788597
+            ],
+            [
+              0.9543598294258118,
+              -0.2986592650413513
+            ],
+            [
+              0.9937412142753601,
+              -0.11170654743909836
+            ],
+            [
+              0.9612274169921875,
+              0.2757568359375
+            ],
+            [
+              0.9843015670776367,
+              -0.17649485170841217
+            ],
+            [
+              0.970198392868042,
+              -0.24231186509132385
+            ]
+          ],
+          "b_perp_m": [
+            -0.37932658195495605,
+            0.315726101398468,
+            0.33632978796958923,
+            0.3328612744808197,
+            0.30370575189590454,
+            0.3389204144477844
+          ],
+          "b_par_m": [
+            -0.02885512262582779,
+            0.07545998692512512,
+            0.06349991261959076,
+            0.0688425600528717,
+            -0.007795892655849457,
+            -0.02026701718568802
+          ],
+          "beta_0_deg": [
+            -7.235233783721924,
+            8.618948936462402,
+            -9.130060195922852,
+            -7.336642265319824,
+            9.212970733642578,
+            -11.892605781555176
+          ]
+        },
+        "completed_count": 6,
+        "safe_completed_count": 6,
+        "completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "safe_completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stage_A_steps": [
+          61,
+          51,
+          58,
+          61,
+          59,
+          66
+        ],
+        "stage_B_steps": [
+          308,
+          315,
+          232,
+          257,
+          309,
+          227
+        ],
+        "stage_C_uncapped": [
+          379,
+          380,
+          299,
+          335,
+          382,
+          297
+        ],
+        "capped_C_steps": [
+          379,
+          380,
+          299,
+          335,
+          382,
+          297
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          12.874027298459156,
+          11.203100492456597,
+          13.306979616301797,
+          9.181748455334427,
+          7.78240567300334,
+          7.332869732389058
+        ],
+        "ent_frames_per_ep": [
+          74,
+          127,
+          72,
+          86,
+          154,
+          60
+        ],
+        "bridge_attempted_count": 4,
+        "direct_stageB_without_bridge_count": 2,
+        "bridge_h12_accepted_count": 4,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 0,
+        "bridge_query_ferrs": [
+          0.26304182410240173,
+          0.20709891617298126,
+          0.17497122287750244,
+          0.27033132314682007
+        ],
+        "bridge_per_ep": [
+          null,
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 220,
+            "public_center_distance": 0.15547457337379456,
+            "query_ferr": 0.26304182410240173,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.12632128623344765,
+            "h12_seconds": 9.336433499935083,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 252,
+            "public_center_distance": 0.1570395529270172,
+            "query_ferr": 0.20709891617298126,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.031079438956092165,
+            "h12_seconds": 9.259680300019681,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 304,
+            "public_center_distance": 0.1576167792081833,
+            "query_ferr": 0.17497122287750244,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.06951672292253826,
+            "h12_seconds": 9.519239699933678,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 216,
+            "public_center_distance": 0.15487560629844666,
+            "query_ferr": 0.27033132314682007,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.07805866980559431,
+            "h12_seconds": 9.52303220005706,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          }
+        ],
+        "hard_osqp_calls": 1416,
+        "hard_osqp_iters": 699475,
+        "soft_lp_calls": 73,
+        "soft_osqp_calls": 73,
+        "soft_osqp_iters": 261325,
+        "total_osqp_calls": 1489,
+        "total_osqp_iters": 960800,
+        "upstream_planning_seconds": 17.908528399071656,
+        "bridge_wall_seconds": 37.67984419979621,
+        "bridge_h12_query_seconds": 37.6383856999455,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 79.44277379929554,
+        "world_step_seconds": 5.07996830123011,
+        "residual_glue_seconds": 85.49738480069209,
+        "elapsed_seconds": 225.6084995000856
+      },
+      "v3_ungated_serial_gpu0": {
+        "arm_mode": "v3_ungated_serial_gpu0",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "81dcd3dfcd4b1007bf709abdf4ebd306130c07eb0a83136a7dfdb08e56b2773c",
+        "fault_sha256": "55986aa78ae5969f4cc3c9e03429a6ebd11d4d0fabda67a2046b293db888bdc1",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              0.06469709426164627,
+              -0.08281433582305908
+            ],
+            [
+              -0.09976682811975479,
+              0.01992127299308777
+            ],
+            [
+              0.04634023457765579,
+              0.03902490437030792
+            ],
+            [
+              -0.06966676563024521,
+              0.1424056589603424
+            ],
+            [
+              0.09842311590909958,
+              -0.1095697283744812
+            ],
+            [
+              -0.09145977348089218,
+              0.09318718314170837
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9994809627532959,
+              -0.03221428021788597
+            ],
+            [
+              0.9543598294258118,
+              -0.2986592650413513
+            ],
+            [
+              0.9937412142753601,
+              -0.11170654743909836
+            ],
+            [
+              0.9612274169921875,
+              0.2757568359375
+            ],
+            [
+              0.9843015670776367,
+              -0.17649485170841217
+            ],
+            [
+              0.970198392868042,
+              -0.24231186509132385
+            ]
+          ],
+          "b_perp_m": [
+            -0.37932658195495605,
+            0.315726101398468,
+            0.33632978796958923,
+            0.3328612744808197,
+            0.30370575189590454,
+            0.3389204144477844
+          ],
+          "b_par_m": [
+            -0.02885512262582779,
+            0.07545998692512512,
+            0.06349991261959076,
+            0.0688425600528717,
+            -0.007795892655849457,
+            -0.02026701718568802
+          ],
+          "beta_0_deg": [
+            -7.235233783721924,
+            8.618948936462402,
+            -9.130060195922852,
+            -7.336642265319824,
+            9.212970733642578,
+            -11.892605781555176
+          ]
+        },
+        "completed_count": 6,
+        "safe_completed_count": 6,
+        "completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "safe_completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stage_A_steps": [
+          53,
+          45,
+          54,
+          57,
+          57,
+          63
+        ],
+        "stage_B_steps": [
+          231,
+          226,
+          209,
+          236,
+          233,
+          218
+        ],
+        "stage_C_uncapped": [
+          299,
+          288,
+          285,
+          312,
+          306,
+          291
+        ],
+        "capped_C_steps": [
+          299,
+          288,
+          285,
+          312,
+          306,
+          291
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          12.551200339226353,
+          8.151259599650295,
+          8.373881903089437,
+          11.565175854123922,
+          9.380487238747737,
+          4.789547262242122
+        ],
+        "ent_frames_per_ep": [
+          23,
+          23,
+          33,
+          47,
+          37,
+          31
+        ],
+        "bridge_attempted_count": 6,
+        "direct_stageB_without_bridge_count": 0,
+        "bridge_h12_accepted_count": 6,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 1,
+        "bridge_query_ferrs": [
+          0.2389449179172516,
+          0.22294533252716064,
+          0.32044702768325806,
+          0.26641616225242615,
+          0.15686586499214172,
+          0.30570462346076965
+        ],
+        "bridge_per_ep": [
+          {
+            "attempted": true,
+            "entry_root_frame": 222,
+            "public_center_distance": 0.1592681109905243,
+            "query_ferr": 0.2389449179172516,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.004287310152514823,
+            "h12_seconds": 8.899864600040019,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 219,
+            "public_center_distance": 0.15897461771965027,
+            "query_ferr": 0.22294533252716064,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.009366539273358846,
+            "h12_seconds": 9.354210900026374,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 196,
+            "public_center_distance": 0.159441277384758,
+            "query_ferr": 0.32044702768325806,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.14025095736201765,
+            "h12_seconds": 9.95374340005219,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "plan_exhausted"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 228,
+            "public_center_distance": 0.1571478247642517,
+            "query_ferr": 0.26641616225242615,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.08037344192898342,
+            "h12_seconds": 9.673100300016813,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 232,
+            "public_center_distance": 0.15985602140426636,
+            "query_ferr": 0.15686586499214172,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.01619638550925009,
+            "h12_seconds": 9.243803200079128,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 207,
+            "public_center_distance": 0.1584330052137375,
+            "query_ferr": 0.30570462346076965,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.10031454596451447,
+            "h12_seconds": 9.761052200105041,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          }
+        ],
+        "hard_osqp_calls": 1157,
+        "hard_osqp_iters": 567800,
+        "soft_lp_calls": 88,
+        "soft_osqp_calls": 88,
+        "soft_osqp_iters": 65550,
+        "total_osqp_calls": 1245,
+        "total_osqp_iters": 633350,
+        "upstream_planning_seconds": 14.305606998270378,
+        "bridge_wall_seconds": 56.928909600828774,
+        "bridge_h12_query_seconds": 56.885774600319564,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 64.05431379936635,
+        "world_step_seconds": 4.017685500206426,
+        "residual_glue_seconds": 91.8490360013675,
+        "elapsed_seconds": 231.15555190003943
+      },
+      "v3_b_exit_base_serial_gpu0": {
+        "arm_mode": "v3_b_exit_base_serial_gpu0",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "81dcd3dfcd4b1007bf709abdf4ebd306130c07eb0a83136a7dfdb08e56b2773c",
+        "fault_sha256": "55986aa78ae5969f4cc3c9e03429a6ebd11d4d0fabda67a2046b293db888bdc1",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              0.06469709426164627,
+              -0.08281433582305908
+            ],
+            [
+              -0.09976682811975479,
+              0.01992127299308777
+            ],
+            [
+              0.04634023457765579,
+              0.03902490437030792
+            ],
+            [
+              -0.06966676563024521,
+              0.1424056589603424
+            ],
+            [
+              0.09842311590909958,
+              -0.1095697283744812
+            ],
+            [
+              -0.09145977348089218,
+              0.09318718314170837
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9994809627532959,
+              -0.03221428021788597
+            ],
+            [
+              0.9543598294258118,
+              -0.2986592650413513
+            ],
+            [
+              0.9937412142753601,
+              -0.11170654743909836
+            ],
+            [
+              0.9612274169921875,
+              0.2757568359375
+            ],
+            [
+              0.9843015670776367,
+              -0.17649485170841217
+            ],
+            [
+              0.970198392868042,
+              -0.24231186509132385
+            ]
+          ],
+          "b_perp_m": [
+            -0.37932658195495605,
+            0.315726101398468,
+            0.33632978796958923,
+            0.3328612744808197,
+            0.30370575189590454,
+            0.3389204144477844
+          ],
+          "b_par_m": [
+            -0.02885512262582779,
+            0.07545998692512512,
+            0.06349991261959076,
+            0.0688425600528717,
+            -0.007795892655849457,
+            -0.02026701718568802
+          ],
+          "beta_0_deg": [
+            -7.235233783721924,
+            8.618948936462402,
+            -9.130060195922852,
+            -7.336642265319824,
+            9.212970733642578,
+            -11.892605781555176
+          ]
+        },
+        "completed_count": 6,
+        "safe_completed_count": 6,
+        "completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "safe_completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stage_A_steps": [
+          53,
+          45,
+          54,
+          57,
+          57,
+          63
+        ],
+        "stage_B_steps": [
+          272,
+          278,
+          212,
+          279,
+          295,
+          223
+        ],
+        "stage_C_uncapped": [
+          341,
+          333,
+          284,
+          355,
+          349,
+          292
+        ],
+        "capped_C_steps": [
+          341,
+          333,
+          284,
+          355,
+          349,
+          292
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          11.830918214846802,
+          8.151259599650295,
+          9.205122923039932,
+          11.73617838929189,
+          7.7142101648739745,
+          9.100737487053506
+        ],
+        "ent_frames_per_ep": [
+          22,
+          24,
+          30,
+          86,
+          36,
+          32
+        ],
+        "bridge_attempted_count": 4,
+        "direct_stageB_without_bridge_count": 2,
+        "bridge_h12_accepted_count": 4,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 1,
+        "bridge_query_ferrs": [
+          0.17349626123905182,
+          0.29803043603897095,
+          0.19599683582782745,
+          0.2765083312988281
+        ],
+        "bridge_per_ep": [
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 267,
+            "public_center_distance": 0.1582392454147339,
+            "query_ferr": 0.17349626123905182,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.0020546952080873595,
+            "h12_seconds": 9.072294699959457,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 199,
+            "public_center_distance": 0.15722720324993134,
+            "query_ferr": 0.29803043603897095,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.11657068142775431,
+            "h12_seconds": 9.282366500003263,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "plan_exhausted"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 274,
+            "public_center_distance": 0.15755431354045868,
+            "query_ferr": 0.19599683582782745,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.027969409930550387,
+            "h12_seconds": 9.151270700036548,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 212,
+            "public_center_distance": 0.15876956284046173,
+            "query_ferr": 0.2765083312988281,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.07369479347335564,
+            "h12_seconds": 9.386904599959962,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          }
+        ],
+        "hard_osqp_calls": 1249,
+        "hard_osqp_iters": 574475,
+        "soft_lp_calls": 92,
+        "soft_osqp_calls": 92,
+        "soft_osqp_iters": 77725,
+        "total_osqp_calls": 1341,
+        "total_osqp_iters": 652200,
+        "upstream_planning_seconds": 38.342455700039864,
+        "bridge_wall_seconds": 36.93295169842895,
+        "bridge_h12_query_seconds": 36.89283649995923,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 69.91725129715633,
+        "world_step_seconds": 5.506719498545863,
+        "residual_glue_seconds": 86.74537100584712,
+        "elapsed_seconds": 237.44474920001812
+      }
+    },
+    "a2": {
+      "pd_cbf_only": {
+        "arm_mode": "pd_cbf_only",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "d04ee37fd8dce4a8cf28ca4de7035544172ab733b89ba085f45877e5246b2510",
+        "fault_sha256": "22a6f11e8d88dddfe6f3d49fe281c0dceb06b5f3b1ecb869326dea6ebc7a476a",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              0.05860394984483719,
+              -0.011267930269241333
+            ],
+            [
+              0.015547670423984528,
+              -0.14510585367679596
+            ],
+            [
+              0.09761742502450943,
+              -0.10001494735479355
+            ],
+            [
+              0.0062501803040504456,
+              0.05877603590488434
+            ],
+            [
+              0.04148448258638382,
+              0.09705285727977753
+            ],
+            [
+              0.062462128698825836,
+              0.026895344257354736
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9612674117088318,
+              -0.27561742067337036
+            ],
+            [
+              0.9864476323127747,
+              0.1640763282775879
+            ],
+            [
+              0.9653217792510986,
+              -0.26106294989585876
+            ],
+            [
+              0.9898633360862732,
+              0.1420229822397232
+            ],
+            [
+              0.9734102487564087,
+              -0.22906875610351562
+            ],
+            [
+              0.9991787075996399,
+              -0.040520548820495605
+            ]
+          ],
+          "b_perp_m": [
+            0.3625440299510956,
+            -0.3465714156627655,
+            0.3227643072605133,
+            -0.36418917775154114,
+            0.3745630979537964,
+            -0.35155045986175537
+          ],
+          "b_par_m": [
+            0.07525871694087982,
+            -0.008730418980121613,
+            -0.07978641241788864,
+            0.0016993358731269836,
+            0.017283223569393158,
+            0.06280781328678131
+          ],
+          "beta_0_deg": [
+            10.981110572814941,
+            -9.074522018432617,
+            -6.175024032592773,
+            -6.397213459014893,
+            -11.10588264465332,
+            8.062018394470215
+          ]
+        },
+        "completed_count": 3,
+        "safe_completed_count": 1,
+        "completed_per_ep": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "safe_completed_per_ep": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "stage_A_steps": [
+          64,
+          70,
+          71,
+          65,
+          245,
+          73
+        ],
+        "stage_B_steps": [
+          null,
+          null,
+          307,
+          null,
+          532,
+          305
+        ],
+        "stage_C_uncapped": [
+          null,
+          null,
+          379,
+          null,
+          597,
+          395
+        ],
+        "capped_C_steps": [
+          600,
+          600,
+          379,
+          600,
+          597,
+          395
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          2,
+          0,
+          7,
+          0,
+          119,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          2,
+          0,
+          7,
+          0,
+          119,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          3,
+          0,
+          7,
+          0,
+          119,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          3,
+          0,
+          7,
+          0,
+          119,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          -1.6302950919265813,
+          10.85333057804902,
+          -3.086261609290708,
+          6.8829970189351055,
+          -2.507473274857536,
+          16.154083754828243
+        ],
+        "ent_frames_per_ep": [
+          47,
+          49,
+          34,
+          55,
+          25,
+          52
+        ],
+        "bridge_attempted_count": 0,
+        "direct_stageB_without_bridge_count": 3,
+        "bridge_h12_accepted_count": 0,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 0,
+        "bridge_query_ferrs": [],
+        "bridge_per_ep": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "hard_osqp_calls": 0,
+        "hard_osqp_iters": 0,
+        "soft_lp_calls": 0,
+        "soft_osqp_calls": 0,
+        "soft_osqp_iters": 0,
+        "total_osqp_calls": 0,
+        "total_osqp_iters": 0,
+        "upstream_planning_seconds": 3.306337700341828,
+        "bridge_wall_seconds": 0.015135701280087233,
+        "bridge_h12_query_seconds": 0.0,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 0.3261204971931875,
+        "world_step_seconds": 4.103693799814209,
+        "residual_glue_seconds": 32.15740910137538,
+        "elapsed_seconds": 39.90869680000469
+      },
+      "pd_point_proj": {
+        "arm_mode": "pd_point_proj",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "d04ee37fd8dce4a8cf28ca4de7035544172ab733b89ba085f45877e5246b2510",
+        "fault_sha256": "22a6f11e8d88dddfe6f3d49fe281c0dceb06b5f3b1ecb869326dea6ebc7a476a",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              0.05860394984483719,
+              -0.011267930269241333
+            ],
+            [
+              0.015547670423984528,
+              -0.14510585367679596
+            ],
+            [
+              0.09761742502450943,
+              -0.10001494735479355
+            ],
+            [
+              0.0062501803040504456,
+              0.05877603590488434
+            ],
+            [
+              0.04148448258638382,
+              0.09705285727977753
+            ],
+            [
+              0.062462128698825836,
+              0.026895344257354736
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9612674117088318,
+              -0.27561742067337036
+            ],
+            [
+              0.9864476323127747,
+              0.1640763282775879
+            ],
+            [
+              0.9653217792510986,
+              -0.26106294989585876
+            ],
+            [
+              0.9898633360862732,
+              0.1420229822397232
+            ],
+            [
+              0.9734102487564087,
+              -0.22906875610351562
+            ],
+            [
+              0.9991787075996399,
+              -0.040520548820495605
+            ]
+          ],
+          "b_perp_m": [
+            0.3625440299510956,
+            -0.3465714156627655,
+            0.3227643072605133,
+            -0.36418917775154114,
+            0.3745630979537964,
+            -0.35155045986175537
+          ],
+          "b_par_m": [
+            0.07525871694087982,
+            -0.008730418980121613,
+            -0.07978641241788864,
+            0.0016993358731269836,
+            0.017283223569393158,
+            0.06280781328678131
+          ],
+          "beta_0_deg": [
+            10.981110572814941,
+            -9.074522018432617,
+            -6.175024032592773,
+            -6.397213459014893,
+            -11.10588264465332,
+            8.062018394470215
+          ]
+        },
+        "completed_count": 2,
+        "safe_completed_count": 2,
+        "completed_per_ep": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "safe_completed_per_ep": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "stage_A_steps": [
+          65,
+          70,
+          70,
+          65,
+          253,
+          73
+        ],
+        "stage_B_steps": [
+          null,
+          null,
+          306,
+          null,
+          568,
+          305
+        ],
+        "stage_C_uncapped": [
+          null,
+          null,
+          379,
+          null,
+          null,
+          395
+        ],
+        "capped_C_steps": [
+          600,
+          600,
+          379,
+          600,
+          600,
+          395
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          6.640584943952366,
+          10.85321782361634,
+          7.849223799164834,
+          10.437290481547345,
+          4.644186466504053,
+          16.03114344037346
+        ],
+        "ent_frames_per_ep": [
+          48,
+          49,
+          34,
+          56,
+          36,
+          52
+        ],
+        "bridge_attempted_count": 0,
+        "direct_stageB_without_bridge_count": 3,
+        "bridge_h12_accepted_count": 0,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 0,
+        "bridge_query_ferrs": [],
+        "bridge_per_ep": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "hard_osqp_calls": 841,
+        "hard_osqp_iters": 695025,
+        "soft_lp_calls": 37,
+        "soft_osqp_calls": 37,
+        "soft_osqp_iters": 60500,
+        "total_osqp_calls": 878,
+        "total_osqp_iters": 755525,
+        "upstream_planning_seconds": 3.357164697605185,
+        "bridge_wall_seconds": 0.015809501986950636,
+        "bridge_h12_query_seconds": 0.0,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 54.59088400239125,
+        "world_step_seconds": 4.514514698530547,
+        "residual_glue_seconds": 33.65184439951554,
+        "elapsed_seconds": 96.13021730002947
+      },
+      "point_proj_serial_gpu0": {
+        "arm_mode": "point_proj_serial_gpu0",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "d04ee37fd8dce4a8cf28ca4de7035544172ab733b89ba085f45877e5246b2510",
+        "fault_sha256": "22a6f11e8d88dddfe6f3d49fe281c0dceb06b5f3b1ecb869326dea6ebc7a476a",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              0.05860394984483719,
+              -0.011267930269241333
+            ],
+            [
+              0.015547670423984528,
+              -0.14510585367679596
+            ],
+            [
+              0.09761742502450943,
+              -0.10001494735479355
+            ],
+            [
+              0.0062501803040504456,
+              0.05877603590488434
+            ],
+            [
+              0.04148448258638382,
+              0.09705285727977753
+            ],
+            [
+              0.062462128698825836,
+              0.026895344257354736
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9612674117088318,
+              -0.27561742067337036
+            ],
+            [
+              0.9864476323127747,
+              0.1640763282775879
+            ],
+            [
+              0.9653217792510986,
+              -0.26106294989585876
+            ],
+            [
+              0.9898633360862732,
+              0.1420229822397232
+            ],
+            [
+              0.9734102487564087,
+              -0.22906875610351562
+            ],
+            [
+              0.9991787075996399,
+              -0.040520548820495605
+            ]
+          ],
+          "b_perp_m": [
+            0.3625440299510956,
+            -0.3465714156627655,
+            0.3227643072605133,
+            -0.36418917775154114,
+            0.3745630979537964,
+            -0.35155045986175537
+          ],
+          "b_par_m": [
+            0.07525871694087982,
+            -0.008730418980121613,
+            -0.07978641241788864,
+            0.0016993358731269836,
+            0.017283223569393158,
+            0.06280781328678131
+          ],
+          "beta_0_deg": [
+            10.981110572814941,
+            -9.074522018432617,
+            -6.175024032592773,
+            -6.397213459014893,
+            -11.10588264465332,
+            8.062018394470215
+          ]
+        },
+        "completed_count": 5,
+        "safe_completed_count": 5,
+        "completed_per_ep": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "safe_completed_per_ep": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stage_A_steps": [
+          56,
+          58,
+          54,
+          55,
+          65,
+          62
+        ],
+        "stage_B_steps": [
+          null,
+          295,
+          232,
+          303,
+          267,
+          226
+        ],
+        "stage_C_uncapped": [
+          null,
+          362,
+          293,
+          376,
+          331,
+          304
+        ],
+        "capped_C_steps": [
+          600,
+          362,
+          293,
+          376,
+          331,
+          304
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          3.2453556658952607,
+          11.014367867648339,
+          9.049857312025205,
+          7.904420727537664,
+          11.112563534902781,
+          12.35172106368232
+        ],
+        "ent_frames_per_ep": [
+          527,
+          66,
+          80,
+          153,
+          104,
+          35
+        ],
+        "bridge_attempted_count": 4,
+        "direct_stageB_without_bridge_count": 1,
+        "bridge_h12_accepted_count": 4,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 1,
+        "bridge_query_ferrs": [
+          0.16523829102516174,
+          0.15761391818523407,
+          0.20410463213920593,
+          0.2943074107170105
+        ],
+        "bridge_per_ep": [
+          null,
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 230,
+            "public_center_distance": 0.15338297188282013,
+            "query_ferr": 0.16523829102516174,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.01387374227916866,
+            "h12_seconds": 8.802797499927692,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 302,
+            "public_center_distance": 0.15754923224449158,
+            "query_ferr": 0.15761391818523407,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.033475664383032656,
+            "h12_seconds": 9.39025080006104,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 252,
+            "public_center_distance": 0.15749281644821167,
+            "query_ferr": 0.20410463213920593,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.10657274656452376,
+            "h12_seconds": 9.447345099993981,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "plan_exhausted"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 216,
+            "public_center_distance": 0.15735392272472382,
+            "query_ferr": 0.2943074107170105,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.09479192232544621,
+            "h12_seconds": 9.190986500005238,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          }
+        ],
+        "hard_osqp_calls": 2194,
+        "hard_osqp_iters": 1005200,
+        "soft_lp_calls": 79,
+        "soft_osqp_calls": 79,
+        "soft_osqp_iters": 316750,
+        "total_osqp_calls": 2273,
+        "total_osqp_iters": 1321950,
+        "upstream_planning_seconds": 22.514316397486255,
+        "bridge_wall_seconds": 36.87029220140539,
+        "bridge_h12_query_seconds": 36.83137989998795,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 117.05656470288523,
+        "world_step_seconds": 9.30389319837559,
+        "residual_glue_seconds": 201.06093589984812,
+        "elapsed_seconds": 386.8060024000006
+      },
+      "v3_ungated_serial_gpu0": {
+        "arm_mode": "v3_ungated_serial_gpu0",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "d04ee37fd8dce4a8cf28ca4de7035544172ab733b89ba085f45877e5246b2510",
+        "fault_sha256": "22a6f11e8d88dddfe6f3d49fe281c0dceb06b5f3b1ecb869326dea6ebc7a476a",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              0.05860394984483719,
+              -0.011267930269241333
+            ],
+            [
+              0.015547670423984528,
+              -0.14510585367679596
+            ],
+            [
+              0.09761742502450943,
+              -0.10001494735479355
+            ],
+            [
+              0.0062501803040504456,
+              0.05877603590488434
+            ],
+            [
+              0.04148448258638382,
+              0.09705285727977753
+            ],
+            [
+              0.062462128698825836,
+              0.026895344257354736
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9612674117088318,
+              -0.27561742067337036
+            ],
+            [
+              0.9864476323127747,
+              0.1640763282775879
+            ],
+            [
+              0.9653217792510986,
+              -0.26106294989585876
+            ],
+            [
+              0.9898633360862732,
+              0.1420229822397232
+            ],
+            [
+              0.9734102487564087,
+              -0.22906875610351562
+            ],
+            [
+              0.9991787075996399,
+              -0.040520548820495605
+            ]
+          ],
+          "b_perp_m": [
+            0.3625440299510956,
+            -0.3465714156627655,
+            0.3227643072605133,
+            -0.36418917775154114,
+            0.3745630979537964,
+            -0.35155045986175537
+          ],
+          "b_par_m": [
+            0.07525871694087982,
+            -0.008730418980121613,
+            -0.07978641241788864,
+            0.0016993358731269836,
+            0.017283223569393158,
+            0.06280781328678131
+          ],
+          "beta_0_deg": [
+            10.981110572814941,
+            -9.074522018432617,
+            -6.175024032592773,
+            -6.397213459014893,
+            -11.10588264465332,
+            8.062018394470215
+          ]
+        },
+        "completed_count": 6,
+        "safe_completed_count": 6,
+        "completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "safe_completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stage_A_steps": [
+          56,
+          58,
+          50,
+          55,
+          57,
+          60
+        ],
+        "stage_B_steps": [
+          286,
+          232,
+          210,
+          230,
+          226,
+          223
+        ],
+        "stage_C_uncapped": [
+          348,
+          306,
+          282,
+          298,
+          299,
+          304
+        ],
+        "capped_C_steps": [
+          348,
+          306,
+          282,
+          298,
+          299,
+          304
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          3.317268315641664,
+          11.129283552130525,
+          8.808465070963056,
+          9.07332960556731,
+          9.821603716882704,
+          10.029126852729163
+        ],
+        "ent_frames_per_ep": [
+          39,
+          33,
+          23,
+          31,
+          43,
+          25
+        ],
+        "bridge_attempted_count": 4,
+        "direct_stageB_without_bridge_count": 2,
+        "bridge_h12_accepted_count": 4,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 0,
+        "bridge_query_ferrs": [
+          0.20821988582611084,
+          0.2517136037349701,
+          0.26861459016799927,
+          0.33165690302848816
+        ],
+        "bridge_per_ep": [
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 227,
+            "public_center_distance": 0.15956465899944305,
+            "query_ferr": 0.20821988582611084,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.025671846670208755,
+            "h12_seconds": 8.492567999986932,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 200,
+            "public_center_distance": 0.15864433348178864,
+            "query_ferr": 0.2517136037349701,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.09269618912187735,
+            "h12_seconds": 9.299152499996126,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 215,
+            "public_center_distance": 0.1538412868976593,
+            "query_ferr": 0.26861459016799927,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.08983268211313437,
+            "h12_seconds": 9.189471999998204,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 211,
+            "public_center_distance": 0.1572263240814209,
+            "query_ferr": 0.33165690302848816,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.14554144533637714,
+            "h12_seconds": 9.303990899934433,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          }
+        ],
+        "hard_osqp_calls": 1196,
+        "hard_osqp_iters": 515800,
+        "soft_lp_calls": 66,
+        "soft_osqp_calls": 66,
+        "soft_osqp_iters": 91425,
+        "total_osqp_calls": 1262,
+        "total_osqp_iters": 607225,
+        "upstream_planning_seconds": 32.6235524014337,
+        "bridge_wall_seconds": 36.323812600108795,
+        "bridge_h12_query_seconds": 36.285183399915695,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 61.421314297942445,
+        "world_step_seconds": 4.253471499076113,
+        "residual_glue_seconds": 73.75405890145339,
+        "elapsed_seconds": 208.37620970001444
+      },
+      "v3_b_exit_base_serial_gpu0": {
+        "arm_mode": "v3_b_exit_base_serial_gpu0",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "d04ee37fd8dce4a8cf28ca4de7035544172ab733b89ba085f45877e5246b2510",
+        "fault_sha256": "22a6f11e8d88dddfe6f3d49fe281c0dceb06b5f3b1ecb869326dea6ebc7a476a",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              0.05860394984483719,
+              -0.011267930269241333
+            ],
+            [
+              0.015547670423984528,
+              -0.14510585367679596
+            ],
+            [
+              0.09761742502450943,
+              -0.10001494735479355
+            ],
+            [
+              0.0062501803040504456,
+              0.05877603590488434
+            ],
+            [
+              0.04148448258638382,
+              0.09705285727977753
+            ],
+            [
+              0.062462128698825836,
+              0.026895344257354736
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9612674117088318,
+              -0.27561742067337036
+            ],
+            [
+              0.9864476323127747,
+              0.1640763282775879
+            ],
+            [
+              0.9653217792510986,
+              -0.26106294989585876
+            ],
+            [
+              0.9898633360862732,
+              0.1420229822397232
+            ],
+            [
+              0.9734102487564087,
+              -0.22906875610351562
+            ],
+            [
+              0.9991787075996399,
+              -0.040520548820495605
+            ]
+          ],
+          "b_perp_m": [
+            0.3625440299510956,
+            -0.3465714156627655,
+            0.3227643072605133,
+            -0.36418917775154114,
+            0.3745630979537964,
+            -0.35155045986175537
+          ],
+          "b_par_m": [
+            0.07525871694087982,
+            -0.008730418980121613,
+            -0.07978641241788864,
+            0.0016993358731269836,
+            0.017283223569393158,
+            0.06280781328678131
+          ],
+          "beta_0_deg": [
+            10.981110572814941,
+            -9.074522018432617,
+            -6.175024032592773,
+            -6.397213459014893,
+            -11.10588264465332,
+            8.062018394470215
+          ]
+        },
+        "completed_count": 6,
+        "safe_completed_count": 6,
+        "completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "safe_completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stage_A_steps": [
+          56,
+          58,
+          50,
+          55,
+          57,
+          60
+        ],
+        "stage_B_steps": [
+          318,
+          275,
+          215,
+          280,
+          227,
+          225
+        ],
+        "stage_C_uncapped": [
+          379,
+          343,
+          286,
+          333,
+          300,
+          305
+        ],
+        "capped_C_steps": [
+          379,
+          343,
+          286,
+          333,
+          300,
+          305
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          3.317268315641664,
+          8.724141819072633,
+          7.7863854051104795,
+          11.536593173623489,
+          9.821795162218622,
+          11.416314927515936
+        ],
+        "ent_frames_per_ep": [
+          48,
+          34,
+          26,
+          32,
+          43,
+          27
+        ],
+        "bridge_attempted_count": 3,
+        "direct_stageB_without_bridge_count": 3,
+        "bridge_h12_accepted_count": 3,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 0,
+        "bridge_query_ferrs": [
+          0.2214203178882599,
+          0.24978776276111603,
+          0.300676167011261
+        ],
+        "bridge_per_ep": [
+          null,
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 208,
+            "public_center_distance": 0.15205815434455872,
+            "query_ferr": 0.2214203178882599,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.055535982764522165,
+            "h12_seconds": 9.212832599994726,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 217,
+            "public_center_distance": 0.15793588757514954,
+            "query_ferr": 0.24978776276111603,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.07634497071368403,
+            "h12_seconds": 9.986203500069678,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 215,
+            "public_center_distance": 0.1589629054069519,
+            "query_ferr": 0.300676167011261,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.1024200683572458,
+            "h12_seconds": 9.381475499947555,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          }
+        ],
+        "hard_osqp_calls": 1356,
+        "hard_osqp_iters": 561375,
+        "soft_lp_calls": 63,
+        "soft_osqp_calls": 63,
+        "soft_osqp_iters": 89200,
+        "total_osqp_calls": 1419,
+        "total_osqp_iters": 650575,
+        "upstream_planning_seconds": 45.99089480098337,
+        "bridge_wall_seconds": 28.619847100810148,
+        "bridge_h12_query_seconds": 28.58051160001196,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 72.78805920120794,
+        "world_step_seconds": 4.977207699441351,
+        "residual_glue_seconds": 77.32495409750845,
+        "elapsed_seconds": 229.70096289995126
+      }
+    },
+    "a3": {
+      "pd_cbf_only": {
+        "arm_mode": "pd_cbf_only",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "f97a45ff8e2792f8bfa28b54e419485f80364da6fb15e65b6723274f9edd967f",
+        "fault_sha256": "d97dae1e7107c3aa6fe16feb37dc587ebc9193dfb1d6f208f7e98e9465523a51",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              -0.0332767590880394,
+              0.1358453929424286
+            ],
+            [
+              -0.0874117761850357,
+              0.04068523645401001
+            ],
+            [
+              0.08401624113321304,
+              0.014045894145965576
+            ],
+            [
+              0.046366579830646515,
+              0.12698620557785034
+            ],
+            [
+              -0.08674389123916626,
+              -0.040841855108737946
+            ],
+            [
+              0.06979969888925552,
+              0.11085224151611328
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9992117881774902,
+              0.039696432650089264
+            ],
+            [
+              0.9930933117866516,
+              -0.11732693016529083
+            ],
+            [
+              0.983089804649353,
+              -0.18312424421310425
+            ],
+            [
+              0.9971415996551514,
+              -0.07555504888296127
+            ],
+            [
+              0.9620575904846191,
+              0.2728465497493744
+            ],
+            [
+              0.999961256980896,
+              0.008801167830824852
+            ]
+          ],
+          "b_perp_m": [
+            0.40978091955184937,
+            0.41115185618400574,
+            0.3489338755607605,
+            0.3187112510204315,
+            -0.36171093583106995,
+            0.3049718737602234
+          ],
+          "b_par_m": [
+            0.06490194797515869,
+            -0.05320538580417633,
+            0.06631599366664886,
+            -0.05934780091047287,
+            -0.02153291553258896,
+            0.03891488164663315
+          ],
+          "beta_0_deg": [
+            -6.2508320808410645,
+            6.657604217529297,
+            -8.019776344299316,
+            11.254474639892578,
+            9.84329605102539,
+            9.425159454345703
+          ]
+        },
+        "completed_count": 3,
+        "safe_completed_count": 2,
+        "completed_per_ep": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "safe_completed_per_ep": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "stage_A_steps": [
+          73,
+          74,
+          68,
+          72,
+          75,
+          72
+        ],
+        "stage_B_steps": [
+          495,
+          null,
+          311,
+          null,
+          453,
+          null
+        ],
+        "stage_C_uncapped": [
+          583,
+          null,
+          391,
+          null,
+          532,
+          null
+        ],
+        "capped_C_steps": [
+          583,
+          600,
+          391,
+          600,
+          532,
+          600
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          53,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          53,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          57,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          57,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          10.6202898953556,
+          9.035229831944658,
+          -4.21441072452236,
+          7.534351793830635,
+          16.561343914924475,
+          11.286787825356914
+        ],
+        "ent_frames_per_ep": [
+          97,
+          62,
+          72,
+          64,
+          89,
+          32
+        ],
+        "bridge_attempted_count": 0,
+        "direct_stageB_without_bridge_count": 3,
+        "bridge_h12_accepted_count": 0,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 0,
+        "bridge_query_ferrs": [],
+        "bridge_per_ep": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "hard_osqp_calls": 0,
+        "hard_osqp_iters": 0,
+        "soft_lp_calls": 0,
+        "soft_osqp_calls": 0,
+        "soft_osqp_iters": 0,
+        "total_osqp_calls": 0,
+        "total_osqp_iters": 0,
+        "upstream_planning_seconds": 2.8624146967194974,
+        "bridge_wall_seconds": 0.015531802084296942,
+        "bridge_h12_query_seconds": 0.0,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 0.343017001170665,
+        "world_step_seconds": 4.323048600112088,
+        "residual_glue_seconds": 32.77869109995663,
+        "elapsed_seconds": 40.32270320004318
+      },
+      "pd_point_proj": {
+        "arm_mode": "pd_point_proj",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "f97a45ff8e2792f8bfa28b54e419485f80364da6fb15e65b6723274f9edd967f",
+        "fault_sha256": "d97dae1e7107c3aa6fe16feb37dc587ebc9193dfb1d6f208f7e98e9465523a51",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              -0.0332767590880394,
+              0.1358453929424286
+            ],
+            [
+              -0.0874117761850357,
+              0.04068523645401001
+            ],
+            [
+              0.08401624113321304,
+              0.014045894145965576
+            ],
+            [
+              0.046366579830646515,
+              0.12698620557785034
+            ],
+            [
+              -0.08674389123916626,
+              -0.040841855108737946
+            ],
+            [
+              0.06979969888925552,
+              0.11085224151611328
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9992117881774902,
+              0.039696432650089264
+            ],
+            [
+              0.9930933117866516,
+              -0.11732693016529083
+            ],
+            [
+              0.983089804649353,
+              -0.18312424421310425
+            ],
+            [
+              0.9971415996551514,
+              -0.07555504888296127
+            ],
+            [
+              0.9620575904846191,
+              0.2728465497493744
+            ],
+            [
+              0.999961256980896,
+              0.008801167830824852
+            ]
+          ],
+          "b_perp_m": [
+            0.40978091955184937,
+            0.41115185618400574,
+            0.3489338755607605,
+            0.3187112510204315,
+            -0.36171093583106995,
+            0.3049718737602234
+          ],
+          "b_par_m": [
+            0.06490194797515869,
+            -0.05320538580417633,
+            0.06631599366664886,
+            -0.05934780091047287,
+            -0.02153291553258896,
+            0.03891488164663315
+          ],
+          "beta_0_deg": [
+            -6.2508320808410645,
+            6.657604217529297,
+            -8.019776344299316,
+            11.254474639892578,
+            9.84329605102539,
+            9.425159454345703
+          ]
+        },
+        "completed_count": 3,
+        "safe_completed_count": 3,
+        "completed_per_ep": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "safe_completed_per_ep": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "stage_A_steps": [
+          73,
+          74,
+          69,
+          72,
+          75,
+          72
+        ],
+        "stage_B_steps": [
+          495,
+          null,
+          315,
+          null,
+          453,
+          null
+        ],
+        "stage_C_uncapped": [
+          583,
+          null,
+          395,
+          null,
+          532,
+          null
+        ],
+        "capped_C_steps": [
+          583,
+          600,
+          395,
+          600,
+          532,
+          600
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          10.620756912676027,
+          9.99730646439051,
+          7.967924534669324,
+          7.944184856664426,
+          16.575461507484373,
+          11.286567851082452
+        ],
+        "ent_frames_per_ep": [
+          97,
+          62,
+          82,
+          65,
+          90,
+          32
+        ],
+        "bridge_attempted_count": 0,
+        "direct_stageB_without_bridge_count": 3,
+        "bridge_h12_accepted_count": 0,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 0,
+        "bridge_query_ferrs": [],
+        "bridge_per_ep": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "hard_osqp_calls": 535,
+        "hard_osqp_iters": 222850,
+        "soft_lp_calls": 18,
+        "soft_osqp_calls": 18,
+        "soft_osqp_iters": 7575,
+        "total_osqp_calls": 553,
+        "total_osqp_iters": 230425,
+        "upstream_planning_seconds": 2.7694663024740294,
+        "bridge_wall_seconds": 0.01525939954444766,
+        "bridge_h12_query_seconds": 0.0,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 31.048378202249296,
+        "world_step_seconds": 4.291186898830347,
+        "residual_glue_seconds": 32.42293559690006,
+        "elapsed_seconds": 70.54722639999818
+      },
+      "point_proj_serial_gpu0": {
+        "arm_mode": "point_proj_serial_gpu0",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "f97a45ff8e2792f8bfa28b54e419485f80364da6fb15e65b6723274f9edd967f",
+        "fault_sha256": "d97dae1e7107c3aa6fe16feb37dc587ebc9193dfb1d6f208f7e98e9465523a51",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              -0.0332767590880394,
+              0.1358453929424286
+            ],
+            [
+              -0.0874117761850357,
+              0.04068523645401001
+            ],
+            [
+              0.08401624113321304,
+              0.014045894145965576
+            ],
+            [
+              0.046366579830646515,
+              0.12698620557785034
+            ],
+            [
+              -0.08674389123916626,
+              -0.040841855108737946
+            ],
+            [
+              0.06979969888925552,
+              0.11085224151611328
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9992117881774902,
+              0.039696432650089264
+            ],
+            [
+              0.9930933117866516,
+              -0.11732693016529083
+            ],
+            [
+              0.983089804649353,
+              -0.18312424421310425
+            ],
+            [
+              0.9971415996551514,
+              -0.07555504888296127
+            ],
+            [
+              0.9620575904846191,
+              0.2728465497493744
+            ],
+            [
+              0.999961256980896,
+              0.008801167830824852
+            ]
+          ],
+          "b_perp_m": [
+            0.40978091955184937,
+            0.41115185618400574,
+            0.3489338755607605,
+            0.3187112510204315,
+            -0.36171093583106995,
+            0.3049718737602234
+          ],
+          "b_par_m": [
+            0.06490194797515869,
+            -0.05320538580417633,
+            0.06631599366664886,
+            -0.05934780091047287,
+            -0.02153291553258896,
+            0.03891488164663315
+          ],
+          "beta_0_deg": [
+            -6.2508320808410645,
+            6.657604217529297,
+            -8.019776344299316,
+            11.254474639892578,
+            9.84329605102539,
+            9.425159454345703
+          ]
+        },
+        "completed_count": 3,
+        "safe_completed_count": 3,
+        "completed_per_ep": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "safe_completed_per_ep": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "stage_A_steps": [
+          66,
+          64,
+          62,
+          60,
+          59,
+          61
+        ],
+        "stage_B_steps": [
+          291,
+          null,
+          232,
+          null,
+          315,
+          587
+        ],
+        "stage_C_uncapped": [
+          362,
+          null,
+          297,
+          null,
+          384,
+          null
+        ],
+        "capped_C_steps": [
+          362,
+          600,
+          297,
+          600,
+          384,
+          600
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          11.206843395833943,
+          11.382216380414146,
+          7.825683742845979,
+          8.451183175578942,
+          1.3316466650657444,
+          13.066818036350124
+        ],
+        "ent_frames_per_ep": [
+          154,
+          521,
+          70,
+          525,
+          175,
+          471
+        ],
+        "bridge_attempted_count": 4,
+        "direct_stageB_without_bridge_count": 0,
+        "bridge_h12_accepted_count": 3,
+        "bridge_h12_reject_reasons": {
+          "free_endpoint_relaxation_excludes_capture": 1
+        },
+        "bridge_h20_triggered_count": 1,
+        "bridge_h20_accepted_count": 1,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 0,
+        "bridge_query_ferrs": [
+          0.20648355782032013,
+          0.3235470652580261,
+          0.22512885928153992,
+          0.38062626123428345
+        ],
+        "bridge_per_ep": [
+          {
+            "attempted": true,
+            "entry_root_frame": 282,
+            "public_center_distance": 0.15101191401481628,
+            "query_ferr": 0.20648355782032013,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.07451372315111221,
+            "h12_seconds": 8.826007699943148,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 220,
+            "public_center_distance": 0.15438902378082275,
+            "query_ferr": 0.3235470652580261,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.04482145456167475,
+            "h12_seconds": 9.444479300058447,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 305,
+            "public_center_distance": 0.1591290384531021,
+            "query_ferr": 0.22512885928153992,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.11352596199980168,
+            "h12_seconds": 8.69938230002299,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 567,
+            "public_center_distance": 0.15977300703525543,
+            "query_ferr": 0.38062626123428345,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 20,
+            "h12_reason": "free_endpoint_relaxation_excludes_capture",
+            "h12_lower_bound": 0.21031153622208518,
+            "h12_seconds": 0.09735880000516772,
+            "h20_triggered": true,
+            "h20_reason": "accepted_nominal_only",
+            "h20_seconds": 58.9627482999349,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          }
+        ],
+        "hard_osqp_calls": 3632,
+        "hard_osqp_iters": 1110750,
+        "soft_lp_calls": 64,
+        "soft_osqp_calls": 64,
+        "soft_osqp_iters": 201700,
+        "total_osqp_calls": 3696,
+        "total_osqp_iters": 1312450,
+        "upstream_planning_seconds": 0.0,
+        "bridge_wall_seconds": 86.07121069985442,
+        "bridge_h12_query_seconds": 27.06722810002975,
+        "bridge_h20_query_seconds": 58.9627482999349,
+        "qp_wall_seconds": 167.50954350305256,
+        "world_step_seconds": 14.123372504021972,
+        "residual_glue_seconds": 308.96568449307233,
+        "elapsed_seconds": 576.6698112000013
+      },
+      "v3_ungated_serial_gpu0": {
+        "arm_mode": "v3_ungated_serial_gpu0",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "f97a45ff8e2792f8bfa28b54e419485f80364da6fb15e65b6723274f9edd967f",
+        "fault_sha256": "d97dae1e7107c3aa6fe16feb37dc587ebc9193dfb1d6f208f7e98e9465523a51",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              -0.0332767590880394,
+              0.1358453929424286
+            ],
+            [
+              -0.0874117761850357,
+              0.04068523645401001
+            ],
+            [
+              0.08401624113321304,
+              0.014045894145965576
+            ],
+            [
+              0.046366579830646515,
+              0.12698620557785034
+            ],
+            [
+              -0.08674389123916626,
+              -0.040841855108737946
+            ],
+            [
+              0.06979969888925552,
+              0.11085224151611328
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9992117881774902,
+              0.039696432650089264
+            ],
+            [
+              0.9930933117866516,
+              -0.11732693016529083
+            ],
+            [
+              0.983089804649353,
+              -0.18312424421310425
+            ],
+            [
+              0.9971415996551514,
+              -0.07555504888296127
+            ],
+            [
+              0.9620575904846191,
+              0.2728465497493744
+            ],
+            [
+              0.999961256980896,
+              0.008801167830824852
+            ]
+          ],
+          "b_perp_m": [
+            0.40978091955184937,
+            0.41115185618400574,
+            0.3489338755607605,
+            0.3187112510204315,
+            -0.36171093583106995,
+            0.3049718737602234
+          ],
+          "b_par_m": [
+            0.06490194797515869,
+            -0.05320538580417633,
+            0.06631599366664886,
+            -0.05934780091047287,
+            -0.02153291553258896,
+            0.03891488164663315
+          ],
+          "beta_0_deg": [
+            -6.2508320808410645,
+            6.657604217529297,
+            -8.019776344299316,
+            11.254474639892578,
+            9.84329605102539,
+            9.425159454345703
+          ]
+        },
+        "completed_count": 6,
+        "safe_completed_count": 6,
+        "completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "safe_completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stage_A_steps": [
+          62,
+          62,
+          60,
+          60,
+          62,
+          61
+        ],
+        "stage_B_steps": [
+          237,
+          266,
+          208,
+          245,
+          234,
+          236
+        ],
+        "stage_C_uncapped": [
+          312,
+          327,
+          289,
+          320,
+          298,
+          313
+        ],
+        "capped_C_steps": [
+          312,
+          327,
+          289,
+          320,
+          298,
+          313
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          13.116748466615618,
+          7.989761826649177,
+          9.830346584749627,
+          3.402529634034701,
+          14.054669010163028,
+          14.42662952970894
+        ],
+        "ent_frames_per_ep": [
+          47,
+          112,
+          26,
+          55,
+          50,
+          44
+        ],
+        "bridge_attempted_count": 4,
+        "direct_stageB_without_bridge_count": 2,
+        "bridge_h12_accepted_count": 4,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 0,
+        "bridge_query_ferrs": [
+          0.17190824449062347,
+          0.35268664360046387,
+          0.19162778556346893,
+          0.1627599596977234
+        ],
+        "bridge_per_ep": [
+          {
+            "attempted": true,
+            "entry_root_frame": 235,
+            "public_center_distance": 0.1594008207321167,
+            "query_ferr": 0.17190824449062347,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.033182415727762565,
+            "h12_seconds": 8.790031300042756,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 196,
+            "public_center_distance": 0.15845350921154022,
+            "query_ferr": 0.35268664360046387,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.1492242887067194,
+            "h12_seconds": 9.595704199979082,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 230,
+            "public_center_distance": 0.15694819390773773,
+            "query_ferr": 0.19162778556346893,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.03378460449888076,
+            "h12_seconds": 8.794774899957702,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          {
+            "attempted": true,
+            "entry_root_frame": 234,
+            "public_center_distance": 0.15914872288703918,
+            "query_ferr": 0.1627599596977234,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.04559450409304894,
+            "h12_seconds": 9.0386193000013,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          }
+        ],
+        "hard_osqp_calls": 1458,
+        "hard_osqp_iters": 637575,
+        "soft_lp_calls": 99,
+        "soft_osqp_calls": 99,
+        "soft_osqp_iters": 147675,
+        "total_osqp_calls": 1557,
+        "total_osqp_iters": 785250,
+        "upstream_planning_seconds": 36.189960701274686,
+        "bridge_wall_seconds": 36.2588339978829,
+        "bridge_h12_query_seconds": 36.21912969998084,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 76.72034210152924,
+        "world_step_seconds": 4.31475620099809,
+        "residual_glue_seconds": 72.88688369828742,
+        "elapsed_seconds": 226.37077669997234
+      },
+      "v3_b_exit_base_serial_gpu0": {
+        "arm_mode": "v3_b_exit_base_serial_gpu0",
+        "tp_keys": [
+          "actor_action",
+          "fallback_action",
+          "action",
+          "requested_force",
+          "applied_force",
+          "stage",
+          "stage_before",
+          "reached",
+          "complete",
+          "contact",
+          "distance",
+          "exact_error",
+          "reference_error",
+          "selected_code",
+          "remaining",
+          "query",
+          "stalled",
+          "rolling_progress",
+          "actuator_scale",
+          "actor_deviation_squared",
+          "relative_actor_deviation_squared",
+          "safety_intervention",
+          "safety_residual",
+          "projection_alpha",
+          "corridor_width",
+          "corridor_center_trace",
+          "corridor_direction_trace",
+          "challenge_pose_phase",
+          "corridor_center",
+          "corridor_direction",
+          "corridor_width_batch",
+          "observed_corridor_width",
+          "conservative_corridor_width",
+          "waypoint_positions",
+          "task_commands",
+          "initial_contacts",
+          "dynamic_start_width",
+          "dynamic_min_width",
+          "dynamic_close_start",
+          "initial_positions",
+          "base_corridor_center",
+          "base_corridor_direction",
+          "challenge_shift",
+          "challenge_angle",
+          "positions"
+        ],
+        "geometry_sha256": "f97a45ff8e2792f8bfa28b54e419485f80364da6fb15e65b6723274f9edd967f",
+        "fault_sha256": "d97dae1e7107c3aa6fe16feb37dc587ebc9193dfb1d6f208f7e98e9465523a51",
+        "asymmetric_scene_draws": {
+          "mission_center": [
+            [
+              -0.0332767590880394,
+              0.1358453929424286
+            ],
+            [
+              -0.0874117761850357,
+              0.04068523645401001
+            ],
+            [
+              0.08401624113321304,
+              0.014045894145965576
+            ],
+            [
+              0.046366579830646515,
+              0.12698620557785034
+            ],
+            [
+              -0.08674389123916626,
+              -0.040841855108737946
+            ],
+            [
+              0.06979969888925552,
+              0.11085224151611328
+            ]
+          ],
+          "mission_direction": [
+            [
+              0.9992117881774902,
+              0.039696432650089264
+            ],
+            [
+              0.9930933117866516,
+              -0.11732693016529083
+            ],
+            [
+              0.983089804649353,
+              -0.18312424421310425
+            ],
+            [
+              0.9971415996551514,
+              -0.07555504888296127
+            ],
+            [
+              0.9620575904846191,
+              0.2728465497493744
+            ],
+            [
+              0.999961256980896,
+              0.008801167830824852
+            ]
+          ],
+          "b_perp_m": [
+            0.40978091955184937,
+            0.41115185618400574,
+            0.3489338755607605,
+            0.3187112510204315,
+            -0.36171093583106995,
+            0.3049718737602234
+          ],
+          "b_par_m": [
+            0.06490194797515869,
+            -0.05320538580417633,
+            0.06631599366664886,
+            -0.05934780091047287,
+            -0.02153291553258896,
+            0.03891488164663315
+          ],
+          "beta_0_deg": [
+            -6.2508320808410645,
+            6.657604217529297,
+            -8.019776344299316,
+            11.254474639892578,
+            9.84329605102539,
+            9.425159454345703
+          ]
+        },
+        "completed_count": 6,
+        "safe_completed_count": 6,
+        "completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "safe_completed_per_ep": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stage_A_steps": [
+          62,
+          62,
+          60,
+          60,
+          62,
+          61
+        ],
+        "stage_B_steps": [
+          252,
+          319,
+          214,
+          325,
+          239,
+          294
+        ],
+        "stage_C_uncapped": [
+          321,
+          379,
+          291,
+          385,
+          303,
+          352
+        ],
+        "capped_C_steps": [
+          321,
+          379,
+          291,
+          385,
+          303,
+          352
+        ],
+        "init_contacts_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_contact_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all600_overlap_frames_per_ep": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_literal_gap_mm_per_ep": [
+          7.7088737290842975,
+          10.243995661919609,
+          8.355936762462878,
+          10.387043630490616,
+          14.054768965808067,
+          14.107929134571096
+        ],
+        "ent_frames_per_ep": [
+          80,
+          77,
+          28,
+          90,
+          39,
+          36
+        ],
+        "bridge_attempted_count": 2,
+        "direct_stageB_without_bridge_count": 4,
+        "bridge_h12_accepted_count": 2,
+        "bridge_h12_reject_reasons": {},
+        "bridge_h20_triggered_count": 0,
+        "bridge_h20_accepted_count": 0,
+        "bridge_both_failed_count": 0,
+        "bridge_plan_exhausted_count": 0,
+        "bridge_query_ferrs": [
+          0.32823020219802856,
+          0.16359755396842957
+        ],
+        "bridge_per_ep": [
+          null,
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 202,
+            "public_center_distance": 0.15794306993484497,
+            "query_ferr": 0.32823020219802856,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.12012621861047643,
+            "h12_seconds": 9.34676920005586,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          null,
+          {
+            "attempted": true,
+            "entry_root_frame": 237,
+            "public_center_distance": 0.1564262956380844,
+            "query_ferr": 0.16359755396842957,
+            "query_ferr_source_key": "exact_error",
+            "accepted": true,
+            "accepted_horizon": 12,
+            "h12_reason": "accepted_nominal_only",
+            "h12_lower_bound": 0.018907652127594855,
+            "h12_seconds": 8.791387100005522,
+            "h20_triggered": false,
+            "h20_reason": null,
+            "h20_seconds": 0.0,
+            "exit_reasons": [
+              "stage_changed"
+            ]
+          },
+          null
+        ],
+        "hard_osqp_calls": 1725,
+        "hard_osqp_iters": 758650,
+        "soft_lp_calls": 57,
+        "soft_osqp_calls": 57,
+        "soft_osqp_iters": 145050,
+        "total_osqp_calls": 1782,
+        "total_osqp_iters": 903700,
+        "upstream_planning_seconds": 54.26281529630069,
+        "bridge_wall_seconds": 18.174557002843358,
+        "bridge_h12_query_seconds": 18.138156300061382,
+        "bridge_h20_query_seconds": 0.0,
+        "qp_wall_seconds": 86.17813400318846,
+        "world_step_seconds": 5.166942899115384,
+        "residual_glue_seconds": 74.44774849852547,
+        "elapsed_seconds": 238.23019769997336
+      }
+    }
+  }
+}

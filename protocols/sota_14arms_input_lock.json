@@ -1,0 +1,515 @@
+{
+  "experiment": "sota_traditional_ablation_suite_v1",
+  "physical_gpu": 0,
+  "episodes_per_batch": 6,
+  "horizon": 600,
+  "unseen_batches": [
+    {
+      "batch": "u0",
+      "scene_seed": 847531201,
+      "fault_seed": 947531201
+    },
+    {
+      "batch": "u1",
+      "scene_seed": 847531202,
+      "fault_seed": 947531202
+    },
+    {
+      "batch": "u2",
+      "scene_seed": 847531203,
+      "fault_seed": 947531203
+    },
+    {
+      "batch": "u3",
+      "scene_seed": 847531204,
+      "fault_seed": 947531204
+    }
+  ],
+  "new_arms": [
+    "pd_cbf_only",
+    "erc_cbf_only",
+    "passage_gnn_cbf_only",
+    "pd_point_proj",
+    "erc_point_proj",
+    "passage_gnn_point_proj",
+    "mppi_sampling_no_bridge",
+    "v3_exit_no_bridge",
+    "abl_funnel_only",
+    "abl_drive_exit_no_funnel",
+    "abl_funnel_exit_no_drive"
+  ],
+  "sealed_reference_arms": [
+    "point_proj_serial_gpu0",
+    "v3_ungated_serial_gpu0",
+    "v3_b_exit_base_serial_gpu0"
+  ],
+  "schedule": [
+    {
+      "index": 0,
+      "batch": "u0",
+      "scene_seed": 847531201,
+      "fault_seed": 947531201,
+      "arm_mode": "pd_cbf_only",
+      "gpu": 0,
+      "run_name": "u0_pd_cbf_only"
+    },
+    {
+      "index": 1,
+      "batch": "u0",
+      "scene_seed": 847531201,
+      "fault_seed": 947531201,
+      "arm_mode": "erc_cbf_only",
+      "gpu": 0,
+      "run_name": "u0_erc_cbf_only"
+    },
+    {
+      "index": 2,
+      "batch": "u0",
+      "scene_seed": 847531201,
+      "fault_seed": 947531201,
+      "arm_mode": "passage_gnn_cbf_only",
+      "gpu": 0,
+      "run_name": "u0_passage_gnn_cbf_only"
+    },
+    {
+      "index": 3,
+      "batch": "u1",
+      "scene_seed": 847531202,
+      "fault_seed": 947531202,
+      "arm_mode": "erc_cbf_only",
+      "gpu": 0,
+      "run_name": "u1_erc_cbf_only"
+    },
+    {
+      "index": 4,
+      "batch": "u1",
+      "scene_seed": 847531202,
+      "fault_seed": 947531202,
+      "arm_mode": "passage_gnn_cbf_only",
+      "gpu": 0,
+      "run_name": "u1_passage_gnn_cbf_only"
+    },
+    {
+      "index": 5,
+      "batch": "u1",
+      "scene_seed": 847531202,
+      "fault_seed": 947531202,
+      "arm_mode": "pd_cbf_only",
+      "gpu": 0,
+      "run_name": "u1_pd_cbf_only"
+    },
+    {
+      "index": 6,
+      "batch": "u2",
+      "scene_seed": 847531203,
+      "fault_seed": 947531203,
+      "arm_mode": "passage_gnn_cbf_only",
+      "gpu": 0,
+      "run_name": "u2_passage_gnn_cbf_only"
+    },
+    {
+      "index": 7,
+      "batch": "u2",
+      "scene_seed": 847531203,
+      "fault_seed": 947531203,
+      "arm_mode": "pd_cbf_only",
+      "gpu": 0,
+      "run_name": "u2_pd_cbf_only"
+    },
+    {
+      "index": 8,
+      "batch": "u2",
+      "scene_seed": 847531203,
+      "fault_seed": 947531203,
+      "arm_mode": "erc_cbf_only",
+      "gpu": 0,
+      "run_name": "u2_erc_cbf_only"
+    },
+    {
+      "index": 9,
+      "batch": "u3",
+      "scene_seed": 847531204,
+      "fault_seed": 947531204,
+      "arm_mode": "pd_cbf_only",
+      "gpu": 0,
+      "run_name": "u3_pd_cbf_only"
+    },
+    {
+      "index": 10,
+      "batch": "u3",
+      "scene_seed": 847531204,
+      "fault_seed": 947531204,
+      "arm_mode": "erc_cbf_only",
+      "gpu": 0,
+      "run_name": "u3_erc_cbf_only"
+    },
+    {
+      "index": 11,
+      "batch": "u3",
+      "scene_seed": 847531204,
+      "fault_seed": 947531204,
+      "arm_mode": "passage_gnn_cbf_only",
+      "gpu": 0,
+      "run_name": "u3_passage_gnn_cbf_only"
+    },
+    {
+      "index": 12,
+      "batch": "u0",
+      "scene_seed": 847531201,
+      "fault_seed": 947531201,
+      "arm_mode": "pd_point_proj",
+      "gpu": 0,
+      "run_name": "u0_pd_point_proj"
+    },
+    {
+      "index": 13,
+      "batch": "u0",
+      "scene_seed": 847531201,
+      "fault_seed": 947531201,
+      "arm_mode": "erc_point_proj",
+      "gpu": 0,
+      "run_name": "u0_erc_point_proj"
+    },
+    {
+      "index": 14,
+      "batch": "u0",
+      "scene_seed": 847531201,
+      "fault_seed": 947531201,
+      "arm_mode": "passage_gnn_point_proj",
+      "gpu": 0,
+      "run_name": "u0_passage_gnn_point_proj"
+    },
+    {
+      "index": 15,
+      "batch": "u1",
+      "scene_seed": 847531202,
+      "fault_seed": 947531202,
+      "arm_mode": "erc_point_proj",
+      "gpu": 0,
+      "run_name": "u1_erc_point_proj"
+    },
+    {
+      "index": 16,
+      "batch": "u1",
+      "scene_seed": 847531202,
+      "fault_seed": 947531202,
+      "arm_mode": "passage_gnn_point_proj",
+      "gpu": 0,
+      "run_name": "u1_passage_gnn_point_proj"
+    },
+    {
+      "index": 17,
+      "batch": "u1",
+      "scene_seed": 847531202,
+      "fault_seed": 947531202,
+      "arm_mode": "pd_point_proj",
+      "gpu": 0,
+      "run_name": "u1_pd_point_proj"
+    },
+    {
+      "index": 18,
+      "batch": "u2",
+      "scene_seed": 847531203,
+      "fault_seed": 947531203,
+      "arm_mode": "passage_gnn_point_proj",
+      "gpu": 0,
+      "run_name": "u2_passage_gnn_point_proj"
+    },
+    {
+      "index": 19,
+      "batch": "u2",
+      "scene_seed": 847531203,
+      "fault_seed": 947531203,
+      "arm_mode": "pd_point_proj",
+      "gpu": 0,
+      "run_name": "u2_pd_point_proj"
+    },
+    {
+      "index": 20,
+      "batch": "u2",
+      "scene_seed": 847531203,
+      "fault_seed": 947531203,
+      "arm_mode": "erc_point_proj",
+      "gpu": 0,
+      "run_name": "u2_erc_point_proj"
+    },
+    {
+      "index": 21,
+      "batch": "u3",
+      "scene_seed": 847531204,
+      "fault_seed": 947531204,
+      "arm_mode": "pd_point_proj",
+      "gpu": 0,
+      "run_name": "u3_pd_point_proj"
+    },
+    {
+      "index": 22,
+      "batch": "u3",
+      "scene_seed": 847531204,
+      "fault_seed": 947531204,
+      "arm_mode": "erc_point_proj",
+      "gpu": 0,
+      "run_name": "u3_erc_point_proj"
+    },
+    {
+      "index": 23,
+      "batch": "u3",
+      "scene_seed": 847531204,
+      "fault_seed": 947531204,
+      "arm_mode": "passage_gnn_point_proj",
+      "gpu": 0,
+      "run_name": "u3_passage_gnn_point_proj"
+    },
+    {
+      "index": 24,
+      "batch": "u0",
+      "scene_seed": 847531201,
+      "fault_seed": 947531201,
+      "arm_mode": "mppi_sampling_no_bridge",
+      "gpu": 0,
+      "run_name": "u0_mppi_sampling_no_bridge"
+    },
+    {
+      "index": 25,
+      "batch": "u0",
+      "scene_seed": 847531201,
+      "fault_seed": 947531201,
+      "arm_mode": "v3_exit_no_bridge",
+      "gpu": 0,
+      "run_name": "u0_v3_exit_no_bridge"
+    },
+    {
+      "index": 26,
+      "batch": "u1",
+      "scene_seed": 847531202,
+      "fault_seed": 947531202,
+      "arm_mode": "mppi_sampling_no_bridge",
+      "gpu": 0,
+      "run_name": "u1_mppi_sampling_no_bridge"
+    },
+    {
+      "index": 27,
+      "batch": "u1",
+      "scene_seed": 847531202,
+      "fault_seed": 947531202,
+      "arm_mode": "v3_exit_no_bridge",
+      "gpu": 0,
+      "run_name": "u1_v3_exit_no_bridge"
+    },
+    {
+      "index": 28,
+      "batch": "u2",
+      "scene_seed": 847531203,
+      "fault_seed": 947531203,
+      "arm_mode": "mppi_sampling_no_bridge",
+      "gpu": 0,
+      "run_name": "u2_mppi_sampling_no_bridge"
+    },
+    {
+      "index": 29,
+      "batch": "u2",
+      "scene_seed": 847531203,
+      "fault_seed": 947531203,
+      "arm_mode": "v3_exit_no_bridge",
+      "gpu": 0,
+      "run_name": "u2_v3_exit_no_bridge"
+    },
+    {
+      "index": 30,
+      "batch": "u3",
+      "scene_seed": 847531204,
+      "fault_seed": 947531204,
+      "arm_mode": "mppi_sampling_no_bridge",
+      "gpu": 0,
+      "run_name": "u3_mppi_sampling_no_bridge"
+    },
+    {
+      "index": 31,
+      "batch": "u3",
+      "scene_seed": 847531204,
+      "fault_seed": 947531204,
+      "arm_mode": "v3_exit_no_bridge",
+      "gpu": 0,
+      "run_name": "u3_v3_exit_no_bridge"
+    },
+    {
+      "index": 32,
+      "batch": "u0",
+      "scene_seed": 847531201,
+      "fault_seed": 947531201,
+      "arm_mode": "abl_funnel_only",
+      "gpu": 0,
+      "run_name": "u0_abl_funnel_only"
+    },
+    {
+      "index": 33,
+      "batch": "u0",
+      "scene_seed": 847531201,
+      "fault_seed": 947531201,
+      "arm_mode": "abl_drive_exit_no_funnel",
+      "gpu": 0,
+      "run_name": "u0_abl_drive_exit_no_funnel"
+    },
+    {
+      "index": 34,
+      "batch": "u0",
+      "scene_seed": 847531201,
+      "fault_seed": 947531201,
+      "arm_mode": "abl_funnel_exit_no_drive",
+      "gpu": 0,
+      "run_name": "u0_abl_funnel_exit_no_drive"
+    },
+    {
+      "index": 35,
+      "batch": "u1",
+      "scene_seed": 847531202,
+      "fault_seed": 947531202,
+      "arm_mode": "abl_drive_exit_no_funnel",
+      "gpu": 0,
+      "run_name": "u1_abl_drive_exit_no_funnel"
+    },
+    {
+      "index": 36,
+      "batch": "u1",
+      "scene_seed": 847531202,
+      "fault_seed": 947531202,
+      "arm_mode": "abl_funnel_exit_no_drive",
+      "gpu": 0,
+      "run_name": "u1_abl_funnel_exit_no_drive"
+    },
+    {
+      "index": 37,
+      "batch": "u1",
+      "scene_seed": 847531202,
+      "fault_seed": 947531202,
+      "arm_mode": "abl_funnel_only",
+      "gpu": 0,
+      "run_name": "u1_abl_funnel_only"
+    },
+    {
+      "index": 38,
+      "batch": "u2",
+      "scene_seed": 847531203,
+      "fault_seed": 947531203,
+      "arm_mode": "abl_funnel_exit_no_drive",
+      "gpu": 0,
+      "run_name": "u2_abl_funnel_exit_no_drive"
+    },
+    {
+      "index": 39,
+      "batch": "u2",
+      "scene_seed": 847531203,
+      "fault_seed": 947531203,
+      "arm_mode": "abl_funnel_only",
+      "gpu": 0,
+      "run_name": "u2_abl_funnel_only"
+    },
+    {
+      "index": 40,
+      "batch": "u2",
+      "scene_seed": 847531203,
+      "fault_seed": 947531203,
+      "arm_mode": "abl_drive_exit_no_funnel",
+      "gpu": 0,
+      "run_name": "u2_abl_drive_exit_no_funnel"
+    },
+    {
+      "index": 41,
+      "batch": "u3",
+      "scene_seed": 847531204,
+      "fault_seed": 947531204,
+      "arm_mode": "abl_funnel_only",
+      "gpu": 0,
+      "run_name": "u3_abl_funnel_only"
+    },
+    {
+      "index": 42,
+      "batch": "u3",
+      "scene_seed": 847531204,
+      "fault_seed": 947531204,
+      "arm_mode": "abl_drive_exit_no_funnel",
+      "gpu": 0,
+      "run_name": "u3_abl_drive_exit_no_funnel"
+    },
+    {
+      "index": 43,
+      "batch": "u3",
+      "scene_seed": 847531204,
+      "fault_seed": 947531204,
+      "arm_mode": "abl_funnel_exit_no_drive",
+      "gpu": 0,
+      "run_name": "u3_abl_funnel_exit_no_drive"
+    }
+  ],
+  "aux_sha256": {
+    "protocol_md": "102c0a1d1afa97fb87c4a2eab7c1c91c137f9688665b921bdfe00d61271b6ef6",
+    "run_suite_py": "f20844e2afa86985cfc5920bfba8244f043c015949c7c030a430b31892a4074d",
+    "holdout_common_eval_py": "b9e90620434cb93b30a0a8143333d0f147111bc20c3e4e1ae34b471abe776fb6",
+    "holdout_lock_json": "932be066d05470f3a84bc9e71d091326fa5ad43656b17f4067861f61a1f61578",
+    "passage_gnn_pt": "234c299087c098fa4934ec3d7d2358618e672f47f87d849ec7295773456e93d8",
+    "pd_protocol_json": "b144daf051c920e8accca4f4d0ef00a12b163c61d968a972d64325b3c31a04b6",
+    "erc_adapter_py": "47cf18c7189f9aac8d002709c2c40a2398ee7992783619c3c1a9295bc90cc1b3",
+    "passage_adapter_py": "2cec97fa2078db206fd9788929051f96d664eb6eab34e729265be75d612fd2a0"
+  },
+  "workspace_locked_file_count": 58,
+  "workspace_hashes": {
+    "research/native_headroom_check_v1/analyse.py": "1f4b903da269773ee9a8526213d247a02fc2ae6d13262db419d73680cf859887",
+    "research/native_headroom_check_v1/common.py": "574204d9150a42d2b9e44b251e9de5b1bec867a3ba0d36a69ef0d64336cabbce",
+    "research/native_headroom_check_v1/driver.py": "70cf4947cf5548521b9ba8f50fff55d77c416f4b6da2f6e8d553f5fb456ac3fe",
+    "research/native_headroom_check_v1/preflight.py": "fcf2f0cc91676ed4624faffc58971914f007446d5e8eaa0c58fd7796be1f9a60",
+    "research/native_headroom_check_v1/run.py": "98b2ff6859cb9409d791d55d346e163dfc110260982e569e1d29960bc8dbd07d",
+    "research/native_headroom_check_v1/test_manifest.py": "c3c1900f91c3f59df2858b8a2f9ad84fc097d881396400e7d0516afc91c54e78",
+    "research/native_headroom_check_v1/PROTOCOL.md": "c53e60cdbc6a41d9b41d6e3566406265fcaa770c102f1703960ab7062ba695d5",
+    "research/native_headroom_check_v1/tests.xml": "a5ae4e069a902cae2e1f8bf23ff81d70727e1d56463e4920d2e18b87a50e63d7",
+    "research/gradient_mpc_reference_v1/controller.py": "5510176799cf705c9980943629a131a0be5a8ee4c6aab2dd4bc715193dafdd80",
+    "research/mppi_open_calibration_v1/controller.py": "538c0f739bb5ce7407150816143598a56f55441c0c79b9a6d6c476731529248c",
+    "research/mppi_execution_reference_v1/adapter.py": "d980c9a0adf4ef1e4ffc642148d82802381c9a40c0e0bb17cbf22f79be3b5d98",
+    "research/mppi_execution_reference_v1/model.py": "0ceed4f7a6d7b045e754f7a15289ca28a5a41cf35f9f2e258d59194cc97a9f61",
+    "research/exit_gated_task_reference_v1/adapter.py": "8d55d1ad56061eddc7949dbc2b5ff1636670caf9c9a075f22b422c9a211a06e4",
+    "research/exit_gated_task_reference_v1/controller.py": "f6d0389667e0cff2ee59a47cb82bcabd144e794e188d270b54be6ff127614466",
+    "research/exit_gated_task_reference_v1/cost.py": "486af3caa3bc192ac85842df7420ffda60d420960c645d895dd5ffe95939a29e",
+    "research/exit_gated_task_reference_v1/gate.py": "a209784a7bfecfa9622d783329c11d6bd7bce81485778e0f9c59100d50d80364",
+    "research/cvar_new_scene_check_v1/run.py": "ec8f6c0b31f28d7dd49e6cfdf3d6aa1bf76e65efb4b5f1de42f4789ef60e4733",
+    "research/mission_external_reference_v1/integration.py": "5181f8978c772438fe8baf998db01c89ef236178fe00be2d3b8d284b2d773d63",
+    "research/mission_external_reference_v1/design.py": "1b1af2cdd9b5b6285f437c1749a4bb6a432626d73c1f53cdd5d54fea0a6c0972",
+    "research/strong_reference_seed_transfer_v1/run_job.py": "66cca7aee066a8ce44824187d2f5fa0d993d4c26fa3297d86eafa556aed45eca",
+    "research/projection_cost_contract_v1/model_payloads.npz": "72a0800a273b53fe019fd608701de54fe34e92e06ccdbe1b11fca4cf5c27a071",
+    "research/native_headroom_batch_runtime_v1/analyse.py": "cf4a537590b163bedc0b5a894ed74ee44b0c11892a99904c87b87e1054175c81",
+    "research/native_headroom_batch_runtime_v1/common.py": "001ee9c8660514f68cd090b096a2ae87d2e170bc81024c366039a45179009ae8",
+    "research/native_headroom_batch_runtime_v1/driver.py": "abada37a7bf3722f84d663a95215341c18778ffc88910c01e213e6f56dbd657d",
+    "research/native_headroom_batch_runtime_v1/recording.py": "c4c64b892fea1b762059a16c9bb24296fad35dc879d296f5d5f255c152e6c916",
+    "research/native_headroom_batch_runtime_v1/run.py": "0f9b8984d17a2dc775d36c30f3c833bd986bcebf59d31f15c6a9d4e00ca4008a",
+    "research/native_headroom_batch_runtime_v1/test_recording.py": "ae641f03eb6b1c5d09a75547bbc1aaed5b8fe52a649ff57f6758593c76dedc69",
+    "research/native_headroom_batch_runtime_v1/PROTOCOL.md": "987c650b085ae75f05c19ac480e8edd1a0ddd9f816ca2c4e8aa23540ea8ae753",
+    "research/native_headroom_batch_runtime_v1/tests.xml": "c6c39ccdf4c3a2d194e293f2264538cd98c952ce2034e3b1bc2da738f9028884",
+    "research/native_headroom_batch_runtime_v1/TEST_IMPORT_NOTE.md": "2285dd2735a564eced301d173ea9be6b6b754437fbca76090e4b974e86ce3c73",
+    "research/native_headroom_check_v1/inventory.json": "ddfe424659a085de22f518620cc33f31efbf038a2b9505734ecc849a9945be42",
+    "research/native_headroom_check_v1/status.json": "dd6996da62d209e755edf85533f03effd1c9bc66edb76783bac777adadcb1d6b",
+    "research/mission_clearance_reference_v1/run.py": "1da63b7879e4138e189c3400bfb7d9d7d9a4f3931e69e26fce7aa45758f131c3",
+    "research/native_headroom_batch_runtime_v1/preflight_gpu0.json": "9dcd0d70dd2d1b85c13ea8e4da5cd02489c1ced18ce3f141e7c8c2823bcb6625",
+    "research/native_headroom_batch_runtime_v1/preflight_gpu1.json": "e5345bc5e07691ecf0662012edfccbc1ebd62f5afca51849df385bbfabcc6087",
+    "research/native_24scene_mechanism_ablation_v1/analyse.py": "304b2512680fbbd064deadc4f97b1199f08858eaaad8c1daffb67086b5da7ee6",
+    "research/native_24scene_mechanism_ablation_v1/common.py": "0e04591ad085623fc83bd1c4d3ad3724cf1dbb446a3da8c47ac580f540edb580",
+    "research/native_24scene_mechanism_ablation_v1/driver.py": "920e6313588f0f4a837a7b3e46f9af178a625ab646032c8c52aa0be227aa5267",
+    "research/native_24scene_mechanism_ablation_v1/finalize.py": "9746ca34fa5bd4fcf9620839803d9b73bad558fb430cfc2fb98d4ebe77df429f",
+    "research/native_24scene_mechanism_ablation_v1/run.py": "c45190ad61bbb89bca8a8f4d14059b90182e729e637636a92c1e8b289ff719ba",
+    "research/native_24scene_mechanism_ablation_v1/test_protocol.py": "885ef594baec49c13cf4c6b78971e4ae84012c0bed4ad64b4fc7f2b5429efd20",
+    "research/native_24scene_mechanism_ablation_v1/PROTOCOL.md": "9818d0a458e2efccc153d86506c46715476ac6b5b20f479b3a902171d07315e5",
+    "research/native_24scene_mechanism_ablation_v1/tests.xml": "2616fc6aeb78eb624e6bb4273baa96c18eeb7d9ed2dea1c199fa94ea48aacb0f",
+    "research/native_headroom_batch_runtime_v1/inventory.json": "63dd3f7ba5f0d3e840a09af0eb3a756da674d302fb6578afc75af8416a0bca4b",
+    "research/native_headroom_batch_runtime_v1/status.json": "c970a8cd72d34e0113e7725de858b600dc362c3093965eab9be3539a7eba5c82",
+    "research/cvar_new_scene_check_v1/inventory.json": "cc499094677f89ece2c3ef1a065646283aa46c76a003bc19cb50a376c5259022",
+    "research/cvar_new_scene_check_v1/status.json": "8a05dba815854ebd0960b0fb550a0dc067f082d36cf8b00c1dbd19c95937f630",
+    "research/cvar_new_scene_checkpoint_v1/inventory.json": "b1b4630828f6b980e5529bc7124d564fdd702030befa646c4a817bca4dd139dd",
+    "research/cvar_new_scene_checkpoint_v1/REPORT_zh.md": "13cf70631735ddb5973d01b6696ce7c8fc13c2e687d23b91b39b6f9020246298",
+    "research/cvar_terminal_reuse_qualification_v1/inventory.json": "e0dda594a96d88aade0239af373b9459371b7518a90752dbdb57657bb7e14111",
+    "research/cvar_terminal_reuse_qualification_v1/status.json": "d8f9a4bddfc21ea20b55cdec3abf841c0176f22815236850d4677329f438f659",
+    "research/B_native_restoration_baseline_v1/native_run.py": "99f8afa859ac94247458f1c3870fcbeb83c0009da2fbc84250be21ae16edf618",
+    "research/parameter_information_routing_v1/run.py": "c7b5794e15ebfbe702c46c7327e4f3f93eca381c264aa3a6e13c9d14b31ad9b5",
+    "research/public_model_validation_native_v1/controller.py": "a5df1b926adf6963380b27a40e304dc7c3b918efd76b7fcac45bc284c0f504da",
+    "research/native_admission_reference_v1/controller.py": "6f0b915beb23a23d2099e86473286fb1f69f32ce30ce6493e7af9bb5fb543cf2",
+    "research/native_admission_reference_v1/integration/native_runner.py": "43727abc483d70c24a5b5fa07151d42fc533d6d5126622a79f7b8fdb609b4713",
+    "research/native_24scene_mechanism_ablation_v1/preflight_gpu0.json": "9dcd0d70dd2d1b85c13ea8e4da5cd02489c1ced18ce3f141e7c8c2823bcb6625",
+    "research/native_24scene_mechanism_ablation_v1/preflight_gpu1.json": "e5345bc5e07691ecf0662012edfccbc1ebd62f5afca51849df385bbfabcc6087"
+  }
+}
