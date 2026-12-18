@@ -80,15 +80,15 @@ def main() -> None:
 
     # 3. 14-arm benchmark on frozen u0..u3 scenes
     b14_rows = load_csv("unseen_24scenes_14arms_full_benchmark.csv")
-    fig4_rows = {r["arm"]: r for r in load_csv("fig4_baselines_and_ablations.csv")}
-    assert len(b14_rows) == 336 and len(fig4_rows) == 14
+    fig5_rows = {r["arm"]: r for r in load_csv("fig5_baselines_and_ablations.csv")}
+    assert len(b14_rows) == 336 and len(fig5_rows) == 14
 
     pd_pp = [r for r in b14_rows if r["arm"] == "pd_point_proj"]
     assert len(pd_pp) == 24 and sum(int(r["safe_completed_ABC"]) for r in pd_pp) == 24
     deltas_vs_pd = [int(r["delta_C_gate_minus_arm"]) for r in pd_pp]
     assert all(d < 0 for d in deltas_vs_pd)
     assert round(float(np.mean(deltas_vs_pd)), 2) == -95.67
-    assert round(float(fig4_rows["pd_point_proj"]["internal_elapsed_s"]), 2) == 194.14
+    assert round(float(fig5_rows["pd_point_proj"]["internal_elapsed_s"]), 2) == 194.14
 
     # 4. Asymmetric offset narrow-corridor suite (a0..a3, 24 scenes x 5 arms)
     asym_rows = load_csv("asymmetric_24scenes_5arms_summary.csv")
@@ -115,9 +115,17 @@ def main() -> None:
     assert sum(int(r["bridge_h20_triggered"]) for r in gate_asym) == 0
     assert round(float(np.mean([int(r["delta_C_arm_minus_v3_ungated"]) for r in gate_asym])), 2) == 23.92
 
-    # 5. Figure 1(c) snapshot check
+    # 5. Figure source tables & JSON snapshots check
     snap = json.loads((DATA_DIR / "fig1_panel_c_u0_ep4_snapshots.json").read_text(encoding="utf-8"))
     assert "v3_ungated" in snap and "v3_b_exit_base" in snap
+    assert round(float(snap["v3_ungated"]["robot5_x_corr_m"]), 6) == 0.429666
+    assert round(float(snap["v3_b_exit_base"]["robot5_x_corr_m"]), 6) == 0.491228
+    fig3_phase = load_csv("fig3_unseen_handover_phase_portrait.csv")
+    fig4_timing = load_csv("fig4_handover_and_stage_timing.csv")
+    fig6_paired = load_csv("fig6_asymmetric_24scenes_paired_summary.csv")
+    fig6a_traj = json.loads((DATA_DIR / "fig6_panel_a_a2_ep0_trajectories.json").read_text(encoding="utf-8"))
+    assert len(fig3_phase) == 72 and len(fig4_timing) == 3 and len(fig6_paired) == 24
+    assert fig6a_traj["pd_point_proj"]["T_end_step"] == 600 and fig6a_traj["v3_b_exit_base"]["T_end_step"] == 379
 
     print("ALL BENCHMARK DATASETS & CHECKPOINT SHA-256 CHECKS PASSED:")
     print(f"  - actor_seed22 SHA-256 : {actor_sha[:16]}...")
