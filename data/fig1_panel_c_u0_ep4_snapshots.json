@@ -8,8 +8,8 @@
     "mission_completion_step_C": 299,
     "accepted_horizon_Hb": 20,
     "h12_status": "free_endpoint_relaxation_excludes_capture",
-    "h12_query_seconds": 0.109356,
-    "h20_query_seconds": 80.545861,
+    "h12_query_seconds": 0.108825,
+    "h20_query_seconds": 80.54551,
     "centroid_corr_m": [
       0.899454,
       0.003131
@@ -666,7 +666,7 @@
     "mission_completion_step_C": 295,
     "accepted_horizon_Hb": 12,
     "h12_status": "accepted_nominal_only",
-    "h12_query_seconds": 11.782735,
+    "h12_query_seconds": 11.783333,
     "h20_query_seconds": 0.0,
     "centroid_corr_m": [
       0.902539,
