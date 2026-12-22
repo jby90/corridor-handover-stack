@@ -28,7 +28,12 @@ import traceback
 from unittest.mock import patch
 
 import numpy as np
-from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
+from release_runtime import (
+    is_complete_raw_run_archive,
+    is_standalone_release,
+    standalone_runtime_context,
+    verify_release_manifest,
+)
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[1])))
@@ -883,7 +888,7 @@ def run_driver(only_jobs: list[str] | None = None) -> None:
 def resolve_run_root(batch: str, arm: str) -> Path:
     if arm in SEALED_ARMS:
         cand = HOLDOUT_OUT_DIR / "runs" / f"{batch}_{arm}"
-        return cand if cand.exists() else (HOLDOUT_DIR / "runs" / f"{batch}_{arm}")
+        return cand if is_complete_raw_run_archive(cand) else (HOLDOUT_DIR / "runs" / f"{batch}_{arm}")
     return OUT_DIR / "runs" / f"{batch}_{arm}"
 
 
@@ -990,7 +995,11 @@ def evaluate_all_14_arms() -> dict:
     hm_path = (HOLDOUT_OUT_DIR / "driver_manifest.json") if (HOLDOUT_OUT_DIR / "driver_manifest.json").exists() else (HOLDOUT_DIR / "driver_manifest.json")
     hold_manifest = json.loads(hm_path.read_text(encoding="utf-8")) if hm_path.exists() else {"runs": {}}
     new_manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8")) if MANIFEST_PATH.exists() else {"runs": {}}
-    has_sealed_npz = all(resolve_run_root(b["batch"], arm).exists() for b in UNSEEN_BATCHES for arm in SEALED_ARMS)
+    has_sealed_npz = all(
+        is_complete_raw_run_archive(resolve_run_root(b["batch"], arm))
+        for b in UNSEEN_BATCHES
+        for arm in SEALED_ARMS
+    )
     eval_arms = list(ALL_14_ARMS) if has_sealed_npz else [a for a in ALL_14_ARMS if a not in SEALED_ARMS]
 
     per_batch: dict[str, dict] = {}
@@ -1175,7 +1184,10 @@ def evaluate_all_14_arms() -> dict:
         "experiment": "sota_traditional_ablation_suite_v1",
         "locked_workspace_verified": True,
         "input_lock_verified": True,
-        "paired_scene_walls_and_fault_tapes_exact_across_all_14_arms": paired_checks,
+        "sealed_reference_arms_source": "raw_npz" if has_sealed_npz else "shipped_csv_fallback",
+        "raw_npz_paired_arms_verified": list(eval_arms),
+        "paired_scene_walls_and_fault_tapes_exact_across_all_14_arms": paired_checks if has_sealed_npz else None,
+        "paired_scene_walls_and_fault_tapes_exact_across_evaluated_raw_arms": paired_checks,
         "arms_order": list(ALL_14_ARMS),
         "aggregate_24_unseen_scenes": agg_24,
         "paired_v3_b_exit_base_vs_others": paired_gate_vs_other,

@@ -31,7 +31,12 @@ import traceback
 from unittest.mock import patch
 
 import numpy as np
-from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
+from release_runtime import (
+    is_complete_raw_run_archive,
+    is_standalone_release,
+    standalone_runtime_context,
+    verify_release_manifest,
+)
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[1])))
@@ -994,27 +999,101 @@ def run_driver() -> None:
     verify_input_lock()
 
 
+def _load_reference_arm_from_shipped_csv(suite_name: str, csv_arm: str, c_steps_24: list[int]) -> dict:
+    rows = list(
+        csv.DictReader((ROOT / "data/interface_and_schedule_sensitivity_summary.csv").open("r", encoding="utf-8"))
+    )
+    srow = next(r for r in rows if r["suite"] == suite_name and r["arm"] == csv_arm)
+
+    def _split_ints(val: str) -> list[int]:
+        return [int(x) for x in val.split("/")]
+
+    return {
+        "suite": suite_name,
+        "arm": f"{csv_arm}_serial_gpu0" if csv_arm in ("v3_ungated", "v3_b_exit_base") else csv_arm,
+        "source": "shipped_csv_fallback",
+        "completed_B": int(srow["completed_B"]),
+        "completed_ABC": int(srow["completed_ABC"]),
+        "safe_completed_ABC": int(srow["safe_completed_ABC"]),
+        "mean_A": float(srow["mean_A"]) if srow["mean_A"] != "" else None,
+        "mean_B": float(srow["mean_B"]) if srow["mean_B"] != "" else None,
+        "mean_C_capped": float(srow["mean_C_capped"]),
+        "median_C_capped": float(srow["median_C_capped"]),
+        "paired_Gate_minus_Arm_mean": float(srow["Gate_minus_Arm_mean"]),
+        "paired_Gate_minus_Arm_median": float(srow["Gate_minus_Arm_median"]),
+        "paired_Gate_FTM": _split_ints(srow["Gate_minus_Arm_FTM"]),
+        "paired_Arm_minus_Ung_mean": float(srow["Arm_minus_Ung_mean"]),
+        "paired_Arm_minus_Ung_median": float(srow["Arm_minus_Ung_median"]),
+        "paired_vs_Ung_FTM": _split_ints(srow["Arm_minus_Ung_FTM"]),
+        "active_contacts_ep_fr": _split_ints(srow["active_contacts_ep_fr"]),
+        "active_overlaps_ep_fr": _split_ints(srow["active_overlaps_ep_fr"]),
+        "min_literal_gap_mm": float(srow["min_literal_gap_mm"]),
+        "scenes_below_8mm": int(srow["scenes_below_8mm"]),
+        "entrance_occ_frames": int(srow["entrance_occ_frames"]),
+        "direct_no_bridge_B_captures": int(srow["direct_no_bridge_B"]),
+        "bridge_committed_entries": int(srow["bridge_committed_entries"]),
+        "query_ferr_mean": float(srow["query_ferr_mean"]) if srow["query_ferr_mean"] != "" else None,
+        "h20_fallbacks": int(srow["h20_fallbacks"]),
+        "ferr_gate_defer_frames": int(srow["ferr_gate_defer_frames"]),
+        "screen_defers": int(srow["screen_defers"]),
+        "h12_fail_defers": int(srow["h12_fail_defers"]),
+        "deferred_query_s": float(srow["deferred_query_s"]),
+        "h12_committed_query_s": float(srow["h12_committed_s"]),
+        "h20_committed_query_s": float(srow["h20_committed_s"]),
+        "upstream_planning_s": float(srow["upstream_planning_s"]),
+        "bridge_total_s": float(srow["bridge_total_s"]),
+        "point_proj_s": float(srow["point_proj_s"]),
+        "world_step_plus_glue_s": float(srow["world_step_plus_glue_s"]),
+        "elapsed_s": float(srow["elapsed_s"]),
+        "total_osqp_calls_600": int(srow["total_osqp_calls_600"]),
+        "total_osqp_iters_600": int(srow["total_osqp_iters_600"]),
+        "soft_lp_calls_600": int(srow["soft_lp_calls_600"]),
+        "c_steps_24": list(c_steps_24),
+    }
+
+
 def summarize_suite() -> dict:
     verify_input_lock()
     holdout_out = Path(os.environ.get("CHS_HOLDOUT_OUT_DIR", str(ROOT / "outputs/unseen_seed_holdout")))
     sota_out = Path(os.environ.get("CHS_SOTA14_OUT_DIR", str(ROOT / "outputs/sota_14arms")))
     asym_out = Path(os.environ.get("CHS_ASYM_OUT_DIR", str(ROOT / "outputs/asymmetric_corridor")))
 
-    def _pick_complete_base(candidates: list[Path], batches: list[dict], probe_arm: str) -> Path | None:
+    def _pick_complete_base(
+        candidates: list[Path], batches: list[dict], required_arms: tuple[str, ...]
+    ) -> Path | None:
         for base in candidates:
-            if all((base / "runs" / f"{b['batch']}_{probe_arm}").exists() for b in batches):
+            if all(
+                is_complete_raw_run_archive(base / "runs" / f"{b['batch']}_{req_arm}")
+                for b in batches
+                for req_arm in required_arms
+            ):
                 return base
         return None
 
-    holdout_ref_base = _pick_complete_base([holdout_out, HOLDOUT_DIR], UNSEEN_BATCHES, "v3_ungated_serial_gpu0")
-    sota_ref_base = _pick_complete_base([sota_out, SOTA_DIR], UNSEEN_BATCHES, "v3_exit_no_bridge")
-    asym_ref_base = _pick_complete_base([asym_out, ASYM_DIR], ASYM_SUITE_BATCHES, "v3_ungated_serial_gpu0")
+    holdout_ref_base = _pick_complete_base(
+        [holdout_out, HOLDOUT_DIR],
+        UNSEEN_BATCHES,
+        ("v3_ungated_serial_gpu0", "v3_b_exit_base_serial_gpu0"),
+    )
+    sota_ref_base = _pick_complete_base([sota_out, SOTA_DIR], UNSEEN_BATCHES, ("v3_exit_no_bridge",))
+    asym_ref_base = _pick_complete_base(
+        [asym_out, ASYM_DIR],
+        ASYM_SUITE_BATCHES,
+        ("v3_ungated_serial_gpu0", "v3_b_exit_base_serial_gpu0"),
+    )
 
     # Evaluate all 44 new runs + cross-check bit-identical pairing against sealed u0-u3 and a0-a3 anchors!
     for b in UNSEEN_BATCHES:
         bname = b["batch"]
-        anchor = (holdout_ref_base / "runs" / f"{bname}_v3_ungated_serial_gpu0") if holdout_ref_base else None
-        cands = ([anchor] if (anchor and anchor.exists()) else []) + [
+        anchors = (
+            [
+                holdout_ref_base / "runs" / f"{bname}_v3_ungated_serial_gpu0",
+                holdout_ref_base / "runs" / f"{bname}_v3_b_exit_base_serial_gpu0",
+            ]
+            if holdout_ref_base is not None
+            else []
+        )
+        cands = anchors + [
             OUT_DIR / "runs" / f"{bname}_{arm}"
             for arm in (BLOCK1_INTERFACE_ARMS + BLOCK2_SCHEDULE_ARMS)
         ]
@@ -1022,8 +1101,15 @@ def summarize_suite() -> dict:
 
     for b in ASYM_SUITE_BATCHES:
         bname = b["batch"]
-        anchor = (asym_ref_base / "runs" / f"{bname}_v3_ungated_serial_gpu0") if asym_ref_base else None
-        cands = ([anchor] if (anchor and anchor.exists()) else []) + [OUT_DIR / "runs" / f"{bname}_{arm}" for arm in BLOCK3_ASYM_ARMS]
+        anchors = (
+            [
+                asym_ref_base / "runs" / f"{bname}_v3_ungated_serial_gpu0",
+                asym_ref_base / "runs" / f"{bname}_v3_b_exit_base_serial_gpu0",
+            ]
+            if asym_ref_base is not None
+            else []
+        )
+        cands = anchors + [OUT_DIR / "runs" / f"{bname}_{arm}" for arm in BLOCK3_ASYM_ARMS]
         assert common_eval.verify_paired_inputs_across_runs(cands), f"Asymmetric pairing mismatch in {bname}"
 
     def _agg_arm(suite_name: str, batches: list[dict], arm: str, run_base: Path, gate_ref_steps: list[int], ung_ref_steps: list[int]) -> dict:
@@ -1131,16 +1217,41 @@ def summarize_suite() -> dict:
         "experiment": "interface_and_schedule_sensitivity_v1",
         "pairing_verified_unseen_24": True,
         "pairing_verified_asymmetric_24": True,
+        "reference_sources": {
+            "unseen_holdout": "raw_npz" if holdout_ref_base is not None else "shipped_csv_fallback",
+            "unseen_sota_no_bridge": "raw_npz" if sota_ref_base is not None else "shipped_csv_fallback",
+            "asymmetric": "raw_npz" if asym_ref_base is not None else "shipped_csv_fallback",
+        },
+        "raw_npz_paired_arms_verified_unseen_24": (
+            (["v3_ungated_serial_gpu0", "v3_b_exit_base_serial_gpu0"] if holdout_ref_base is not None else [])
+            + list(BLOCK1_INTERFACE_ARMS + BLOCK2_SCHEDULE_ARMS)
+        ),
+        "raw_npz_paired_arms_verified_asymmetric_24": (
+            (["v3_ungated_serial_gpu0", "v3_b_exit_base_serial_gpu0"] if asym_ref_base is not None else [])
+            + list(BLOCK3_ASYM_ARMS)
+        ),
         "unseen_24_arms": {},
         "asymmetric_24_arms": {},
     }
 
-    # Reference arms + new unseen arms
+    # Reference arms + new unseen arms (always produces all 11 unseen arms + 5 asymmetric arms = 16 rows!)
     if holdout_ref_base is not None:
         summary["unseen_24_arms"]["v3_ungated_serial_gpu0"] = _agg_arm("unseen_24", UNSEEN_BATCHES, "v3_ungated_serial_gpu0", holdout_ref_base, u_gate_steps, u_ung_steps)
         summary["unseen_24_arms"]["v3_b_exit_base_serial_gpu0"] = _agg_arm("unseen_24", UNSEEN_BATCHES, "v3_b_exit_base_serial_gpu0", holdout_ref_base, u_gate_steps, u_ung_steps)
+    else:
+        summary["unseen_24_arms"]["v3_ungated_serial_gpu0"] = _load_reference_arm_from_shipped_csv("unseen_24", "v3_ungated", u_ung_steps)
+        summary["unseen_24_arms"]["v3_b_exit_base_serial_gpu0"] = _load_reference_arm_from_shipped_csv("unseen_24", "v3_b_exit_base", u_gate_steps)
+
     if sota_ref_base is not None:
         summary["unseen_24_arms"]["v3_exit_no_bridge"] = _agg_arm("unseen_24", UNSEEN_BATCHES, "v3_exit_no_bridge", sota_ref_base, u_gate_steps, u_ung_steps)
+    else:
+        b14_nb = [
+            int(r["C_step_capped"])
+            for r in csv.DictReader((ROOT / "data/unseen_24scenes_14arms_full_benchmark.csv").open("r", encoding="utf-8"))
+            if r["arm"] == "v3_exit_no_bridge"
+        ]
+        summary["unseen_24_arms"]["v3_exit_no_bridge"] = _load_reference_arm_from_shipped_csv("unseen_24", "v3_exit_no_bridge", b14_nb)
+
     for arm in BLOCK1_INTERFACE_ARMS + BLOCK2_SCHEDULE_ARMS:
         summary["unseen_24_arms"][arm] = _agg_arm("unseen_24", UNSEEN_BATCHES, arm, OUT_DIR, u_gate_steps, u_ung_steps)
 
@@ -1148,6 +1259,10 @@ def summarize_suite() -> dict:
     if asym_ref_base is not None:
         summary["asymmetric_24_arms"]["v3_ungated_serial_gpu0"] = _agg_arm("asymmetric_24", ASYM_SUITE_BATCHES, "v3_ungated_serial_gpu0", asym_ref_base, a_gate_steps, a_ung_steps)
         summary["asymmetric_24_arms"]["v3_b_exit_base_serial_gpu0"] = _agg_arm("asymmetric_24", ASYM_SUITE_BATCHES, "v3_b_exit_base_serial_gpu0", asym_ref_base, a_gate_steps, a_ung_steps)
+    else:
+        summary["asymmetric_24_arms"]["v3_ungated_serial_gpu0"] = _load_reference_arm_from_shipped_csv("asymmetric_24", "v3_ungated", a_ung_steps)
+        summary["asymmetric_24_arms"]["v3_b_exit_base_serial_gpu0"] = _load_reference_arm_from_shipped_csv("asymmetric_24", "v3_b_exit_base", a_gate_steps)
+
     for arm in BLOCK3_ASYM_ARMS:
         summary["asymmetric_24_arms"][arm] = _agg_arm(
             "asymmetric_24", ASYM_SUITE_BATCHES, arm, OUT_DIR, a_gate_steps, a_ung_steps

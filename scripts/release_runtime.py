@@ -53,6 +53,33 @@ def release_hashes(repo_root: Path) -> dict[str, str]:
     return dict(json.loads(manifest_path.read_text(encoding="utf-8"))["files"])
 
 
+def is_complete_raw_run_archive(run_root: Path) -> bool:
+    """Verify that a raw simulation run directory exists and contains all required .npz/.json payloads."""
+    if not run_root.exists():
+        return False
+    native_dir = run_root / "source_reproduced/runs/neither"
+    strong_dir = native_dir / "native_run/strongest_arm"
+    required_files = (
+        run_root / "result.json",
+        native_dir / "result.json",
+        native_dir / "timing.json",
+        native_dir / "capture_bridge_trace.npz",
+        native_dir / "capture_events.json",
+        native_dir / "refinement.npz",
+        strong_dir / "actual_walls.npz",
+        strong_dir / "execution.npz",
+        strong_dir / "native_substeps.npz",
+        strong_dir / "joint_projection.json",
+    )
+    if not all(p.exists() for p in required_files):
+        return False
+    if strong_dir.is_dir():
+        if not all(p.is_file() for p in required_files):
+            return False
+        return any(p.is_file() for p in strong_dir.glob("task_preserving*.npz"))
+    return True
+
+
 @contextmanager
 def standalone_runtime_context(repo_root: Path):
     repo_root = repo_root.resolve()

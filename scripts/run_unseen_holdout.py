@@ -18,7 +18,12 @@ from time import perf_counter
 
 import csv
 import numpy as np
-from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
+from release_runtime import (
+    is_complete_raw_run_archive,
+    is_standalone_release,
+    standalone_runtime_context,
+    verify_release_manifest,
+)
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[1])))
@@ -406,7 +411,10 @@ def evaluate_holdout() -> dict:
     # Check geometry hash uniqueness across u0..u3 and disjointness from b0..b3 dev scenes
     dev_geom_hashes: list[str] = []
     dev_csv = ROOT / "data/dev_24scenes_episode_summary.csv"
-    if (B0_DIR / f"runs/b0_{P_ARM}").exists() and (B13_DIR / f"runs/b1_{P_ARM}").exists():
+    has_raw_dev = is_complete_raw_run_archive(B0_DIR / f"runs/b0_{P_ARM}") and all(
+        is_complete_raw_run_archive(B13_DIR / f"runs/b{b_idx}_{P_ARM}") for b_idx in (1, 2, 3)
+    )
+    if has_raw_dev:
         for b_idx in range(4):
             dev_root = B0_DIR / f"runs/b0_{P_ARM}" if b_idx == 0 else B13_DIR / f"runs/b{b_idx}_{P_ARM}"
             dev_geom_hashes.extend(scene_geometry_hashes(dev_root))

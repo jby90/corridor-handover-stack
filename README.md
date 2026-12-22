@@ -54,16 +54,16 @@ corridor-handover-stack/
 └── third_party/VMAS/vmas/                # Vendored VMAS v1.5.2 2D simulator (`core.py` SHA-256: 0f85d3800babf65b...)
 ```
 
-## Quick Bottom-Up Dataset & Checkpoint Verification (<1 s, No GPU Required)
+## Quick Dataset, Protocol & Checkpoint Verification (<1 s, No GPU Required)
 
-To verify both frozen checkpoint full 64-character SHA-256 digests and recompute every derived summary, batch-timing, spatial-profile, and figure table across all 17 files in `data/` bottom-up from the shipped episode- and batch-level CSVs:
+To verify both frozen checkpoint full 64-character SHA-256 digests and validate all 17 shipped CSV/JSON benchmark files in `data/` against the precommitted protocol JSONs in `protocols/` (recomputing every derived summary, figure, and closed-form spatial-profile table bottom-up from episode/batch records and validating primary-key uniqueness, stage/timing partitions, and range invariants on primary per-episode observations):
 
 ```bash
 pip install numpy
 python scripts/verify_benchmark_metrics.py
 ```
 
-*Verification scope*: `verify_benchmark_metrics.py` audits checkpoint SHA-256 digests and cross-table mathematical/statistical consistency across all 17 shipped CSV/JSON benchmark files without launching GPU rollouts. Reproducing raw `.npz` per-frame trajectories, contact arrays, and solver traces from scratch requires running the closed-loop GPU simulation drivers below.
+*Verification scope*: `verify_benchmark_metrics.py` audits checkpoint SHA-256 digests, recomputes all derived summary/figure/profile cells (`10,019` cells across the 10 summary, batch-timing, spatial-profile, and figure CSVs), and checks schema/key/range consistency on primary per-episode observations (`dev_24`, `unseen_24`, `14-arm`, `asymmetric_24`, `sensitivity_episodes`, and JSON snapshots) without launching GPU rollouts. Reproducing raw per-frame `.npz` trajectories, contact arrays, and solver traces from scratch requires running the closed-loop GPU simulation drivers below.
 
 ## Tested Platform & Closed-Loop Simulation Dependencies
 

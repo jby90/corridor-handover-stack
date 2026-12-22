@@ -19,7 +19,12 @@ from time import perf_counter
 
 import csv
 import numpy as np
-from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
+from release_runtime import (
+    is_complete_raw_run_archive,
+    is_standalone_release,
+    standalone_runtime_context,
+    verify_release_manifest,
+)
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[1])))
@@ -296,7 +301,9 @@ def _stat_series(vals: list[float]) -> dict | None:
 def evaluate_b3_timing() -> dict:
     lock = verify_input_lock()
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8")) if MANIFEST_PATH.exists() else {"runs": {}}
-    has_hist_b13 = (B13_DIR / "b1_b3_serial_extension_summary.json").exists()
+    has_hist_b13 = (B13_DIR / "b1_b3_serial_extension_summary.json").exists() and all(
+        is_complete_raw_run_archive(B13_DIR / "runs" / f"b3_{arm}") for arm in ARM_CHOICES
+    )
     r0_original: dict[str, dict] = {}
     if has_hist_b13:
         orig_summary = json.loads((B13_DIR / "b1_b3_serial_extension_summary.json").read_text(encoding="utf-8"))
