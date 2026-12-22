@@ -8,6 +8,8 @@ previously sealed `scratch/` run directories.
 
 from __future__ import annotations
 
+import os
+
 import argparse
 from collections import Counter
 from contextlib import ExitStack, contextmanager
@@ -25,6 +27,7 @@ import traceback
 from unittest.mock import patch
 
 import numpy as np
+from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[1])))
@@ -88,9 +91,12 @@ UNSEEN_BATCHES = [
     {"batch": "u3", "scene_seed": 847531204, "fault_seed": 947531204},
 ]
 
-LOCK_PATH = HERE / "input_lock.json"
-MANIFEST_PATH = HERE / "driver_manifest.json"
-SUMMARY_PATH = HERE / "suite_14arm_summary.json"
+OUT_DIR = Path(os.environ.get("CHS_SOTA14_OUT_DIR", str(ROOT / "outputs/sota_14arms")))
+HOLDOUT_OUT_DIR = Path(os.environ.get("CHS_HOLDOUT_OUT_DIR", str(ROOT / "outputs/unseen_seed_holdout")))
+STANDALONE_LOCK_PATH = ROOT / "protocols/sota_14arms_input_lock.json"
+LOCK_PATH = STANDALONE_LOCK_PATH if STANDALONE_LOCK_PATH.exists() else (HERE / "input_lock.json")
+MANIFEST_PATH = OUT_DIR / "driver_manifest.json"
+SUMMARY_PATH = OUT_DIR / "suite_14arm_summary.json"
 PASSAGE_PT_REL = "checkpoints/passage_gnn/8e2d2_4899.pt" if (ROOT / "checkpoints/passage_gnn/8e2d2_4899.pt").exists() else "third_party/ROS2_Passage/src/passage_gnn_simple/models/8e2d2_4899.pt"
 PD_PROTO_REL = "protocols/pd_tuned_controller_protocol.json" if (ROOT / "protocols/pd_tuned_controller_protocol.json").exists() else "results/stronger_controls_test_v1/protocol.json"
 
@@ -138,7 +144,7 @@ def build_schedule() -> list[dict]:
 def locked_aux_paths() -> dict[str, Path]:
     return {
         "protocol_md": HERE / "PROTOCOL.md",
-        "run_suite_py": HERE / "run_14arms_baselines_ablations.py",
+        "run_suite_py": Path(__file__).resolve(),
         "holdout_common_eval_py": HOLDOUT_DIR / "common_eval.py",
         "holdout_lock_json": HOLDOUT_DIR / "input_lock.json",
         "passage_gnn_pt": ROOT / PASSAGE_PT_REL,
@@ -153,14 +159,7 @@ def write_input_lock() -> dict:
 
     if LOCK_PATH.exists():
         raise FileExistsError(f"Refusing to overwrite existing lock: {LOCK_PATH}")
-    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
-    if is_standalone_release(ROOT):
-        verify_release_manifest(ROOT)
-    else:
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+    verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     ws_hashes = hashes()
     aux_hashes = {k: sha256_file(p) for k, p in locked_aux_paths().items()}
     payload = {
@@ -181,23 +180,16 @@ def write_input_lock() -> dict:
 
 
 def verify_input_lock() -> dict:
-    from release_runtime import is_standalone_release, verify_release_manifest
     if is_standalone_release(ROOT):
         verify_release_manifest(ROOT)
-        return {'schedule': build_schedule(), 'standalone_release': True}
+        lock = json.loads(LOCK_PATH.read_text(encoding='utf-8'))
+        assert build_schedule() == lock['schedule'], 'Precommitted schedule drifted!'
+        return lock
     from research.native_24scene_mechanism_ablation_v1.common import hashes, verify
 
     assert LOCK_PATH.exists(), f"Missing lock file: {LOCK_PATH}"
     lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
-    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
-    if is_standalone_release(ROOT):
-        verify_release_manifest(ROOT)
-    else:
-        from release_runtime import is_standalone_release, verify_release_manifest
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+    verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     assert hashes() == lock["workspace_hashes"], "Workspace 58 locked file hashes drifted!"
     cur_aux = {k: sha256_file(p) for k, p in locked_aux_paths().items()}
     assert cur_aux == lock["aux_sha256"], f"Aux/protocol hashes drifted: {cur_aux}"
@@ -382,18 +374,10 @@ def run_suite_worker(
         os.environ[key] = "1"
     os.environ["CUDA_VISIBLE_DEVICES"] = str(gpu)
 
-    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
-    if is_standalone_release(ROOT):
-        verify_release_manifest(ROOT)
-    else:
-        from release_runtime import is_standalone_release, verify_release_manifest
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+    verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     torch.set_num_threads(1)
     assert torch.cuda.device_count() == 1
-    assert read(((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (NATIVE_HERE / f"preflight_gpu{gpu}.json")))))))))["passed"]
+    assert read(((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (NATIVE_HERE / f"preflight_gpu{gpu}.json")))["passed"]
 
     job = dict(
         index=int(index),
@@ -404,7 +388,7 @@ def run_suite_worker(
         name=run_name,
     )
 
-    output = HERE / "runs" / run_name
+    output = OUT_DIR / "runs" / run_name
     if output.exists():
         raise FileExistsError(f"Refusing to overwrite existing run directory: {output}")
     output.mkdir(parents=True, exist_ok=False)
@@ -705,10 +689,7 @@ def run_suite_worker(
             projection_after_safety_filter=False,
             tail_plan_writeback=False,
         )
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+        verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     except BaseException as exc:
         result.update(error_type=type(exc).__name__, failure=traceback.format_exc(), actual_specifications=specs)
         raise
@@ -812,10 +793,11 @@ def evaluate_run_with_full_solver_and_occ(run_root: Path) -> dict:
 
 def run_driver(only_jobs: list[str] | None = None) -> None:
     lock = verify_input_lock()
-    logs_dir = HERE / "logs"
-    tel_dir = HERE / "telemetry"
-    logs_dir.mkdir(exist_ok=True)
-    tel_dir.mkdir(exist_ok=True)
+    logs_dir = OUT_DIR / "logs"
+    tel_dir = OUT_DIR / "telemetry"
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    logs_dir.mkdir(parents=True, exist_ok=True)
+    tel_dir.mkdir(parents=True, exist_ok=True)
 
     schedule = lock["schedule"]
     manifest = (
@@ -835,7 +817,7 @@ def run_driver(only_jobs: list[str] | None = None) -> None:
         if only_jobs is not None and rname not in only_jobs:
             continue
         verify_input_lock()
-        run_dir = HERE / "runs" / rname
+        run_dir = OUT_DIR / "runs" / rname
         res_file = run_dir / "result.json"
         if res_file.is_file() and json.loads(res_file.read_text(encoding="utf-8")).get("complete") is True:
             print(f"[suite {job['index'] + 1}/{len(schedule)}] Skipping already completed {rname}", flush=True)
@@ -845,7 +827,7 @@ def run_driver(only_jobs: list[str] | None = None) -> None:
 
         cmd = [
             str(VENV_PY),
-            str(HERE / "run_14arms_baselines_ablations.py"),
+            str(Path(__file__).resolve()),
             "--worker",
             rname,
             str(job["index"]),
@@ -891,13 +873,15 @@ def run_driver(only_jobs: list[str] | None = None) -> None:
 
 def resolve_run_root(batch: str, arm: str) -> Path:
     if arm in SEALED_ARMS:
-        return HOLDOUT_DIR / "runs" / f"{batch}_{arm}"
-    return HERE / "runs" / f"{batch}_{arm}"
+        cand = HOLDOUT_OUT_DIR / "runs" / f"{batch}_{arm}"
+        return cand if cand.exists() else (HOLDOUT_DIR / "runs" / f"{batch}_{arm}")
+    return OUT_DIR / "runs" / f"{batch}_{arm}"
 
 
 def evaluate_all_14_arms() -> dict:
     verify_input_lock()
-    hold_manifest = json.loads((HOLDOUT_DIR / "driver_manifest.json").read_text(encoding="utf-8"))
+    hm_path = (HOLDOUT_OUT_DIR / "driver_manifest.json") if (HOLDOUT_OUT_DIR / "driver_manifest.json").exists() else (HOLDOUT_DIR / "driver_manifest.json")
+    hold_manifest = json.loads(hm_path.read_text(encoding="utf-8")) if hm_path.exists() else {"runs": {}}
     new_manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8")) if MANIFEST_PATH.exists() else {"runs": {}}
 
     per_batch: dict[str, dict] = {}

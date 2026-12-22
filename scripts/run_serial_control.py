@@ -35,6 +35,7 @@ import traceback
 from unittest.mock import patch
 
 import numpy as np
+from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
 
 ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[1])))
 sys.path.insert(0, str(ROOT))
@@ -43,8 +44,11 @@ sys.path.insert(0, str(ROOT / "src"))
 if (ROOT / "third_party/VMAS").exists():
     sys.path.insert(0, str(ROOT / "third_party/VMAS"))
 
-SCRATCH_HERE = Path(__file__).resolve().parent
-SCRATCH_PREV = Path(os.environ.get("CHS_ARCHIVE_ROOT", str(Path(__file__).resolve().parent))) / "corridor_funnel_and_slack_smoke_v1"
+SCRATCH_HERE = Path(os.environ.get("CHS_B0_OUT_DIR", str(Path(__file__).resolve().parents[1] / "outputs/b0_serial_control")))
+SCRATCH_HERE.mkdir(parents=True, exist_ok=True)
+SCRATCH_PREV = Path(
+    r"<ARCHIVE_ROOT>\corridor_funnel_and_slack_smoke_v1"
+)
 
 ARM_CHOICES = (
     "point_proj_serial_gpu0",
@@ -166,14 +170,7 @@ def run_single_arm(index: int, arm_mode: str, gpu: int):
     from research.mission_external_reference_v1 import run_job as external
     from vmas.simulator.core import World
 
-    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
-    if is_standalone_release(ROOT):
-        verify_release_manifest(ROOT)
-    else:
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+    verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     torch.set_num_threads(1)
     assert torch.cuda.device_count() == 1
     ref_job = next(j for j in jobs() if j["index"] == index and j["mode"] == "point_proj")
@@ -185,7 +182,7 @@ def run_single_arm(index: int, arm_mode: str, gpu: int):
         fault_seed=ref_job["fault_seed"],
         name=f"b{index}_{arm_mode}",
     )
-    assert read(((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (NATIVE_HERE / f"preflight_gpu{gpu}.json")))))))))["passed"]
+    assert read(((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (NATIVE_HERE / f"preflight_gpu{gpu}.json")))["passed"]
 
     output = SCRATCH_HERE / "runs" / job["name"]
     if output.exists():
@@ -313,10 +310,7 @@ def run_single_arm(index: int, arm_mode: str, gpu: int):
             projection_after_safety_filter=False,
             tail_plan_writeback=False,
         )
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+        verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     except BaseException as exc:
         result.update(error_type=type(exc).__name__, failure=traceback.format_exc(), actual_specifications=specs)
         raise
@@ -535,15 +529,7 @@ def main():
 
     from research.native_24scene_mechanism_ablation_v1.common import verify
 
-    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
-    if is_standalone_release(ROOT):
-        verify_release_manifest(ROOT)
-    else:
-        from release_runtime import is_standalone_release, verify_release_manifest
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+    verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     gpu = 0
     py = str(ROOT / ".venv/Scripts/python.exe")
     env = os.environ.copy()
@@ -573,15 +559,7 @@ def main():
                 print(log_path.read_text(encoding="utf-8")[-3000:], flush=True)
                 raise RuntimeError(f"{mode} failed with code {rc}")
 
-    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
-    if is_standalone_release(ROOT):
-        verify_release_manifest(ROOT)
-    else:
-        from release_runtime import is_standalone_release, verify_release_manifest
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+    verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     runs_dir = SCRATCH_HERE / "runs"
     summary = {
         mode: evaluate_run_detailed(runs_dir / f"b0_{mode}")
@@ -592,11 +570,12 @@ def main():
     frozen_pp = ROOT / "research/native_24scene_mechanism_ablation_v1/runs/b0_point_proj"
     prev_v3 = SCRATCH_PREV / "runs/b0_funnel_plus_slack"
     summary["reproducibility_checks"] = dict(
-        point_proj_serial_vs_frozen_b0_point_proj=check_archive_equivalence(
-            runs_dir / "b0_point_proj_serial_gpu0", frozen_pp
+        historical_raw_npz_archive_present=bool(frozen_pp.exists() and prev_v3.exists()),
+        point_proj_serial_vs_frozen_b0_point_proj=(
+            check_archive_equivalence(runs_dir / "b0_point_proj_serial_gpu0", frozen_pp) if frozen_pp.exists() else None
         ),
-        v3_ungated_serial_gpu0_vs_prev_v3_gpu1=check_archive_equivalence(
-            runs_dir / "b0_v3_ungated_serial_gpu0", prev_v3
+        v3_ungated_serial_gpu0_vs_prev_v3_gpu1=(
+            check_archive_equivalence(runs_dir / "b0_v3_ungated_serial_gpu0", prev_v3) if prev_v3.exists() else None
         ),
         stage_A_equivalence_v3_b_exit_base_vs_v3_ungated=dict(
             identical_A_frames=(

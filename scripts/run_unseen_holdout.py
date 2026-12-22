@@ -16,15 +16,22 @@ from pathlib import Path
 import sys
 from time import perf_counter
 
+import csv
 import numpy as np
+from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[1])))
-B0_DIR = Path(os.environ["CHS_ARCHIVE_ROOT"]) / "b0_stage_b_exit_weight_control_v1" if "CHS_ARCHIVE_ROOT" in os.environ else Path(__file__).resolve().parent
-B13_DIR = Path(os.environ.get("CHS_ARCHIVE_ROOT", str(Path(__file__).resolve().parent))) / "b1_b3_dev_extension_v1"
+B0_DIR = Path(
+    r"<ARCHIVE_ROOT>\b0_stage_b_exit_weight_control_v1"
+)
+B13_DIR = Path(
+    r"<ARCHIVE_ROOT>\b1_b3_dev_extension_v1"
+)
 VENV_PY = (ROOT / ".venv/Scripts/python.exe") if (ROOT / ".venv/Scripts/python.exe").exists() else Path(sys.executable)
 
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(ROOT / "src"))
 if (ROOT / "third_party/VMAS").exists():
     sys.path.insert(0, str(ROOT / "third_party/VMAS"))
@@ -73,9 +80,11 @@ PRECOMMITTED_BATCHES = [
     },
 ]
 
-LOCK_PATH = HERE / "input_lock.json"
-MANIFEST_PATH = HERE / "driver_manifest.json"
-SUMMARY_PATH = HERE / "holdout_summary.json"
+OUT_DIR = Path(os.environ.get("CHS_HOLDOUT_OUT_DIR", str(ROOT / "outputs/unseen_seed_holdout")))
+STANDALONE_LOCK_PATH = ROOT / "protocols/unseen_seed_holdout_input_lock.json"
+LOCK_PATH = STANDALONE_LOCK_PATH if STANDALONE_LOCK_PATH.exists() else (HERE / "input_lock.json")
+MANIFEST_PATH = OUT_DIR / "driver_manifest.json"
+SUMMARY_PATH = OUT_DIR / "holdout_summary.json"
 
 
 def build_schedule() -> list[dict]:
@@ -105,7 +114,7 @@ def locked_script_paths() -> dict[str, Path]:
     return {
         "protocol_md": HERE / "PROTOCOL.md",
         "common_eval_py": HERE / "common_eval.py",
-        "run_holdout_py": HERE / "run_unseen_holdout.py",
+        "run_holdout_py": Path(__file__).resolve(),
         "b0_run_serial_control_py": B0_DIR / "run_serial_control.py",
     }
 
@@ -115,15 +124,7 @@ def write_input_lock() -> dict:
 
     if LOCK_PATH.exists():
         raise FileExistsError(f"Refusing to overwrite existing precommitted lock: {LOCK_PATH}")
-    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
-    if is_standalone_release(ROOT):
-        verify_release_manifest(ROOT)
-    else:
-        from release_runtime import is_standalone_release, verify_release_manifest
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+    verify()
     ws_hashes = hashes()
     script_hashes = {k: sha256_file(p) for k, p in locked_script_paths().items()}
     payload = {
@@ -143,23 +144,16 @@ def write_input_lock() -> dict:
 
 
 def verify_input_lock() -> dict:
-    from release_runtime import is_standalone_release, verify_release_manifest
     if is_standalone_release(ROOT):
         verify_release_manifest(ROOT)
-        return {'schedule': build_schedule(), 'standalone_release': True}
+        lock = json.loads(LOCK_PATH.read_text(encoding='utf-8'))
+        assert build_schedule() == lock['schedule'], 'Precommitted schedule drifted!'
+        return lock
     from research.native_24scene_mechanism_ablation_v1.common import hashes, verify
 
     assert LOCK_PATH.exists(), f"Missing precommitted lock file: {LOCK_PATH}"
     lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
-    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
-    if is_standalone_release(ROOT):
-        verify_release_manifest(ROOT)
-    else:
-        from release_runtime import is_standalone_release, verify_release_manifest
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+    verify()
     assert hashes() == lock["workspace_hashes"], "Workspace locked file hashes drifted!"
     cur_scripts = {k: sha256_file(p) for k, p in locked_script_paths().items()}
     assert cur_scripts == lock["script_sha256"], f"Script/protocol hashes drifted: {cur_scripts} vs {lock['script_sha256']}"
@@ -169,10 +163,11 @@ def verify_input_lock() -> dict:
 
 def run_driver() -> None:
     lock = verify_input_lock()
-    logs_dir = HERE / "logs"
-    tel_dir = HERE / "telemetry"
-    logs_dir.mkdir(exist_ok=True)
-    tel_dir.mkdir(exist_ok=True)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    logs_dir = OUT_DIR / "logs"
+    tel_dir = OUT_DIR / "telemetry"
+    logs_dir.mkdir(parents=True, exist_ok=True)
+    tel_dir.mkdir(parents=True, exist_ok=True)
 
     schedule = lock["schedule"]
     manifest = {
@@ -185,12 +180,12 @@ def run_driver() -> None:
     for job in schedule:
         verify_input_lock()
         rname = job["run_name"]
-        run_dir = HERE / "runs" / rname
+        run_dir = OUT_DIR / "runs" / rname
         if run_dir.exists():
             raise FileExistsError(f"Run directory already exists before launch: {run_dir}")
         cmd = [
             str(VENV_PY),
-            str(HERE / "run_unseen_holdout.py"),
+            str(Path(__file__).resolve()),
             "--worker",
             rname,
             str(job["index"]),
@@ -376,12 +371,12 @@ def evaluate_holdout() -> dict:
 
     for b in PRECOMMITTED_BATCHES:
         bkey = b["batch"]
-        run_roots = [HERE / "runs" / f"{bkey}_{arm}" for arm in ARM_CHOICES]
+        run_roots = [OUT_DIR / "runs" / f"{bkey}_{arm}" for arm in ARM_CHOICES]
         paired_checks[bkey] = verify_paired_inputs_across_runs(run_roots)
         per_batch[bkey] = {}
         for arm in ARM_CHOICES:
             rname = f"{bkey}_{arm}"
-            ev = evaluate_single_run(HERE / "runs" / rname)
+            ev = evaluate_single_run(OUT_DIR / "runs" / rname)
             if rname in manifest.get("runs", {}):
                 ev["subprocess_wall_seconds"] = manifest["runs"][rname]["subprocess_wall_seconds"]
                 ev["telemetry_summary"] = manifest["runs"][rname]["telemetry_summary"]
@@ -402,13 +397,14 @@ def evaluate_holdout() -> dict:
 
     # Check geometry hash uniqueness across u0..u3 and disjointness from b0..b3 dev scenes
     dev_geom_hashes: list[str] = []
-    for b_idx in range(4):
-        dev_root = (
-            B0_DIR / f"runs/b0_{P_ARM}"
-            if b_idx == 0
-            else B13_DIR / f"runs/b{b_idx}_{P_ARM}"
-        )
-        dev_geom_hashes.extend(scene_geometry_hashes(dev_root))
+    dev_csv = ROOT / "data/dev_24scenes_episode_summary.csv"
+    if (B0_DIR / f"runs/b0_{P_ARM}").exists() and (B13_DIR / f"runs/b1_{P_ARM}").exists():
+        for b_idx in range(4):
+            dev_root = B0_DIR / f"runs/b0_{P_ARM}" if b_idx == 0 else B13_DIR / f"runs/b{b_idx}_{P_ARM}"
+            dev_geom_hashes.extend(scene_geometry_hashes(dev_root))
+    elif dev_csv.exists():
+        with dev_csv.open("r", encoding="utf-8", newline="") as fh:
+            dev_geom_hashes = [r["scene_geometry_sha256"] for r in csv.DictReader(fh) if r["arm"] == "point_proj"]
 
     unique_holdout_count = len(set(holdout_geom_hashes))
     unique_dev_count = len(set(dev_geom_hashes))

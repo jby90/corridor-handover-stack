@@ -1,17 +1,20 @@
 # Historical Input-Lock Provenance & Standalone Release Mapping
 
-The JSON files `protocols/*_input_lock.json` preserve the exact pre-execution SHA-256 locks recorded in the development archive prior to running each experimental suite.
+The JSON files `protocols/*_input_lock.json` preserve the exact pre-execution SHA-256 locks recorded in the original archive workspace prior to running each experimental suite.
 
-## 1. Relationship Between Historical Workspace Locks and This Standalone Release
+## 1. Scope Distinction: Historical Archive Locks vs. Standalone Release Verification
 
-- **36 / 36 Python source files (`*.py`)** in the shared 58-file workspace lock (`workspace_hashes` / `workspace_58_locks`) are shipped in this repository at their identical relative paths with **exact raw-byte SHA-256 parity** (`LF` line endings enforced via `.gitattributes`).
-- **22 / 58 non-code historical stage artifacts** (`inventory.json`, `status.json`, `tests.xml`, `PROTOCOL.md`, `REPORT_zh.md`, and the unused 46.7 MB historical archive `research/projection_cost_contract_v1/model_payloads.npz`) belong to multi-gigabyte intermediate workspace run archives that are not required at runtime and are omitted from the public git repository.
-- **Runner script adaptations (`scripts/*.py`)**: Relative to the historical runner locks (`script_sha256` / `aux_sha256`), the packaged runner scripts in `scripts/` replace development-archive directory layouts with self-contained repository paths (`checkpoints/actor_seed22/final_actor.pt`, `checkpoints/passage_gnn/8e2d2_4899.pt`, `protocols/pd_tuned_controller_protocol.json`) and invoke `scripts/release_runtime.py` when executing in a standalone clone.
-- **Self-contained cryptographic lock (`protocols/RELEASE_MANIFEST.json`)**: Every Python module, frozen checkpoint (`actor_seed22` and `Passage-GNN`), formation library (`results/sota_reference_v1/cc_mdfp_library.json`), vendored simulator (`third_party/VMAS`), and protocol JSON shipped in this repository is locked by SHA-256 in `protocols/RELEASE_MANIFEST.json` and verified before and after every standalone simulation run.
+- **36 / 36 Python source files (`*.py`)** in the shared 58-file workspace lock (`workspace_hashes` / `workspace_58_locks`) are distributed in this repository at their identical relative paths with **exact raw-byte SHA-256 parity** in both the Git commit tree (`git archive HEAD`) and fresh checkouts (`git clone`). In particular, `research/exit_gated_task_reference_v1/controller.py` is marked `-text` in `.gitattributes` to preserve its historical CRLF raw bytes (`f6d03896...`), while all other 35 locked Python files already used LF.
+- **22 / 58 non-code historical stage artifacts** (`inventory.json`, `status.json`, `tests.xml`, `PROTOCOL.md`, `REPORT_zh.md`, and the 46.7 MB historical archive `research/projection_cost_contract_v1/model_payloads.npz`), as well as the historical 72-file (`native_admission_reference_v1`) and 57-file (`handoff_preview_reference_v1`) intermediate stage manifests, belong to multi-gigabyte historical run directories that are not distributed in Git.
+- **What `scripts/release_runtime.py` verifies vs. does not re-prove**: During original archive execution, historical stage runners verified intermediate `stage_audit.json` markers, pytest `tests.xml` outputs, and historical `.npz` inventories. In a standalone clone of this repository, `scripts/release_runtime.py` replaces those unshipped historical archive walks with cryptographic SHA-256 verification of `protocols/RELEASE_MANIFEST.json` before and after every run. It verifies complete file integrity of all shipped runtime modules, checkpoints, formation templates, vendored VMAS files, and protocols, without re-proving historical intermediate stage audits.
+- **Path-sanitized protocol JSONs**:
+  - `protocols/pd_tuned_controller_protocol.json` (release SHA-256 `fc7c1d17c3a7c8d30d03f1a78b47def21bd96f68b6028a37a5332b959f7e85f6`) is structurally and numerically identical to the historical PD protocol (`b144daf051c920e8accca4f4d0ef00a12b163c61d968a972d64325b3c31a04b6` in `sota_14arms_input_lock.json`), differing solely by replacing the local development root string with `<WORKSPACE_ROOT>` and normalizing line endings to LF.
+  - `protocols/c3mr_primary_protocol.json` (release SHA-256 `6959223bc4f9a9a34863f036d8135cf0bcc37958af71250f7d433ad3f95ab5f5`) retains the locked `actor_seed22` entry (`actor_sha256 = 6e66f161f7dd9e93...`) re-pointed to `checkpoints/actor_seed22` with a recomputed `protocol_sha256`.
+  - `scripts/run_*.py`: Suite drivers use isolated output directories under `outputs/<suite_name>/` and route checkpoint/protocol paths to `checkpoints/` and `protocols/` when running in standalone mode.
 
 ## 2. Raw-Byte Verified Python Source Files from the 58-File Lock (36 / 36)
 
-| Relative Path | Raw-Byte SHA-256 (Identical in Historical Lock & Release) |
+| Relative Path | Raw-Byte SHA-256 (Identical in Historical Lock, Git HEAD & Fresh Clone) |
 |---|---|
 | `research/B_native_restoration_baseline_v1/native_run.py` | `99f8afa859ac94247458f1c3870fcbeb83c0009da2fbc84250be21ae16edf618` |
 | `research/cvar_new_scene_check_v1/run.py` | `ec8f6c0b31f28d7dd49e6cfdf3d6aa1bf76e65efb4b5f1de42f4789ef60e4733` |

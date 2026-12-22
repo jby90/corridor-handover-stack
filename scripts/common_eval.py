@@ -28,9 +28,12 @@ import traceback
 from unittest.mock import patch
 
 import numpy as np
+from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
 
 ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[1])))
-B0_DIR = Path(os.environ["CHS_ARCHIVE_ROOT"]) / "b0_stage_b_exit_weight_control_v1" if "CHS_ARCHIVE_ROOT" in os.environ else Path(__file__).resolve().parent
+B0_DIR = Path(
+    r"<ARCHIVE_ROOT>\b0_stage_b_exit_weight_control_v1"
+)
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(ROOT / "src"))
@@ -79,12 +82,16 @@ def _ft_to_seconds(ft: _FILETIME) -> float:
 
 
 def get_system_cpu_times() -> tuple[float, float, float]:
+    if os.name != 'nt' or not hasattr(ctypes, 'windll'):
+        return (0.0, 0.0, 0.0)
     idle, kern, user = _FILETIME(), _FILETIME(), _FILETIME()
     ctypes.windll.kernel32.GetSystemTimes(ctypes.byref(idle), ctypes.byref(kern), ctypes.byref(user))
     return _ft_to_seconds(idle), _ft_to_seconds(kern), _ft_to_seconds(user)
 
 
-def get_process_cpu_times(proc_handle: int) -> dict[str, float] | None:
+def get_process_cpu_times(proc_handle: int | None) -> dict[str, float] | None:
+    if proc_handle is None or os.name != 'nt' or not hasattr(ctypes, 'windll'):
+        return None
     try:
         create, exit_t, kern, user = _FILETIME(), _FILETIME(), _FILETIME(), _FILETIME()
         ok = ctypes.windll.kernel32.GetProcessTimes(
@@ -236,7 +243,7 @@ def run_subprocess_with_telemetry(
         with log_path.open("w", encoding="utf-8") as logf:
             proc = subprocess.Popen(cmd, cwd=str(ROOT), env=env, stdout=logf, stderr=subprocess.STDOUT)
             returncode = proc.wait()
-            proc_cpu = get_process_cpu_times(int(proc._handle))
+            proc_cpu = get_process_cpu_times(int(proc._handle)) if hasattr(proc, '_handle') else None
     finally:
         wall_seconds = perf_counter() - t0_wall
         stop_evt.set()
@@ -280,17 +287,10 @@ def run_custom_job(
     from vmas.simulator.core import World
 
     assert arm_mode in ARM_CHOICES, f"Unexpected arm_mode: {arm_mode}"
-    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
-    if is_standalone_release(ROOT):
-        verify_release_manifest(ROOT)
-    else:
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+    verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     torch.set_num_threads(1)
     assert torch.cuda.device_count() == 1
-    assert read(((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (NATIVE_HERE / f"preflight_gpu{gpu}.json")))))))))["passed"]
+    assert read(((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (NATIVE_HERE / f"preflight_gpu{gpu}.json")))["passed"]
 
     job = dict(
         index=int(index),
@@ -426,10 +426,7 @@ def run_custom_job(
             projection_after_safety_filter=False,
             tail_plan_writeback=False,
         )
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+        verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     except BaseException as exc:
         result.update(error_type=type(exc).__name__, failure=traceback.format_exc(), actual_specifications=specs)
         raise

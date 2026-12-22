@@ -31,14 +31,15 @@ import traceback
 from unittest.mock import patch
 
 import numpy as np
+from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[1])))
 SCRATCH_ROOT = HERE.parent
-HOLDOUT_DIR = (SCRATCH_ROOT / "unseen_seed_holdout_v1") if (SCRATCH_ROOT / "unseen_seed_holdout_v1").exists() else HERE
+HOLDOUT_DIR = (ROOT / "outputs/unseen_seed_holdout") if (ROOT / "outputs/unseen_seed_holdout/runs").exists() else ((SCRATCH_ROOT / "unseen_seed_holdout_v1") if (SCRATCH_ROOT / "unseen_seed_holdout_v1").exists() else HERE)
 B0_DIR = (SCRATCH_ROOT / "b0_stage_b_exit_weight_control_v1") if (SCRATCH_ROOT / "b0_stage_b_exit_weight_control_v1").exists() else HERE
-SOTA_DIR = (SCRATCH_ROOT / "sota_traditional_ablation_suite_v1") if (SCRATCH_ROOT / "sota_traditional_ablation_suite_v1").exists() else HERE
-ASYM_DIR = (SCRATCH_ROOT / "asymmetric_offset_corridor_v1") if (SCRATCH_ROOT / "asymmetric_offset_corridor_v1").exists() else HERE
+SOTA_DIR = (ROOT / "outputs/sota_14arms") if (ROOT / "outputs/sota_14arms/runs").exists() else ((SCRATCH_ROOT / "sota_traditional_ablation_suite_v1") if (SCRATCH_ROOT / "sota_traditional_ablation_suite_v1").exists() else HERE)
+ASYM_DIR = (ROOT / "outputs/asymmetric_corridor") if (ROOT / "outputs/asymmetric_corridor/runs").exists() else ((SCRATCH_ROOT / "asymmetric_offset_corridor_v1") if (SCRATCH_ROOT / "asymmetric_offset_corridor_v1").exists() else HERE)
 VENV_PY = (ROOT / ".venv/Scripts/python.exe") if (ROOT / ".venv/Scripts/python.exe").exists() else Path(sys.executable)
 
 sys.path.insert(0, str(ROOT))
@@ -97,9 +98,11 @@ BLOCK3_ASYM_ARMS = (
 
 ALL_SUPPORTED_ARMS = tuple(dict.fromkeys(BLOCK1_INTERFACE_ARMS + BLOCK2_SCHEDULE_ARMS + BLOCK3_ASYM_ARMS))
 
-LOCK_PATH = HERE / "input_lock.json"
-MANIFEST_PATH = HERE / "driver_manifest.json"
-SUMMARY_PATH = HERE / "sensitivity_suite_summary.json"
+OUT_DIR = Path(os.environ.get("CHS_SENS_OUT_DIR", str(ROOT / "outputs/interface_and_schedule_sensitivity")))
+STANDALONE_LOCK_PATH = ROOT / "protocols/interface_and_schedule_sensitivity_input_lock.json"
+LOCK_PATH = STANDALONE_LOCK_PATH if STANDALONE_LOCK_PATH.exists() else (HERE / "input_lock.json")
+MANIFEST_PATH = OUT_DIR / "driver_manifest.json"
+SUMMARY_PATH = OUT_DIR / "sensitivity_suite_summary.json"
 
 
 def sha256_file(path: Path) -> str:
@@ -159,15 +162,7 @@ def write_input_lock() -> dict:
 
     if LOCK_PATH.exists():
         raise FileExistsError(f"Refusing to overwrite existing lock: {LOCK_PATH}")
-    from release_runtime import is_standalone_release, verify_release_manifest
-    if is_standalone_release(ROOT):
-        verify_release_manifest(ROOT)
-    else:
-        from release_runtime import is_standalone_release, verify_release_manifest
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+    verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     ws_hashes = hashes()
     aux_hashes = {k: sha256_file(p) for k, p in locked_aux_paths().items()}
     payload = {
@@ -193,23 +188,16 @@ def write_input_lock() -> dict:
 
 
 def verify_input_lock() -> dict:
-    from release_runtime import is_standalone_release, verify_release_manifest
     if is_standalone_release(ROOT):
         verify_release_manifest(ROOT)
-        return {'schedule': build_schedule(), 'standalone_release': True}
+        lock = json.loads(LOCK_PATH.read_text(encoding='utf-8'))
+        assert build_schedule() == lock['schedule'], 'Precommitted schedule drifted!'
+        return lock
     from research.native_24scene_mechanism_ablation_v1.common import hashes, verify
 
     assert LOCK_PATH.exists(), f"Missing lock file: {LOCK_PATH}"
     lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
-    from release_runtime import is_standalone_release, verify_release_manifest
-    if is_standalone_release(ROOT):
-        verify_release_manifest(ROOT)
-    else:
-        from release_runtime import is_standalone_release, verify_release_manifest
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+    verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     assert hashes() == lock["workspace_hashes"], "Workspace 58 locked file hashes drifted!"
     cur_aux = {k: sha256_file(p) for k, p in locked_aux_paths().items()}
     assert cur_aux == lock["aux_sha256"], f"Aux hashes drifted: {cur_aux}"
@@ -619,15 +607,7 @@ def run_sensitivity_worker(
         os.environ[key] = "1"
     os.environ["CUDA_VISIBLE_DEVICES"] = str(gpu)
 
-    from release_runtime import is_standalone_release, verify_release_manifest
-    if is_standalone_release(ROOT):
-        verify_release_manifest(ROOT)
-    else:
-        from release_runtime import is_standalone_release, verify_release_manifest
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+    verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     torch.set_num_threads(1)
     assert torch.cuda.device_count() == 1
     assert read(((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (NATIVE_HERE / f"preflight_gpu{gpu}.json")))["passed"]
@@ -643,7 +623,7 @@ def run_sensitivity_worker(
         name=run_name,
     )
 
-    output = HERE / "runs" / run_name
+    output = OUT_DIR / "runs" / run_name
     if output.exists():
         raise FileExistsError(f"Refusing to overwrite existing run directory: {output}")
     output.mkdir(parents=True, exist_ok=False)
@@ -784,7 +764,6 @@ def run_sensitivity_worker(
             custom_raw_cost = make_sensitivity_raw_cost(arm_mode)
             stack.enter_context(patch.object(RolloutModel, "raw_cost", custom_raw_cost))
 
-            from release_runtime import standalone_runtime_context
             with standalone_runtime_context(ROOT):
                 base.main("source_reproduced")
 
@@ -810,11 +789,7 @@ def run_sensitivity_worker(
             projection_after_safety_filter=False,
             tail_plan_writeback=False,
         )
-        from release_runtime import is_standalone_release, verify_release_manifest
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+        verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     except BaseException as exc:
         result.update(error_type=type(exc).__name__, failure=traceback.format_exc(), actual_specifications=specs)
         raise
@@ -934,12 +909,13 @@ def evaluate_sensitivity_run(run_root: Path) -> dict:
 
 def run_driver() -> None:
     lock = verify_input_lock()
-    logs_dir = HERE / "logs"
-    tel_dir = HERE / "telemetry"
-    runs_dir = HERE / "runs"
-    logs_dir.mkdir(exist_ok=True)
-    tel_dir.mkdir(exist_ok=True)
-    runs_dir.mkdir(exist_ok=True)
+    logs_dir = OUT_DIR / "logs"
+    tel_dir = OUT_DIR / "telemetry"
+    runs_dir = OUT_DIR / "runs"
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    logs_dir.mkdir(parents=True, exist_ok=True)
+    tel_dir.mkdir(parents=True, exist_ok=True)
+    runs_dir.mkdir(parents=True, exist_ok=True)
 
     schedule = lock["schedule"]
     manifest = (
@@ -1016,8 +992,8 @@ def summarize_suite() -> dict:
     for b in UNSEEN_BATCHES:
         bname = b["batch"]
         anchor = HOLDOUT_DIR / "runs" / f"{bname}_v3_ungated_serial_gpu0"
-        cands = [anchor] + [
-            HERE / "runs" / f"{bname}_{arm}"
+        cands = ([anchor] if anchor.exists() else []) + [
+            OUT_DIR / "runs" / f"{bname}_{arm}"
             for arm in (BLOCK1_INTERFACE_ARMS + BLOCK2_SCHEDULE_ARMS)
         ]
         assert common_eval.verify_paired_inputs_across_runs(cands), f"Unseen pairing mismatch in {bname}"
@@ -1025,7 +1001,7 @@ def summarize_suite() -> dict:
     for b in ASYM_SUITE_BATCHES:
         bname = b["batch"]
         anchor = ASYM_DIR / "runs" / f"{bname}_v3_ungated_serial_gpu0"
-        cands = [anchor] + [HERE / "runs" / f"{bname}_{arm}" for arm in BLOCK3_ASYM_ARMS]
+        cands = ([anchor] if anchor.exists() else []) + [OUT_DIR / "runs" / f"{bname}_{arm}" for arm in BLOCK3_ASYM_ARMS]
         assert common_eval.verify_paired_inputs_across_runs(cands), f"Asymmetric pairing mismatch in {bname}"
 
     def _agg_arm(suite_name: str, batches: list[dict], arm: str, run_base: Path, gate_ref_steps: list[int], ung_ref_steps: list[int]) -> dict:
@@ -1113,26 +1089,21 @@ def summarize_suite() -> dict:
         }
 
     # Reference step vectors from sealed u0-u3 and a0-a3
-    u_gate_steps = [
-        c
-        for b in UNSEEN_BATCHES
-        for c in evaluate_sensitivity_run(HOLDOUT_DIR / "runs" / f"{b['batch']}_v3_b_exit_base_serial_gpu0")["capped_C_frames"]
-    ]
-    u_ung_steps = [
-        c
-        for b in UNSEEN_BATCHES
-        for c in evaluate_sensitivity_run(HOLDOUT_DIR / "runs" / f"{b['batch']}_v3_ungated_serial_gpu0")["capped_C_frames"]
-    ]
-    a_gate_steps = [
-        c
-        for b in ASYM_SUITE_BATCHES
-        for c in evaluate_sensitivity_run(ASYM_DIR / "runs" / f"{b['batch']}_v3_b_exit_base_serial_gpu0")["capped_C_frames"]
-    ]
-    a_ung_steps = [
-        c
-        for b in ASYM_SUITE_BATCHES
-        for c in evaluate_sensitivity_run(ASYM_DIR / "runs" / f"{b['batch']}_v3_ungated_serial_gpu0")["capped_C_frames"]
-    ]
+    if (HOLDOUT_DIR / "runs/u0_v3_b_exit_base_serial_gpu0").exists():
+        u_gate_steps = [c for b in UNSEEN_BATCHES for c in evaluate_sensitivity_run(HOLDOUT_DIR / "runs" / f"{b['batch']}_v3_b_exit_base_serial_gpu0")["capped_C_frames"]]
+        u_ung_steps = [c for b in UNSEEN_BATCHES for c in evaluate_sensitivity_run(HOLDOUT_DIR / "runs" / f"{b['batch']}_v3_ungated_serial_gpu0")["capped_C_frames"]]
+    else:
+        u_rows = list(csv.DictReader((ROOT / "data/unseen_24scenes_episode_summary.csv").open("r", encoding="utf-8")))
+        u_gate_steps = [int(r["C_step"]) for r in u_rows if r["arm"] == "v3_b_exit_base"]
+        u_ung_steps = [int(r["C_step"]) for r in u_rows if r["arm"] == "v3_ungated"]
+
+    if (ASYM_DIR / "runs/a0_v3_b_exit_base_serial_gpu0").exists():
+        a_gate_steps = [c for b in ASYM_SUITE_BATCHES for c in evaluate_sensitivity_run(ASYM_DIR / "runs" / f"{b['batch']}_v3_b_exit_base_serial_gpu0")["capped_C_frames"]]
+        a_ung_steps = [c for b in ASYM_SUITE_BATCHES for c in evaluate_sensitivity_run(ASYM_DIR / "runs" / f"{b['batch']}_v3_ungated_serial_gpu0")["capped_C_frames"]]
+    else:
+        a_rows = list(csv.DictReader((ROOT / "data/asymmetric_24scenes_5arms_summary.csv").open("r", encoding="utf-8")))
+        a_gate_steps = [int(r["C_step_capped"]) for r in a_rows if r["arm"] == "v3_b_exit_base"]
+        a_ung_steps = [int(r["C_step_capped"]) for r in a_rows if r["arm"] == "v3_ungated"]
 
     summary = {
         "experiment": "interface_and_schedule_sensitivity_v1",
@@ -1143,25 +1114,18 @@ def summarize_suite() -> dict:
     }
 
     # Reference arms + new unseen arms
-    summary["unseen_24_arms"]["v3_ungated_serial_gpu0"] = _agg_arm(
-        "unseen_24", UNSEEN_BATCHES, "v3_ungated_serial_gpu0", HOLDOUT_DIR, u_gate_steps, u_ung_steps
-    )
-    summary["unseen_24_arms"]["v3_exit_no_bridge"] = _agg_arm(
-        "unseen_24", UNSEEN_BATCHES, "v3_exit_no_bridge", SOTA_DIR, u_gate_steps, u_ung_steps
-    )
-    summary["unseen_24_arms"]["v3_b_exit_base_serial_gpu0"] = _agg_arm(
-        "unseen_24", UNSEEN_BATCHES, "v3_b_exit_base_serial_gpu0", HOLDOUT_DIR, u_gate_steps, u_ung_steps
-    )
+    if (HOLDOUT_DIR / "runs/u0_v3_ungated_serial_gpu0").exists():
+        summary["unseen_24_arms"]["v3_ungated_serial_gpu0"] = _agg_arm("unseen_24", UNSEEN_BATCHES, "v3_ungated_serial_gpu0", HOLDOUT_DIR, u_gate_steps, u_ung_steps)
+        summary["unseen_24_arms"]["v3_b_exit_base_serial_gpu0"] = _agg_arm("unseen_24", UNSEEN_BATCHES, "v3_b_exit_base_serial_gpu0", HOLDOUT_DIR, u_gate_steps, u_ung_steps)
+    if (SOTA_DIR / "runs/u0_v3_exit_no_bridge").exists():
+        summary["unseen_24_arms"]["v3_exit_no_bridge"] = _agg_arm("unseen_24", UNSEEN_BATCHES, "v3_exit_no_bridge", SOTA_DIR, u_gate_steps, u_ung_steps)
     for arm in BLOCK1_INTERFACE_ARMS + BLOCK2_SCHEDULE_ARMS:
         summary["unseen_24_arms"][arm] = _agg_arm("unseen_24", UNSEEN_BATCHES, arm, HERE, u_gate_steps, u_ung_steps)
 
     # Reference arms + new asymmetric arms
-    summary["asymmetric_24_arms"]["v3_ungated_serial_gpu0"] = _agg_arm(
-        "asymmetric_24", ASYM_SUITE_BATCHES, "v3_ungated_serial_gpu0", ASYM_DIR, a_gate_steps, a_ung_steps
-    )
-    summary["asymmetric_24_arms"]["v3_b_exit_base_serial_gpu0"] = _agg_arm(
-        "asymmetric_24", ASYM_SUITE_BATCHES, "v3_b_exit_base_serial_gpu0", ASYM_DIR, a_gate_steps, a_ung_steps
-    )
+    if (ASYM_DIR / "runs/a0_v3_ungated_serial_gpu0").exists():
+        summary["asymmetric_24_arms"]["v3_ungated_serial_gpu0"] = _agg_arm("asymmetric_24", ASYM_SUITE_BATCHES, "v3_ungated_serial_gpu0", ASYM_DIR, a_gate_steps, a_ung_steps)
+        summary["asymmetric_24_arms"]["v3_b_exit_base_serial_gpu0"] = _agg_arm("asymmetric_24", ASYM_SUITE_BATCHES, "v3_b_exit_base_serial_gpu0", ASYM_DIR, a_gate_steps, a_ung_steps)
     for arm in BLOCK3_ASYM_ARMS:
         summary["asymmetric_24_arms"][arm] = _agg_arm(
             "asymmetric_24", ASYM_SUITE_BATCHES, arm, HERE, a_gate_steps, a_ung_steps

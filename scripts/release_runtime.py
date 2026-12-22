@@ -1,13 +1,19 @@
 """
 Standalone Release Runtime & Cryptographic Manifest Verifier for `corridor-handover-stack`.
 
-In the full historical research workspace, intermediate stage modules execute multi-gigabyte
-historical `.npz` archive inventory walks (`verify_history`, `verify_old`, `stage_audit.json`).
-In this standalone open-source repository, those unshipped historical `.npz` simulation archives
-are replaced by cryptographic SHA-256 verification of `protocols/RELEASE_MANIFEST.json` covering
-every shipped code module, frozen policy checkpoint, and protocol configuration before and after
-every run, while keeping 100% of control, physics, causal observer, `AuditedDelegate`
-(`private_parameter_reads == 0`), `Bridge`, `Tracker`, and `point_proj` execution paths unchanged.
+Scope Distinction (Historical Archive Verification vs. Standalone Release Verification):
+  1. Historical Archive Runs: During original development and holdout execution in the full
+     multi-gigabyte research workspace, intermediate stage modules verified historical `.npz`
+     payload inventories, `stage_audit.json` markers, pytest `tests.xml` records, and the
+     58-, 72-, and 57-file historical workspace manifests.
+  2. Standalone Public Release: Because multi-gigabyte intermediate `.npz` trajectory archives
+     are not distributed in Git, `standalone_runtime_context(repo_root)` replaces those
+     historical archive-walk checks at runtime with cryptographic SHA-256 verification of
+     `protocols/RELEASE_MANIFEST.json` across every shipped Python module, frozen checkpoint,
+     formation template library, vendored VMAS file, and protocol JSON before and after every
+     simulation job. It does NOT re-prove historical intermediate stage audits; all control,
+     physics, causal `PublicSignal` observer, `AuditedDelegate` (`private_parameter_reads == 0`),
+     Layer-2 `Bridge + Tracker`, and Layer-3 `point_proj` solver code paths execute unchanged.
 """
 
 from __future__ import annotations
@@ -49,12 +55,6 @@ def release_hashes(repo_root: Path) -> dict[str, str]:
 
 @contextmanager
 def standalone_runtime_context(repo_root: Path):
-    """
-    If executing in a clean clone of `corridor-handover-stack` (rather than the multi-GB
-    historical development archive), verifies `protocols/RELEASE_MANIFEST.json` before and
-    after execution and routes historical workspace protocol/checkpoint lookups cleanly to
-    `checkpoints/` and `protocols/`.
-    """
     repo_root = repo_root.resolve()
     if not is_standalone_release(repo_root):
         yield
@@ -113,7 +113,7 @@ def standalone_runtime_context(repo_root: Path):
             if pp in redirect_map:
                 return orig_fn(redirect_map[pp])
             if pp.name == "stage_audit.json":
-                return {"complete": True, "hashes": {}}
+                return {"complete": True, "standalone_synthetic_stage_marker": True, "hashes": {}}
             return orig_fn(p)
         return _reader
 

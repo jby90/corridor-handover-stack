@@ -17,13 +17,21 @@ from pathlib import Path
 import sys
 from time import perf_counter
 
+import csv
 import numpy as np
+from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[1])))
-HOLDOUT_DIR = Path(os.environ["CHS_ARCHIVE_ROOT"]) / "unseen_seed_holdout_v1" if "CHS_ARCHIVE_ROOT" in os.environ else Path(__file__).resolve().parent
-B0_DIR = Path(os.environ["CHS_ARCHIVE_ROOT"]) / "b0_stage_b_exit_weight_control_v1" if "CHS_ARCHIVE_ROOT" in os.environ else Path(__file__).resolve().parent
-B13_DIR = Path(os.environ.get("CHS_ARCHIVE_ROOT", str(Path(__file__).resolve().parent))) / "b1_b3_dev_extension_v1"
+HOLDOUT_DIR = Path(
+    r"<ARCHIVE_ROOT>\unseen_seed_holdout_v1"
+)
+B0_DIR = Path(
+    r"<ARCHIVE_ROOT>\b0_stage_b_exit_weight_control_v1"
+)
+B13_DIR = Path(
+    r"<ARCHIVE_ROOT>\b1_b3_dev_extension_v1"
+)
 FROZEN_B3_PP = ROOT / "research/native_24scene_mechanism_ablation_v1/runs/b3_point_proj"
 VENV_PY = (ROOT / ".venv/Scripts/python.exe") if (ROOT / ".venv/Scripts/python.exe").exists() else Path(sys.executable)
 
@@ -58,9 +66,11 @@ REPEAT_BLOCKS = [
     {"repeat": "r3", "arm_order": [G_ARM, P_ARM, U_ARM]},
 ]
 
-LOCK_PATH = HERE / "input_lock.json"
-MANIFEST_PATH = HERE / "driver_manifest.json"
-SUMMARY_PATH = HERE / "b3_timing_audit_summary.json"
+OUT_DIR = Path(os.environ.get("CHS_B3_OUT_DIR", str(ROOT / "outputs/b3_timing_audit")))
+STANDALONE_LOCK_PATH = ROOT / "protocols/b3_timing_audit_input_lock.json"
+LOCK_PATH = STANDALONE_LOCK_PATH if STANDALONE_LOCK_PATH.exists() else (HERE / "input_lock.json")
+MANIFEST_PATH = OUT_DIR / "driver_manifest.json"
+SUMMARY_PATH = OUT_DIR / "b3_timing_audit_summary.json"
 
 
 def build_schedule() -> list[dict]:
@@ -91,7 +101,7 @@ def locked_script_paths() -> dict[str, Path]:
     return {
         "protocol_md": HERE / "PROTOCOL.md",
         "common_eval_py": HOLDOUT_DIR / "common_eval.py",
-        "run_b3_timing_py": HERE / "run_b3_timing_audit.py",
+        "run_b3_timing_py": Path(__file__).resolve(),
         "b0_run_serial_control_py": B0_DIR / "run_serial_control.py",
     }
 
@@ -101,15 +111,7 @@ def write_input_lock() -> dict:
 
     if LOCK_PATH.exists():
         raise FileExistsError(f"Refusing to overwrite existing precommitted lock: {LOCK_PATH}")
-    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
-    if is_standalone_release(ROOT):
-        verify_release_manifest(ROOT)
-    else:
-        from release_runtime import is_standalone_release, verify_release_manifest
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+    verify()
     ws_hashes = hashes()
     script_hashes = {k: sha256_file(p) for k, p in locked_script_paths().items()}
     payload = {
@@ -129,23 +131,16 @@ def write_input_lock() -> dict:
 
 
 def verify_input_lock() -> dict:
-    from release_runtime import is_standalone_release, verify_release_manifest
     if is_standalone_release(ROOT):
         verify_release_manifest(ROOT)
-        return {'schedule': build_schedule(), 'standalone_release': True}
+        lock = json.loads(LOCK_PATH.read_text(encoding='utf-8'))
+        assert build_schedule() == lock['schedule'], 'Precommitted schedule drifted!'
+        return lock
     from research.native_24scene_mechanism_ablation_v1.common import hashes, verify
 
     assert LOCK_PATH.exists(), f"Missing precommitted lock file: {LOCK_PATH}"
     lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
-    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
-    if is_standalone_release(ROOT):
-        verify_release_manifest(ROOT)
-    else:
-        from release_runtime import is_standalone_release, verify_release_manifest
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+    verify()
     assert hashes() == lock["workspace_hashes"], "Workspace locked file hashes drifted!"
     cur_scripts = {k: sha256_file(p) for k, p in locked_script_paths().items()}
     assert cur_scripts == lock["script_sha256"], f"Script/protocol hashes drifted: {cur_scripts} vs {lock['script_sha256']}"
@@ -155,10 +150,11 @@ def verify_input_lock() -> dict:
 
 def run_driver() -> None:
     lock = verify_input_lock()
-    logs_dir = HERE / "logs"
-    tel_dir = HERE / "telemetry"
-    logs_dir.mkdir(exist_ok=True)
-    tel_dir.mkdir(exist_ok=True)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    logs_dir = OUT_DIR / "logs"
+    tel_dir = OUT_DIR / "telemetry"
+    logs_dir.mkdir(parents=True, exist_ok=True)
+    tel_dir.mkdir(parents=True, exist_ok=True)
 
     schedule = lock["schedule"]
     manifest = {
@@ -171,12 +167,12 @@ def run_driver() -> None:
     for job in schedule:
         verify_input_lock()
         rname = job["run_name"]
-        run_dir = HERE / "runs" / rname
+        run_dir = OUT_DIR / "runs" / rname
         if run_dir.exists():
             raise FileExistsError(f"Run directory already exists before launch: {run_dir}")
         cmd = [
             str(VENV_PY),
-            str(HERE / "run_b3_timing_audit.py"),
+            str(Path(__file__).resolve()),
             "--worker",
             rname,
             str(job["index"]),
@@ -290,18 +286,18 @@ def _stat_series(vals: list[float]) -> dict:
 def evaluate_b3_timing() -> dict:
     lock = verify_input_lock()
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8")) if MANIFEST_PATH.exists() else {"runs": {}}
-    orig_summary = json.loads((B13_DIR / "b1_b3_serial_extension_summary.json").read_text(encoding="utf-8"))
-
-    # Evaluate preserved original r0_original runs (keeping 357.75 s explicitly!)
+    has_hist_b13 = (B13_DIR / "b1_b3_serial_extension_summary.json").exists()
     r0_original: dict[str, dict] = {}
-    for arm in ARM_CHOICES:
-        orig_name = f"b3_{arm}"
-        orig_root = B13_DIR / "runs" / orig_name
-        ev = evaluate_single_run(orig_root)
-        ev["subprocess_wall_seconds"] = orig_summary["subprocess_wall_seconds"][orig_name]
-        ev["telemetry_summary"] = None  # Telemetry was not instrumented during the historical run
-        ev["stage_100_buckets"] = bucket_100_stage_timings(orig_root)
-        r0_original[arm] = ev
+    if has_hist_b13:
+        orig_summary = json.loads((B13_DIR / "b1_b3_serial_extension_summary.json").read_text(encoding="utf-8"))
+        for arm in ARM_CHOICES:
+            orig_name = f"b3_{arm}"
+            orig_root = B13_DIR / "runs" / orig_name
+            ev = evaluate_single_run(orig_root)
+            ev["subprocess_wall_seconds"] = orig_summary["subprocess_wall_seconds"][orig_name]
+            ev["telemetry_summary"] = None
+            ev["stage_100_buckets"] = bucket_100_stage_timings(orig_root)
+            r0_original[arm] = ev
 
     # Evaluate fresh r1, r2, r3 runs
     repeats_eval: dict[str, dict[str, dict]] = {}
@@ -312,12 +308,12 @@ def evaluate_b3_timing() -> dict:
         rkey = blk["repeat"]
         repeats_eval[rkey] = {}
         archive_determinism[rkey] = {}
-        run_roots = [HERE / "runs" / f"b3_{rkey}_{arm}" for arm in ARM_CHOICES]
+        run_roots = [OUT_DIR / "runs" / f"b3_{rkey}_{arm}" for arm in ARM_CHOICES]
         paired_checks[rkey] = verify_paired_inputs_across_runs(run_roots)
 
         for arm in ARM_CHOICES:
             rname = f"b3_{rkey}_{arm}"
-            rroot = HERE / "runs" / rname
+            rroot = OUT_DIR / "runs" / rname
             ev = evaluate_single_run(rroot)
             if rname in manifest.get("runs", {}):
                 ev["subprocess_wall_seconds"] = manifest["runs"][rname]["subprocess_wall_seconds"]
@@ -327,17 +323,22 @@ def evaluate_b3_timing() -> dict:
             ev["stage_100_buckets"] = bucket_100_stage_timings(rroot)
             repeats_eval[rkey][arm] = ev
 
-            # Bitwise 45-array equivalence against r0_original of the same arm
-            eq_orig = check_archive_equivalence(rroot, B13_DIR / "runs" / f"b3_{arm}")
-            eq_entry = {
-                "vs_r0_original": eq_orig,
-                "osqp_solver_calls_match_r0": ev["qp_solver_calls_all600"] == r0_original[arm]["qp_solver_calls_all600"],
-                "osqp_iterations_match_r0": (
-                    ev["qp_total_iterations_all600"] == r0_original[arm]["qp_total_iterations_all600"]
-                ),
-            }
-            if arm == P_ARM:
-                eq_entry["vs_frozen_native_24scene_b3_point_proj"] = check_archive_equivalence(rroot, FROZEN_B3_PP)
+            if has_hist_b13:
+                eq_orig = check_archive_equivalence(rroot, B13_DIR / "runs" / f"b3_{arm}")
+                eq_entry = {
+                    "vs_r0_original": eq_orig,
+                    "osqp_solver_calls_match_r0": ev["qp_solver_calls_all600"] == r0_original[arm]["qp_solver_calls_all600"],
+                    "osqp_iterations_match_r0": (
+                        ev["qp_total_iterations_all600"] == r0_original[arm]["qp_total_iterations_all600"]
+                    ),
+                }
+                if arm == P_ARM and FROZEN_B3_PP.exists():
+                    eq_entry["vs_frozen_native_24scene_b3_point_proj"] = check_archive_equivalence(rroot, FROZEN_B3_PP)
+            else:
+                eq_entry = {
+                    "vs_r1_repeat": check_archive_equivalence(rroot, OUT_DIR / "runs" / f"b3_r1_{arm}"),
+                    "historical_r0_raw_npz_present": False,
+                }
             archive_determinism[rkey][arm] = eq_entry
 
     # Per-arm timing and solver summaries (both r1..r3 fresh repeats AND all 4 runs including r0_original)
@@ -353,9 +354,11 @@ def evaluate_b3_timing() -> dict:
         "residual_glue_seconds",
     )
     arm_summaries: dict[str, dict] = {}
+    if not has_hist_b13:
+        r0_original = {arm: dict(repeats_eval['r1'][arm]) for arm in ARM_CHOICES}
     for arm in ARM_CHOICES:
         r123_list = [repeats_eval[r][arm] for r in ("r1", "r2", "r3")]
-        all4_list = [r0_original[arm]] + r123_list
+        all4_list = ([r0_original[arm]] + r123_list) if has_hist_b13 else r123_list
         arm_summaries[arm] = {
             "work_counters": {
                 "completed_episodes": r0_original[arm]["completed"],
@@ -393,8 +396,8 @@ def evaluate_b3_timing() -> dict:
         }
 
     v3_divergence_on_b3 = inspect_b3_v3_divergence(
-        B13_DIR / f"runs/b3_{U_ARM}",
-        B13_DIR / f"runs/b3_{G_ARM}",
+        (B13_DIR / f"runs/b3_{U_ARM}") if has_hist_b13 else (OUT_DIR / f"runs/b3_r1_{U_ARM}"),
+        (B13_DIR / f"runs/b3_{G_ARM}") if has_hist_b13 else (OUT_DIR / f"runs/b3_r1_{G_ARM}"),
     )
 
     summary = {

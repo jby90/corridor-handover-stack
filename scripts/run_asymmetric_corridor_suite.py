@@ -30,6 +30,7 @@ import traceback
 from unittest.mock import patch
 
 import numpy as np
+from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[1])))
@@ -49,9 +50,11 @@ sys.path.insert(0, str(B0_DIR))
 import common_eval  # noqa: E402
 from run_serial_control import make_raw_cost  # noqa: E402
 
-LOCK_PATH = HERE / "input_lock.json"
-MANIFEST_PATH = HERE / "driver_manifest.json"
-SUMMARY_PATH = HERE / "asymmetric_corridor_summary.json"
+OUT_DIR = Path(os.environ.get("CHS_ASYM_OUT_DIR", str(ROOT / "outputs/asymmetric_corridor")))
+STANDALONE_LOCK_PATH = ROOT / "protocols/asymmetric_corridor_input_lock.json"
+LOCK_PATH = STANDALONE_LOCK_PATH if STANDALONE_LOCK_PATH.exists() else (HERE / "input_lock.json")
+MANIFEST_PATH = OUT_DIR / "driver_manifest.json"
+SUMMARY_PATH = OUT_DIR / "asymmetric_corridor_summary.json"
 PD_PROTO_REL = "protocols/pd_tuned_controller_protocol.json" if (ROOT / "protocols/pd_tuned_controller_protocol.json").exists() else "results/stronger_controls_test_v1/protocol.json"
 
 ASYM_PARAMS = {
@@ -125,7 +128,7 @@ def build_schedule() -> list[dict]:
 def locked_aux_paths() -> dict[str, Path]:
     return {
         "protocol_md": HERE / "PROTOCOL.md",
-        "run_asymmetric_suite_py": HERE / "run_asymmetric_corridor_suite.py",
+        "run_asymmetric_suite_py": Path(__file__).resolve(),
         "b0_run_serial_control_py": B0_DIR / "run_serial_control.py",
         "holdout_common_eval_py": HOLDOUT_DIR / "common_eval.py",
         "pd_protocol_json": ROOT / PD_PROTO_REL,
@@ -135,14 +138,7 @@ def locked_aux_paths() -> dict[str, Path]:
 def create_input_lock() -> None:
     from research.native_24scene_mechanism_ablation_v1.common import verify, hashes
 
-    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
-    if is_standalone_release(ROOT):
-        verify_release_manifest(ROOT)
-    else:
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+    verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     ws_hashes = hashes()
     aux_hashes = {k: {"path": str(p), "sha256": sha256_file(p)} for k, p in locked_aux_paths().items()}
     payload = {
@@ -163,21 +159,14 @@ def create_input_lock() -> None:
 
 
 def verify_all_locks() -> dict:
-    from release_runtime import is_standalone_release, verify_release_manifest
     if is_standalone_release(ROOT):
         verify_release_manifest(ROOT)
-        return {'schedule': build_schedule(), 'standalone_release': True}
+        lock = json.loads(LOCK_PATH.read_text(encoding='utf-8'))
+        assert build_schedule() == lock['schedule'], 'Precommitted schedule drifted!'
+        return lock
     from research.native_24scene_mechanism_ablation_v1.common import verify, hashes
 
-    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
-    if is_standalone_release(ROOT):
-        verify_release_manifest(ROOT)
-    else:
-        from release_runtime import is_standalone_release, verify_release_manifest
-        if is_standalone_release(ROOT):
-            verify_release_manifest(ROOT)
-        else:
-            verify()
+    verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     assert LOCK_PATH.exists(), f"Missing {LOCK_PATH}"
     lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
     ws_now = hashes()
@@ -406,9 +395,9 @@ def run_worker_job(batch: str, scene_seed: int, fault_seed: int, offset_seed: in
     verify_all_locks()
     torch.set_num_threads(1)
     assert torch.cuda.device_count() == 1, f"Expected 1 visible GPU, got {torch.cuda.device_count()}"
-    assert read(((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (NATIVE_HERE / f"preflight_gpu{gpu}.json")))))))))["passed"]
+    assert read(((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (NATIVE_HERE / f"preflight_gpu{gpu}.json")))["passed"]
 
-    output = HERE / "runs" / run_name
+    output = OUT_DIR / "runs" / run_name
     if output.exists():
         raise FileExistsError(f"Refusing to overwrite existing run directory: {output}")
     output.mkdir(parents=True, exist_ok=False)
@@ -716,7 +705,7 @@ def run_driver() -> None:
 
     for item in schedule:
         rname = item["run_name"]
-        run_dir = HERE / "runs" / rname
+        run_dir = OUT_DIR / "runs" / rname
         if rname in done_names and (run_dir / "result.json").exists():
             res_old = json.loads((run_dir / "result.json").read_text(encoding="utf-8"))
             if res_old.get("complete"):
@@ -726,7 +715,7 @@ def run_driver() -> None:
         verify_all_locks()
         cmd = [
             str(VENV_PY),
-            str(HERE / "run_asymmetric_corridor_suite.py"),
+            str(Path(__file__).resolve()),
             "--worker",
             "--batch",
             item["batch"],
@@ -747,9 +736,9 @@ def run_driver() -> None:
         t0 = perf_counter()
         proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
         wall = perf_counter() - t0
-        (HERE / "logs").mkdir(exist_ok=True)
-        (HERE / "logs" / f"{rname}.stdout.log").write_text(proc.stdout, encoding="utf-8")
-        (HERE / "logs" / f"{rname}.stderr.log").write_text(proc.stderr, encoding="utf-8")
+        (OUT_DIR / "logs").mkdir(parents=True, exist_ok=True)
+        (OUT_DIR / "logs" / f"{rname}.stdout.log").write_text(proc.stdout, encoding="utf-8")
+        (OUT_DIR / "logs" / f"{rname}.stderr.log").write_text(proc.stderr, encoding="utf-8")
         rec = dict(item, returncode=proc.returncode, outer_wall_seconds=round(wall, 3))
         manifest["runs"].append(rec)
         MANIFEST_PATH.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -1003,7 +992,7 @@ def summarize_all() -> None:
         per_batch[b] = {}
         gh_set, fh_set = set(), set()
         for arm in ALL_ARMS:
-            rdir = HERE / "runs" / f"{b}_{arm}"
+            rdir = OUT_DIR / "runs" / f"{b}_{arm}"
             aud = audit_single_run(rdir, arm)
             per_batch[b][arm] = aud
             gh_set.add(aud["geometry_sha256"])
