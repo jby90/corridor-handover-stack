@@ -828,7 +828,7 @@ def audit_single_run(run_root: Path, arm_mode: str) -> dict:
             bridge_ep.append(None)
             continue
         rframe = int(ev["root"])
-        ferr = float(tp["exact_task_error"][e, rframe])
+        ferr = float(common_eval.compute_bridge_query_ferr(tp, e, rframe))
         ferrs.append(ferr)
         qs = ev.get("queries", [])
         q12 = next((q for q in qs if q["horizon"] == 12), None)
@@ -897,7 +897,7 @@ def audit_single_run(run_root: Path, arm_mode: str) -> dict:
         b"".join(
             [
                 tp["positions"][:, 0].tobytes(),
-                tp["waypoints"].tobytes(),
+                tp["waypoint_positions"].tobytes(),
                 tp["task_commands"].tobytes(),
                 walls["centers"].tobytes(),
                 walls["angles"].tobytes(),
