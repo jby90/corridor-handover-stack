@@ -118,14 +118,21 @@ def verify_all_loaded_datasets(datasets: dict[str, object]) -> tuple[str, str]:
     exp_uns_keys = {(f"u{b}_ep{e}", a) for b in range(4) for e in range(6) for a in ("point_proj", "v3_ungated", "v3_b_exit_base")}
     assert set(dev_by_sa.keys()) == exp_dev_keys and len(dev_by_sa) == 72
     assert set(uns_by_sa.keys()) == exp_uns_keys and len(uns_by_sa) == 72
-    for table_rows, lookup in ((dev_rows, dev_by_sa), (uns_rows, uns_by_sa)):
+    dev_batch_seeds = {f"b{b}": (827530901 + b, 927530901 + b) for b in range(4)}
+    uns_batch_seeds = {
+        b["batch"]: (int(b["scene_seed"]), int(b["fault_seed"]))
+        for b in json.loads((REPO_ROOT / "protocols/unseen_seed_holdout_input_lock.json").read_text(encoding="utf-8"))["precommitted_batches"]
+    }
+    for table_rows, lookup, seed_map in (
+        (dev_rows, dev_by_sa, dev_batch_seeds),
+        (uns_rows, uns_by_sa, uns_batch_seeds),
+    ):
         for r in table_rows:
             sid = r["scene_id"]
             assert sid == f"{r['batch']}_ep{int(r['ep_in_batch'])}" and 0 <= int(r["ep_in_batch"]) < 6
-            assert int(r["scene_seed"]) == int(lookup[(sid, "point_proj")]["scene_seed"])
-            assert int(r["fault_seed"]) == int(lookup[(sid, "point_proj")]["fault_seed"])
+            assert (int(r["scene_seed"]), int(r["fault_seed"])) == seed_map[r["batch"]]
             assert r["scene_geometry_sha256"] == lookup[(sid, "point_proj")]["scene_geometry_sha256"]
-            assert int(r["completed_ABC"]) == 1
+            assert int(r["completed_ABC"]) in (0, 1) and int(r["completed_ABC"]) == 1
             a_st, b_att, b_st, c_st = int(r["A_step"]), int(r["B_att_step"]), int(r["B_step"]), int(r["C_step"])
             assert 0 < a_st <= b_att <= b_st <= c_st <= 600
             assert int(r["delta_C_vs_point_proj"]) == c_st - int(lookup[(sid, "point_proj")]["C_step"])
@@ -288,24 +295,22 @@ def verify_all_loaded_datasets(datasets: dict[str, object]) -> tuple[str, str]:
     assert {(r["scene_id"], r["arm"]) for r in b14_rows} == {(s, a) for s in exp_uns_scenes for a in exp_14_arms}
     gate14 = {r["scene_id"]: int(r["C_step_capped"]) for r in b14_rows if r["arm"] == "v3_b_exit_base_serial_gpu0"}
     pp14 = {r["scene_id"]: int(r["C_step_capped"]) for r in b14_rows if r["arm"] == "point_proj_serial_gpu0"}
-    uns_batch_seeds = {
-        b["batch"]: (int(b["scene_seed"]), int(b["fault_seed"]))
-        for b in json.loads((REPO_ROOT / "protocols/unseen_seed_holdout_input_lock.json").read_text(encoding="utf-8"))["precommitted_batches"]
-    }
     for r in b14_rows:
         sid = r["scene_id"]
         assert sid == f"{r['batch']}_ep{int(r['ep_in_batch'])}" and 0 <= int(r["ep_in_batch"]) < 6
         assert (int(r["scene_seed"]), int(r["fault_seed"])) == uns_batch_seeds[r["batch"]]
+        assert int(r["completed_B"]) in (0, 1) and int(r["completed_ABC"]) in (0, 1) and int(r["safe_completed_ABC"]) in (0, 1)
         cc = int(r["C_step_capped"])
         assert 1 <= cc <= 600
-        if int(r["completed_ABC"]) == 0:
+        if int(r["completed_ABC"]) == 1:
+            assert int(r["completed_B"]) == 1
+        else:
             assert cc == 600
         if r["A_step"] != "":
             assert 1 <= int(r["A_step"]) <= cc
         if int(r["completed_B"]) == 1:
-            assert r["B_step"] != "" and int(r["B_step"]) == int(r["B_step_capped"]) <= cc
-            if r["A_step"] != "":
-                assert int(r["A_step"]) <= int(r["B_step"])
+            assert r["A_step"] != "" and r["B_step"] != ""
+            assert 1 <= int(r["A_step"]) <= int(r["B_step"]) == int(r["B_step_capped"]) <= cc
         else:
             assert r["B_step"] == "" and int(r["B_step_capped"]) == 600 and int(r["completed_ABC"]) == 0
         assert -140.0 <= float(r["min_literal_gap_mm"]) < 200.0
@@ -364,15 +369,24 @@ def verify_all_loaded_datasets(datasets: dict[str, object]) -> tuple[str, str]:
         sid = r["scene_id"]
         assert sid == f"{r['batch']}_ep{int(r['ep_in_batch'])}" and 0 <= int(r["ep_in_batch"]) < 6
         assert (int(r["scene_seed"]), int(r["fault_seed"]), int(r["offset_seed"])) == asym_batch_seeds[r["batch"]]
+        assert (
+            int(r["completed_A"]) in (0, 1)
+            and int(r["completed_B"]) in (0, 1)
+            and int(r["completed_ABC"]) in (0, 1)
+            and int(r["safe_completed"]) in (0, 1)
+        )
         cc = int(r["C_step_capped"])
         assert 1 <= cc <= 600
-        if int(r["completed_ABC"]) == 0:
+        if int(r["completed_ABC"]) == 1:
+            assert int(r["completed_B"]) == 1
+        else:
             assert cc == 600
         if int(r["completed_A"]) == 1:
-            assert 1 <= int(r["A_step"]) <= cc
+            assert r["A_step"] != "" and 1 <= int(r["A_step"]) <= cc
         else:
             assert r["A_step"] == "" and int(r["completed_B"]) == 0 and int(r["completed_ABC"]) == 0
         if int(r["completed_B"]) == 1:
+            assert int(r["completed_A"]) == 1 and r["B_step"] != ""
             assert int(r["A_step"]) <= int(r["B_step"]) <= cc
         else:
             assert r["B_step"] == "" and int(r["completed_ABC"]) == 0
@@ -466,9 +480,11 @@ def verify_all_loaded_datasets(datasets: dict[str, object]) -> tuple[str, str]:
     for er in sens_eps:
         assert er["scene_id"] == f"{er['batch']}_ep{int(er['ep_in_batch'])}" and 0 <= int(er["ep_in_batch"]) < 6
         assert (int(er["scene_seed"]), int(er["fault_seed"])) == sens_batch_seeds[(er["suite"], er["batch"])]
+        assert int(er["completed_B"]) in (0, 1) and int(er["completed_ABC"]) in (0, 1) and int(er["safe_completed_ABC"]) in (0, 1)
         c_cap_ep = int(er["C_step_capped"])
         assert 1 <= c_cap_ep <= 600
         if int(er["completed_ABC"]) == 1:
+            assert int(er["completed_B"]) == 1
             assert er["C_step"] != "" and 1 <= int(er["C_step"]) <= 600
             assert int(er["C_step"]) == c_cap_ep
         else:
@@ -752,9 +768,18 @@ def verify_all_loaded_datasets(datasets: dict[str, object]) -> tuple[str, str]:
         assert sd["robot5_inside_corridor_exit"] is True
         assert abs(float(sd["team_longitudinal_spread_dx_m"]) - float(ref_row["bridge_query_spread_dx_m"])) < 1e-5
         assert len(sd["robot_positions_corr_m"]) == 5 and len(sd["rotated_stage_B_slots_corr_m"]) == 5
-        for coord_key in ("centroid_corr_m", "target_corr_m", "robot_positions_corr_m", "rotated_stage_B_slots_corr_m", "preceding_25step_trail_corr_m"):
+        for coord_key in (
+            "upper_wall_inner_y_m",
+            "lower_wall_inner_y_m",
+            "centroid_corr_m",
+            "target_corr_m",
+            "robot_positions_corr_m",
+            "rotated_stage_B_slots_corr_m",
+            "preceding_25step_trail_corr_m",
+        ):
             arr = np.asarray(sd[coord_key], dtype=float)
             assert np.all(np.isfinite(arr)) and float(np.max(np.abs(arr))) <= 5.0
+        assert float(sd["lower_wall_inner_y_m"]) < float(sd["upper_wall_inner_y_m"])
 
     a2_ep0_pd = asym_by_sa[("a2_ep0", "pd_point_proj")]
     a2_ep0_gate = asym_by_sa[("a2_ep0", "v3_b_exit_base")]

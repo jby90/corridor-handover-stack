@@ -294,7 +294,7 @@
     "scripts/run_unseen_holdout.py": "b0418fd1ac8d29bda979ae34b2bdf4d58383d20a7903e61841617b0fe94892d9",
     "scripts/run_width_ablation.py": "fdaf5f0e5396dd763239934209b473da97098df468b1161a5c7da7e6b498f20d",
     "scripts/smoke_counterfactual_clone.py": "a9f614b09724f614cf833aeb2d693d4936c3ebe161a64d8819e7063abd462364",
-    "scripts/verify_benchmark_metrics.py": "5a348b122b705268dabf6ff6fd19dbaaf5ab9df5cc11609bfcace656aae8e3d2",
+    "scripts/verify_benchmark_metrics.py": "55e7a16798b3ee2a6f7d19798b409e4cb3a766370ac69f1cd097785fe948df6e",
     "scripts/width_reference_control.py": "49863041774bed1fd6ff1c8e95f9a5b00124840fa84f7dc4740adb91e4a793fb",
     "src/tcfm_mappo/__init__.py": "63a6d6706a88415ba8e17952e76278c78e8333df30ce49d5d2f08a2efdf87414",
     "src/tcfm_mappo/actuator_authority_audit.py": "71936e35fe79e5408aefa49b2c280dd621ee21db70b84938fd21056e6b531789",
