@@ -20,11 +20,12 @@ Scope & Boundary Note:
        -> ALL 640 cells (16 rows x 40 cols) of `interface_and_schedule_sensitivity_summary.csv`
           (both 11 follow-up configurations and 5 cross-suite reference rows).
 
-  Verification boundary: All 10,019 cells across the 10 derived summary, batch-timing, spatial-profile,
-  and figure CSVs are cross-checked or recomputed bottom-up (with outer OS subprocess wall-clock fields
-  bounded relative to `internal_elapsed_s`), and primary-key uniqueness + cross-table invariants are
-  enforced across all 5 episode CSVs and 2 JSON snapshots. Primary non-derivable per-episode measurements
-  (raw completion steps, minimum clearances, trajectory coordinates) are range- and schema-validated here;
+  Verification boundary: All 10,019 cells across the 10 summary, batch-timing, spatial-profile,
+  and figure CSVs are cross-checked, recomputed, or bounded (with outer OS subprocess wall-clock
+  fields bounded relative to `internal_elapsed_s`), and primary-key uniqueness, protocol seed
+  consistency, stage-step monotonicity (`1 <= A <= B <= C <= 600`), and physical clearance/arena
+  coordinate bounds are enforced across all 5 episode CSVs and 2 JSON snapshots. Primary
+  non-derivable per-episode observations cannot be uniquely reconstructed from other CSVs alone;
   reproducing raw per-frame `.npz` simulation archives from scratch is performed by `scripts/run_*.py`.
 """
 
@@ -120,6 +121,9 @@ def verify_all_loaded_datasets(datasets: dict[str, object]) -> tuple[str, str]:
     for table_rows, lookup in ((dev_rows, dev_by_sa), (uns_rows, uns_by_sa)):
         for r in table_rows:
             sid = r["scene_id"]
+            assert sid == f"{r['batch']}_ep{int(r['ep_in_batch'])}" and 0 <= int(r["ep_in_batch"]) < 6
+            assert int(r["scene_seed"]) == int(lookup[(sid, "point_proj")]["scene_seed"])
+            assert int(r["fault_seed"]) == int(lookup[(sid, "point_proj")]["fault_seed"])
             assert r["scene_geometry_sha256"] == lookup[(sid, "point_proj")]["scene_geometry_sha256"]
             assert int(r["completed_ABC"]) == 1
             a_st, b_att, b_st, c_st = int(r["A_step"]), int(r["B_att_step"]), int(r["B_step"]), int(r["C_step"])
@@ -128,7 +132,7 @@ def verify_all_loaded_datasets(datasets: dict[str, object]) -> tuple[str, str]:
             assert int(r["delta_C_vs_v3_ungated"]) == c_st - int(lookup[(sid, "v3_ungated")]["C_step"])
             assert int(r["active_contact_frames"]) == 0 and int(r["all600_contact_frames"]) == 0
             assert int(r["active_overlap_frames"]) == 0 and int(r["all600_overlap_frames"]) == 0
-            assert float(r["min_literal_gap_mm"]) > 0.0
+            assert 0.0 < float(r["min_literal_gap_mm"]) < 200.0
             assert int(r["hard_osqp_calls_600"]) + int(r["soft_osqp_calls_600"]) == int(r["total_osqp_calls_600"])
             assert int(r["hard_osqp_iters_600"]) + int(r["soft_osqp_iters_600"]) == int(r["total_osqp_iters_600"])
             assert int(r["soft_lp_calls_600"]) == int(r["soft_osqp_calls_600"])
@@ -284,9 +288,27 @@ def verify_all_loaded_datasets(datasets: dict[str, object]) -> tuple[str, str]:
     assert {(r["scene_id"], r["arm"]) for r in b14_rows} == {(s, a) for s in exp_uns_scenes for a in exp_14_arms}
     gate14 = {r["scene_id"]: int(r["C_step_capped"]) for r in b14_rows if r["arm"] == "v3_b_exit_base_serial_gpu0"}
     pp14 = {r["scene_id"]: int(r["C_step_capped"]) for r in b14_rows if r["arm"] == "point_proj_serial_gpu0"}
+    uns_batch_seeds = {
+        b["batch"]: (int(b["scene_seed"]), int(b["fault_seed"]))
+        for b in json.loads((REPO_ROOT / "protocols/unseen_seed_holdout_input_lock.json").read_text(encoding="utf-8"))["precommitted_batches"]
+    }
     for r in b14_rows:
         sid = r["scene_id"]
+        assert sid == f"{r['batch']}_ep{int(r['ep_in_batch'])}" and 0 <= int(r["ep_in_batch"]) < 6
+        assert (int(r["scene_seed"]), int(r["fault_seed"])) == uns_batch_seeds[r["batch"]]
         cc = int(r["C_step_capped"])
+        assert 1 <= cc <= 600
+        if int(r["completed_ABC"]) == 0:
+            assert cc == 600
+        if r["A_step"] != "":
+            assert 1 <= int(r["A_step"]) <= cc
+        if int(r["completed_B"]) == 1:
+            assert r["B_step"] != "" and int(r["B_step"]) == int(r["B_step_capped"]) <= cc
+            if r["A_step"] != "":
+                assert int(r["A_step"]) <= int(r["B_step"])
+        else:
+            assert r["B_step"] == "" and int(r["B_step_capped"]) == 600 and int(r["completed_ABC"]) == 0
+        assert -140.0 <= float(r["min_literal_gap_mm"]) < 200.0
         assert int(r["delta_C_gate_minus_arm"]) == gate14[sid] - cc
         assert int(r["delta_C_arm_minus_pp"]) == cc - pp14[sid]
         assert int(r["hard_osqp_calls_600"]) + int(r["soft_osqp_calls_600"]) == int(r["total_osqp_calls_600"])
@@ -333,9 +355,28 @@ def verify_all_loaded_datasets(datasets: dict[str, object]) -> tuple[str, str]:
     assert {(r["batch"], r["arm"]) for r in asym_timing} == {(f"a{b}", a) for b in range(4) for a in exp_asym_arms}
     assert {r["scene_id"] for r in fig6_paired} == exp_asym_scenes
 
+    asym_lock = json.loads((REPO_ROOT / "protocols/asymmetric_corridor_input_lock.json").read_text(encoding="utf-8"))
+    asym_batch_seeds = {
+        b["batch"]: (int(b["scene_seed"]), int(b["fault_seed"]), int(b["offset_seed"]))
+        for b in asym_lock["batches"]
+    }
     for r in asym_rows:
         sid = r["scene_id"]
+        assert sid == f"{r['batch']}_ep{int(r['ep_in_batch'])}" and 0 <= int(r["ep_in_batch"]) < 6
+        assert (int(r["scene_seed"]), int(r["fault_seed"]), int(r["offset_seed"])) == asym_batch_seeds[r["batch"]]
         cc = int(r["C_step_capped"])
+        assert 1 <= cc <= 600
+        if int(r["completed_ABC"]) == 0:
+            assert cc == 600
+        if int(r["completed_A"]) == 1:
+            assert 1 <= int(r["A_step"]) <= cc
+        else:
+            assert r["A_step"] == "" and int(r["completed_B"]) == 0 and int(r["completed_ABC"]) == 0
+        if int(r["completed_B"]) == 1:
+            assert int(r["A_step"]) <= int(r["B_step"]) <= cc
+        else:
+            assert r["B_step"] == "" and int(r["completed_ABC"]) == 0
+        assert -140.0 <= float(r["min_literal_gap_mm"]) < 200.0
         assert int(r["ab_sightline_blocked_frames_600"]) == 600
         assert int(r["delta_C_gate_minus_arm"]) == int(asym_by_sa[(sid, "v3_b_exit_base")]["C_step_capped"]) - cc
         assert int(r["delta_C_arm_minus_point_proj"]) == cc - int(asym_by_sa[(sid, "point_proj")]["C_step_capped"])
@@ -411,24 +452,41 @@ def verify_all_loaded_datasets(datasets: dict[str, object]) -> tuple[str, str]:
     sens_b44 = datasets["interface_and_schedule_sensitivity_44runs_batch_timing.csv"]
     assert len(sens_sum_list) == 16 and len(sens_sum) == 16 and len(sens_eps) == 264 and len(sens_b44) == 44
 
-    # Cross-check all 264 sensitivity episode rows (primary-key completeness, zero contacts/overlaps, safe completion)
+    # Cross-check all 264 sensitivity episode rows (primary-key completeness, seeds, step monotonicity, zero contacts/overlaps)
+    sens_lock = json.loads((REPO_ROOT / "protocols/interface_and_schedule_sensitivity_input_lock.json").read_text(encoding="utf-8"))
+    sens_batch_seeds = {
+        (item["suite"], item["batch"]): (int(item["scene_seed"]), int(item["fault_seed"]))
+        for item in sens_lock["schedule"]
+    }
     exp_sens_ep_keys = (
         {("unseen_24", s, a) for s in exp_uns_scenes for a in ("u_ferr_gate", "u_dlb_screen_defer", "u_h12_retry_defer", "v3_ungated_no_bridge", "sched_x0_035", "sched_x0_065", "sched_hard_050", "fixed_compromise_wt")}
         | {("asymmetric_24", s, a) for s in exp_asym_scenes for a in ("v3_ungated_no_bridge", "v3_exit_no_bridge", "sched_x0_065")}
     )
     assert {(r["suite"], r["scene_id"], r["arm"]) for r in sens_eps} == exp_sens_ep_keys
     for er in sens_eps:
-        assert er["scene_id"] == f"{er['batch']}_ep{int(er['ep_in_batch'])}"
+        assert er["scene_id"] == f"{er['batch']}_ep{int(er['ep_in_batch'])}" and 0 <= int(er["ep_in_batch"]) < 6
+        assert (int(er["scene_seed"]), int(er["fault_seed"])) == sens_batch_seeds[(er["suite"], er["batch"])]
+        c_cap_ep = int(er["C_step_capped"])
+        assert 1 <= c_cap_ep <= 600
+        if int(er["completed_ABC"]) == 1:
+            assert er["C_step"] != "" and 1 <= int(er["C_step"]) <= 600
+            assert int(er["C_step"]) == c_cap_ep
+        else:
+            assert er["C_step"] == "" and c_cap_ep == 600
+        assert er["A_step"] != "" and 1 <= int(er["A_step"]) <= c_cap_ep
+        if int(er["completed_B"]) == 1:
+            assert er["B_step"] != "" and int(er["A_step"]) <= int(er["B_step"]) <= c_cap_ep
+        else:
+            assert er["B_step"] == "" and int(er["completed_ABC"]) == 0
         assert int(er["active_contact_frames"]) == 0 and int(er["active_overlap_frames"]) == 0
         assert int(er["safe_completed_ABC"]) == (
             1
             if (int(er["completed_ABC"]) == 1 and int(er["active_contact_frames"]) == 0 and int(er["active_overlap_frames"]) == 0)
             else 0
         )
-        assert float(er["min_literal_gap_mm"]) > 0.0
+        assert 0.0 < float(er["min_literal_gap_mm"]) < 200.0
 
     # Cross-check every single batch row of sens_b44 against precommitted protocol schedule & 6 matching episodes
-    sens_lock = json.loads((REPO_ROOT / "protocols/interface_and_schedule_sensitivity_input_lock.json").read_text(encoding="utf-8"))
     sens_sched_by_idx = {int(item["index"]): item for item in sens_lock["schedule"]}
     assert len(sens_sched_by_idx) == 44
     seen_s44_idx: set[int] = set()
@@ -694,6 +752,9 @@ def verify_all_loaded_datasets(datasets: dict[str, object]) -> tuple[str, str]:
         assert sd["robot5_inside_corridor_exit"] is True
         assert abs(float(sd["team_longitudinal_spread_dx_m"]) - float(ref_row["bridge_query_spread_dx_m"])) < 1e-5
         assert len(sd["robot_positions_corr_m"]) == 5 and len(sd["rotated_stage_B_slots_corr_m"]) == 5
+        for coord_key in ("centroid_corr_m", "target_corr_m", "robot_positions_corr_m", "rotated_stage_B_slots_corr_m", "preceding_25step_trail_corr_m"):
+            arr = np.asarray(sd[coord_key], dtype=float)
+            assert np.all(np.isfinite(arr)) and float(np.max(np.abs(arr))) <= 5.0
 
     a2_ep0_pd = asym_by_sa[("a2_ep0", "pd_point_proj")]
     a2_ep0_gate = asym_by_sa[("a2_ep0", "v3_b_exit_base")]
@@ -707,7 +768,12 @@ def verify_all_loaded_datasets(datasets: dict[str, object]) -> tuple[str, str]:
         assert int(td["T_end_step"]) == int(ref_row["C_step_capped"]) == exp_end
         assert len(td["waypoints_ABC_m"]) == 3 and len(td["true_robot_gains"]) == 5
         assert sorted(round(float(g), 2) for g in td["true_robot_gains"]) == [0.4, 0.4, 1.0, 1.0, 1.0]
-        assert np.asarray(td["trajectories_world_m"], dtype=float).shape == (exp_end + 1, 5, 2)
+        traj_arr = np.asarray(td["trajectories_world_m"], dtype=float)
+        walls_arr = np.asarray(td["wall_polygons_at_k_ref_m"], dtype=float)
+        wps_arr = np.asarray(td["waypoints_ABC_m"], dtype=float)
+        assert traj_arr.shape == (exp_end + 1, 5, 2)
+        for arr in (traj_arr, walls_arr, wps_arr):
+            assert np.all(np.isfinite(arr)) and float(np.max(np.abs(arr))) <= 5.0
 
     return actor_sha, pgnn_sha
 
@@ -715,7 +781,7 @@ def verify_all_loaded_datasets(datasets: dict[str, object]) -> tuple[str, str]:
 def main() -> None:
     datasets = load_all_datasets(DATA_DIR)
     actor_sha, pgnn_sha = verify_all_loaded_datasets(datasets)
-    print("ALL 17 BENCHMARK DATASETS (10,019 DERIVED CELLS + PRIMARY-KEY/PROTOCOL INVARIANTS) & CHECKPOINT SHA-256 CHECKS PASSED:")
+    print("ALL 17 BENCHMARK DATASETS (10,019 CELLS CROSS-CHECKED/RECOMPUTED/BOUNDED + KEY/SEED/RANGE INVARIANTS) & CHECKPOINT SHA-256 PASSED:")
     print(f"  - actor_seed22 full SHA-256 : {actor_sha}")
     print(f"  - Passage-GNN full SHA-256  : {pgnn_sha}")
     print("  - Fig. 1b 600x8 closed-form spatial schedule & Fig. 1c u0_ep4 snapshot cross-checked")

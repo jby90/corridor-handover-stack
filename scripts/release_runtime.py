@@ -69,6 +69,7 @@ def is_complete_raw_run_archive(run_root: Path) -> bool:
         strong_dir / "actual_walls.npz",
         strong_dir / "execution.npz",
         strong_dir / "native_substeps.npz",
+        strong_dir / "joint_command_trace.npz",
         strong_dir / "joint_projection.json",
     )
     if not all(p.exists() for p in required_files):

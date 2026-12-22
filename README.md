@@ -56,14 +56,14 @@ corridor-handover-stack/
 
 ## Quick Dataset, Protocol & Checkpoint Verification (<1 s, No GPU Required)
 
-To verify both frozen checkpoint full 64-character SHA-256 digests and validate all 17 shipped CSV/JSON benchmark files in `data/` against the precommitted protocol JSONs in `protocols/` (recomputing every derived summary, figure, and closed-form spatial-profile table bottom-up from episode/batch records and validating primary-key uniqueness, stage/timing partitions, and range invariants on primary per-episode observations):
+To verify both frozen checkpoint full 64-character SHA-256 digests and validate all 17 shipped CSV/JSON benchmark files in `data/` against the precommitted protocol JSONs in `protocols/` (where all 10,019 cells across the 10 derived summary, batch-timing, spatial-profile, and figure CSVs are cross-checked, recomputed, or bounded, and primary per-episode observations are key-, seed-, step-order-, and physical-range-validated):
 
 ```bash
 pip install numpy
 python scripts/verify_benchmark_metrics.py
 ```
 
-*Verification scope*: `verify_benchmark_metrics.py` audits checkpoint SHA-256 digests, recomputes all derived summary/figure/profile cells (`10,019` cells across the 10 summary, batch-timing, spatial-profile, and figure CSVs), and checks schema/key/range consistency on primary per-episode observations (`dev_24`, `unseen_24`, `14-arm`, `asymmetric_24`, `sensitivity_episodes`, and JSON snapshots) without launching GPU rollouts. Reproducing raw per-frame `.npz` trajectories, contact arrays, and solver traces from scratch requires running the closed-loop GPU simulation drivers below.
+*Verification scope*: `verify_benchmark_metrics.py` audits checkpoint SHA-256 digests, ensures all `10,019` cells across the 10 summary, batch-timing, spatial-profile, and figure CSVs are cross-checked, recomputed, or bounded (with outer OS subprocess wall-clock fields bounded relative to `internal_elapsed_s`), and enforces primary-key uniqueness, protocol seed matching, stage-step monotonicity (`1 <= A <= B <= C <= 600`), and physical arena/clearance bounds across the 5 episode CSVs and 2 JSON snapshots without launching GPU rollouts. Reproducing raw per-frame `.npz` trajectories, contact arrays, and solver traces from scratch requires running the closed-loop GPU simulation drivers below.
 
 ## Tested Platform & Closed-Loop Simulation Dependencies
 
