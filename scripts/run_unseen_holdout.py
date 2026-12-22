@@ -1,4 +1,3 @@
-import os
 """
 Driver, input-lock verifier, and post-run audited evaluator for:
 `unseen_seed_holdout_v1` — Precommitted 24-Scene (4 Batches x 6 Worlds) Unseen-Seed Holdout Verification.
@@ -7,6 +6,8 @@ Strictly read-only on `<WORKSPACE_ROOT>`. Never deletes or overwrites prior runs
 """
 
 from __future__ import annotations
+
+import os
 
 import argparse
 from collections import Counter
@@ -19,12 +20,14 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[1])))
-B0_DIR = Path(os.environ.get("CHS_ARCHIVE_ROOT", str(Path(__file__).resolve().parent))) / "b0_stage_b_exit_weight_control_v1"
+B0_DIR = Path(os.environ["CHS_ARCHIVE_ROOT"]) / "b0_stage_b_exit_weight_control_v1" if "CHS_ARCHIVE_ROOT" in os.environ else Path(__file__).resolve().parent
 B13_DIR = Path(os.environ.get("CHS_ARCHIVE_ROOT", str(Path(__file__).resolve().parent))) / "b1_b3_dev_extension_v1"
-VENV_PY = ROOT / ".venv/Scripts/python.exe"
+VENV_PY = (ROOT / ".venv/Scripts/python.exe") if (ROOT / ".venv/Scripts/python.exe").exists() else Path(sys.executable)
 
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
+if (ROOT / "third_party/VMAS").exists():
+    sys.path.insert(0, str(ROOT / "third_party/VMAS"))
 sys.path.insert(0, str(HERE))
 
 from common_eval import (  # noqa: E402
@@ -102,7 +105,7 @@ def locked_script_paths() -> dict[str, Path]:
     return {
         "protocol_md": HERE / "PROTOCOL.md",
         "common_eval_py": HERE / "common_eval.py",
-        "run_holdout_py": HERE / "run_holdout.py",
+        "run_holdout_py": HERE / "run_unseen_holdout.py",
         "b0_run_serial_control_py": B0_DIR / "run_serial_control.py",
     }
 
@@ -112,7 +115,15 @@ def write_input_lock() -> dict:
 
     if LOCK_PATH.exists():
         raise FileExistsError(f"Refusing to overwrite existing precommitted lock: {LOCK_PATH}")
-    verify()
+    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
+    if is_standalone_release(ROOT):
+        verify_release_manifest(ROOT)
+    else:
+        from release_runtime import is_standalone_release, verify_release_manifest
+        if is_standalone_release(ROOT):
+            verify_release_manifest(ROOT)
+        else:
+            verify()
     ws_hashes = hashes()
     script_hashes = {k: sha256_file(p) for k, p in locked_script_paths().items()}
     payload = {
@@ -132,11 +143,23 @@ def write_input_lock() -> dict:
 
 
 def verify_input_lock() -> dict:
+    from release_runtime import is_standalone_release, verify_release_manifest
+    if is_standalone_release(ROOT):
+        verify_release_manifest(ROOT)
+        return {'schedule': build_schedule(), 'standalone_release': True}
     from research.native_24scene_mechanism_ablation_v1.common import hashes, verify
 
     assert LOCK_PATH.exists(), f"Missing precommitted lock file: {LOCK_PATH}"
     lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
-    verify()
+    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
+    if is_standalone_release(ROOT):
+        verify_release_manifest(ROOT)
+    else:
+        from release_runtime import is_standalone_release, verify_release_manifest
+        if is_standalone_release(ROOT):
+            verify_release_manifest(ROOT)
+        else:
+            verify()
     assert hashes() == lock["workspace_hashes"], "Workspace locked file hashes drifted!"
     cur_scripts = {k: sha256_file(p) for k, p in locked_script_paths().items()}
     assert cur_scripts == lock["script_sha256"], f"Script/protocol hashes drifted: {cur_scripts} vs {lock['script_sha256']}"
@@ -167,7 +190,7 @@ def run_driver() -> None:
             raise FileExistsError(f"Run directory already exists before launch: {run_dir}")
         cmd = [
             str(VENV_PY),
-            str(HERE / "run_holdout.py"),
+            str(HERE / "run_unseen_holdout.py"),
             "--worker",
             rname,
             str(job["index"]),

@@ -1,0 +1,80 @@
+{
+  "kind": "fixed_six_job_external_development_diagnostic",
+  "jobs": [
+    {
+      "id": "actor_seed22_off",
+      "actor": "actor_seed22",
+      "scene_seed": 10429173,
+      "fault_seed": 20429173,
+      "DASR_enabled": false,
+      "episodes": 48,
+      "horizon": 600
+    },
+    {
+      "id": "actor_seed22_on",
+      "actor": "actor_seed22",
+      "scene_seed": 10429173,
+      "fault_seed": 20429173,
+      "DASR_enabled": true,
+      "episodes": 48,
+      "horizon": 600
+    },
+    {
+      "id": "actor_seed33_off",
+      "actor": "actor_seed33",
+      "scene_seed": 10429273,
+      "fault_seed": 20429273,
+      "DASR_enabled": false,
+      "episodes": 48,
+      "horizon": 600
+    },
+    {
+      "id": "actor_seed33_on",
+      "actor": "actor_seed33",
+      "scene_seed": 10429273,
+      "fault_seed": 20429273,
+      "DASR_enabled": true,
+      "episodes": 48,
+      "horizon": 600
+    },
+    {
+      "id": "actor_seed11_off",
+      "actor": "actor_seed11",
+      "scene_seed": 10429373,
+      "fault_seed": 20429373,
+      "DASR_enabled": false,
+      "episodes": 48,
+      "horizon": 600
+    },
+    {
+      "id": "actor_seed11_on",
+      "actor": "actor_seed11",
+      "scene_seed": 10429373,
+      "fault_seed": 20429373,
+      "DASR_enabled": true,
+      "episodes": 48,
+      "horizon": 600
+    }
+  ],
+  "actors": [
+    {
+      "label": "actor_seed22",
+      "run": "results/seed_replication_v1/training/cc_mdfp_seed22",
+      "actor_sha256": "6e66f161f7dd9e93e925ee8425a14cd001fdb33cb5417b83c9d553dc44f461c0"
+    },
+    {
+      "label": "actor_seed33",
+      "run": "results/seed_replication_v1/training/cc_mdfp_seed33",
+      "actor_sha256": "564f33d95b4f2bc58d2d2ac338ad93dd198d6ec88b2775e0a3a8f5c65ae5c3d2"
+    },
+    {
+      "label": "actor_seed11",
+      "run": "results/reference_width_ablation_v2/training/cc_mdfp_seed11",
+      "actor_sha256": "8ce197bf0924be6c16f104fb71ccdad907d62a07b959872319c6593e9bd2b04e"
+    }
+  ],
+  "reference_solver": "research/mission_soft_restore_reference_v1/solver.py",
+  "fixed_jobs_before_outcomes": true,
+  "training_new": false,
+  "independent_confirmation": false
+}

@@ -19,7 +19,7 @@ corridor-handover-stack/
 │   ├── actor_seed22/final_actor.pt       # Frozen nominal policy checkpoint (SHA-256: 6e66f161f7dd9e93...)
 │   └── passage_gnn/8e2d2_4899.pt         # Official pretrained Passage-GNN checkpoint (SHA-256: 234c299087c098fa...)
 ├── data/                                 # Complete machine-readable episode/batch benchmark datasets (CSV & JSON)
-│   ├── DATA_DICTIONARY.md                # Column-by-column schema for all 14 CSV/JSON files
+│   ├── DATA_DICTIONARY.md                # Column-by-column schema for all 16 CSV/JSON files
 │   ├── dev_24scenes_episode_summary.csv
 │   ├── unseen_24scenes_episode_summary.csv
 │   ├── unseen_24scenes_14arms_full_benchmark.csv
@@ -33,7 +33,9 @@ corridor-handover-stack/
 │   ├── fig4_handover_and_stage_timing.csv
 │   ├── fig5_baselines_and_ablations.csv
 │   ├── fig6_panel_a_a2_ep0_trajectories.json
-│   └── fig6_asymmetric_24scenes_paired_summary.csv
+│   ├── fig6_asymmetric_24scenes_paired_summary.csv
+│   ├── interface_and_schedule_sensitivity_summary.csv
+│   └── interface_and_schedule_sensitivity_episodes.csv
 ├── protocols/                            # Precommitted SHA-256 input locks, seed schedules, and suite summaries
 ├── research/                             # Core three-layer control, handover, safety projection, and observer modules
 ├── scripts/                              # Suite runners, audited evaluators, and standalone metric verifier
@@ -43,7 +45,8 @@ corridor-handover-stack/
 │   ├── run_unseen_holdout.py             # Precommitted 24-scene unseen-seed holdout (`u0`--`u3`) driver
 │   ├── run_b3_timing_audit.py            # Counterbalanced 3x3 alternating timing audit on batch `b3`
 │   ├── run_14arms_baselines_ablations.py # 14-arm baseline (PD, ERC, Passage-GNN, MPPI) & ablation runner
-│   └── run_asymmetric_corridor_suite.py  # Zero-retuning 24-scene asymmetric offset corridor (`a0`--`a3`) runner
+│   ├── run_asymmetric_corridor_suite.py  # Zero-retuning 24-scene asymmetric offset corridor (`a0`--`a3`) runner
+│   └── run_interface_and_schedule_sensitivity.py # 44-run downstream-deferral, 2x2 Bridge factorial & schedule sensitivity runner
 └── src/tcfm_mappo/                       # VMAS heterogeneous fault channel, scenario definitions, and external adapters
 ```
 

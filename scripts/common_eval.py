@@ -30,9 +30,12 @@ from unittest.mock import patch
 import numpy as np
 
 ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[1])))
-B0_DIR = Path(os.environ.get("CHS_ARCHIVE_ROOT", str(Path(__file__).resolve().parent))) / "b0_stage_b_exit_weight_control_v1"
+B0_DIR = Path(os.environ["CHS_ARCHIVE_ROOT"]) / "b0_stage_b_exit_weight_control_v1" if "CHS_ARCHIVE_ROOT" in os.environ else Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(ROOT / "src"))
+if (ROOT / "third_party/VMAS").exists():
+    sys.path.insert(0, str(ROOT / "third_party/VMAS"))
 sys.path.insert(0, str(B0_DIR))
 
 from run_serial_control import ARM_CHOICES, make_raw_cost  # Locked V3 / gate cost function
@@ -277,10 +280,17 @@ def run_custom_job(
     from vmas.simulator.core import World
 
     assert arm_mode in ARM_CHOICES, f"Unexpected arm_mode: {arm_mode}"
-    verify()
+    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
+    if is_standalone_release(ROOT):
+        verify_release_manifest(ROOT)
+    else:
+        if is_standalone_release(ROOT):
+            verify_release_manifest(ROOT)
+        else:
+            verify()
     torch.set_num_threads(1)
     assert torch.cuda.device_count() == 1
-    assert read(NATIVE_HERE / f"preflight_gpu{gpu}.json")["passed"]
+    assert read(((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (NATIVE_HERE / f"preflight_gpu{gpu}.json")))))))))["passed"]
 
     job = dict(
         index=int(index),
@@ -296,7 +306,7 @@ def run_custom_job(
         raise FileExistsError(f"Refusing to overwrite existing run directory: {output}")
     output.mkdir(parents=True, exist_ok=False)
     (output / "source_reproduced").mkdir()
-    bootstrap = ROOT / "research/scenario_cvar_native_pilot_v1/native/runs/s15_m8/source_reproduced/tests.xml"
+    bootstrap = (ROOT / "protocols/tests_bootstrap.xml") if (ROOT / "protocols/tests_bootstrap.xml").exists() else (ROOT / "research/scenario_cvar_native_pilot_v1/native/runs/s15_m8/source_reproduced/tests.xml")
     shutil.copy2(bootstrap, output / "source_reproduced/tests.xml")
 
     specification = dict(
@@ -394,7 +404,8 @@ def run_custom_job(
         ), patch.object(
             external, "installed", installed
         ):
-            base.main("source_reproduced")
+            with standalone_runtime_context(ROOT):
+                base.main("source_reproduced")
         assert len(specs) == 1
         for k in ("actor", "scene_seed", "fault_seed", "episodes", "horizon"):
             assert specs[0][k] == specification[k]
@@ -415,7 +426,10 @@ def run_custom_job(
             projection_after_safety_filter=False,
             tail_plan_writeback=False,
         )
-        verify()
+        if is_standalone_release(ROOT):
+            verify_release_manifest(ROOT)
+        else:
+            verify()
     except BaseException as exc:
         result.update(error_type=type(exc).__name__, failure=traceback.format_exc(), actual_specifications=specs)
         raise

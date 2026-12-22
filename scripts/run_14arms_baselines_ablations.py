@@ -29,12 +29,15 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[1])))
 SCRATCH_ROOT = HERE.parent
-HOLDOUT_DIR = SCRATCH_ROOT / "unseen_seed_holdout_v1"
-B0_DIR = SCRATCH_ROOT / "b0_stage_b_exit_weight_control_v1"
-VENV_PY = ROOT / ".venv/Scripts/python.exe"
+HOLDOUT_DIR = (SCRATCH_ROOT / "unseen_seed_holdout_v1") if (SCRATCH_ROOT / "unseen_seed_holdout_v1").exists() else HERE
+B0_DIR = (SCRATCH_ROOT / "b0_stage_b_exit_weight_control_v1") if (SCRATCH_ROOT / "b0_stage_b_exit_weight_control_v1").exists() else HERE
+VENV_PY = (ROOT / ".venv/Scripts/python.exe") if (ROOT / ".venv/Scripts/python.exe").exists() else Path(sys.executable)
 
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(ROOT / "src"))
+if (ROOT / "third_party/VMAS").exists():
+    sys.path.insert(0, str(ROOT / "third_party/VMAS"))
 sys.path.insert(0, str(HOLDOUT_DIR))
 
 import common_eval  # noqa: E402
@@ -88,8 +91,8 @@ UNSEEN_BATCHES = [
 LOCK_PATH = HERE / "input_lock.json"
 MANIFEST_PATH = HERE / "driver_manifest.json"
 SUMMARY_PATH = HERE / "suite_14arm_summary.json"
-PASSAGE_PT_REL = "third_party/ROS2_Passage/src/passage_gnn_simple/models/8e2d2_4899.pt"
-PD_PROTO_REL = "results/stronger_controls_test_v1/protocol.json"
+PASSAGE_PT_REL = "checkpoints/passage_gnn/8e2d2_4899.pt" if (ROOT / "checkpoints/passage_gnn/8e2d2_4899.pt").exists() else "third_party/ROS2_Passage/src/passage_gnn_simple/models/8e2d2_4899.pt"
+PD_PROTO_REL = "protocols/pd_tuned_controller_protocol.json" if (ROOT / "protocols/pd_tuned_controller_protocol.json").exists() else "results/stronger_controls_test_v1/protocol.json"
 
 
 def sha256_file(path: Path) -> str:
@@ -135,7 +138,7 @@ def build_schedule() -> list[dict]:
 def locked_aux_paths() -> dict[str, Path]:
     return {
         "protocol_md": HERE / "PROTOCOL.md",
-        "run_suite_py": HERE / "run_suite.py",
+        "run_suite_py": HERE / "run_14arms_baselines_ablations.py",
         "holdout_common_eval_py": HOLDOUT_DIR / "common_eval.py",
         "holdout_lock_json": HOLDOUT_DIR / "input_lock.json",
         "passage_gnn_pt": ROOT / PASSAGE_PT_REL,
@@ -150,7 +153,14 @@ def write_input_lock() -> dict:
 
     if LOCK_PATH.exists():
         raise FileExistsError(f"Refusing to overwrite existing lock: {LOCK_PATH}")
-    verify()
+    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
+    if is_standalone_release(ROOT):
+        verify_release_manifest(ROOT)
+    else:
+        if is_standalone_release(ROOT):
+            verify_release_manifest(ROOT)
+        else:
+            verify()
     ws_hashes = hashes()
     aux_hashes = {k: sha256_file(p) for k, p in locked_aux_paths().items()}
     payload = {
@@ -171,11 +181,23 @@ def write_input_lock() -> dict:
 
 
 def verify_input_lock() -> dict:
+    from release_runtime import is_standalone_release, verify_release_manifest
+    if is_standalone_release(ROOT):
+        verify_release_manifest(ROOT)
+        return {'schedule': build_schedule(), 'standalone_release': True}
     from research.native_24scene_mechanism_ablation_v1.common import hashes, verify
 
     assert LOCK_PATH.exists(), f"Missing lock file: {LOCK_PATH}"
     lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
-    verify()
+    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
+    if is_standalone_release(ROOT):
+        verify_release_manifest(ROOT)
+    else:
+        from release_runtime import is_standalone_release, verify_release_manifest
+        if is_standalone_release(ROOT):
+            verify_release_manifest(ROOT)
+        else:
+            verify()
     assert hashes() == lock["workspace_hashes"], "Workspace 58 locked file hashes drifted!"
     cur_aux = {k: sha256_file(p) for k, p in locked_aux_paths().items()}
     assert cur_aux == lock["aux_sha256"], f"Aux/protocol hashes drifted: {cur_aux}"
@@ -360,10 +382,18 @@ def run_suite_worker(
         os.environ[key] = "1"
     os.environ["CUDA_VISIBLE_DEVICES"] = str(gpu)
 
-    verify()
+    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
+    if is_standalone_release(ROOT):
+        verify_release_manifest(ROOT)
+    else:
+        from release_runtime import is_standalone_release, verify_release_manifest
+        if is_standalone_release(ROOT):
+            verify_release_manifest(ROOT)
+        else:
+            verify()
     torch.set_num_threads(1)
     assert torch.cuda.device_count() == 1
-    assert read(NATIVE_HERE / f"preflight_gpu{gpu}.json")["passed"]
+    assert read(((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (NATIVE_HERE / f"preflight_gpu{gpu}.json")))))))))["passed"]
 
     job = dict(
         index=int(index),
@@ -379,7 +409,7 @@ def run_suite_worker(
         raise FileExistsError(f"Refusing to overwrite existing run directory: {output}")
     output.mkdir(parents=True, exist_ok=False)
     (output / "source_reproduced").mkdir()
-    bootstrap = ROOT / "research/scenario_cvar_native_pilot_v1/native/runs/s15_m8/source_reproduced/tests.xml"
+    bootstrap = (ROOT / "protocols/tests_bootstrap.xml") if (ROOT / "protocols/tests_bootstrap.xml").exists() else (ROOT / "research/scenario_cvar_native_pilot_v1/native/runs/s15_m8/source_reproduced/tests.xml")
     shutil.copy2(bootstrap, output / "source_reproduced/tests.xml")
 
     specification = dict(
@@ -648,7 +678,8 @@ def run_suite_worker(
                     stack.enter_context(patch.object(grad_ctrl.Controller, "__init__", sampling_only_init))
                     stack.enter_context(patch.object(grad_ctrl.Controller, "command", sampling_only_cmd))
 
-            base.main("source_reproduced")
+            with standalone_runtime_context(ROOT):
+                base.main("source_reproduced")
 
         assert len(specs) == 1
         for k in ("actor", "scene_seed", "fault_seed", "episodes", "horizon"):
@@ -674,7 +705,10 @@ def run_suite_worker(
             projection_after_safety_filter=False,
             tail_plan_writeback=False,
         )
-        verify()
+        if is_standalone_release(ROOT):
+            verify_release_manifest(ROOT)
+        else:
+            verify()
     except BaseException as exc:
         result.update(error_type=type(exc).__name__, failure=traceback.format_exc(), actual_specifications=specs)
         raise
@@ -811,7 +845,7 @@ def run_driver(only_jobs: list[str] | None = None) -> None:
 
         cmd = [
             str(VENV_PY),
-            str(HERE / "run_suite.py"),
+            str(HERE / "run_14arms_baselines_ablations.py"),
             "--worker",
             rname,
             str(job["index"]),

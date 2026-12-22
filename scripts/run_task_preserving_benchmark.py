@@ -1,0 +1,303 @@
+"""Evaluate CTSF when passage maneuvers are hidden from mission commands."""
+
+from __future__ import annotations
+
+import argparse
+from dataclasses import asdict, replace
+import json
+from pathlib import Path
+import sys
+import time
+
+import numpy as np
+import torch
+from torchrl.envs.utils import ExplorationType, set_exploration_type
+import vmas
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
+
+from scripts.diagnose_physical_terminal import policy_action
+from scripts.evaluate_online_terminal import RECOVERY
+from scripts.evaluate_physical_learning_safety import SAFETY, SCENE_FIELDS
+from scripts.run_architecture_ablation import arm_contract
+from scripts.run_dynamic_corridor_benchmark import DYNAMIC_CONFIG
+from scripts.run_erc_task_adapter import initial_contacts
+from scripts.run_physical_learning_probe import digest, write_json
+from scripts.run_stronger_controls import load_actor
+from tcfm_mappo.recovery import RecoveryControl
+from tcfm_mappo.task_preserving_dynamic import TaskPreservingDynamicScenario
+
+
+ARMS = ("full", "no_recovery", "hard_switch", "no_capacity_projection", "no_cbf")
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def reference_pd_action(scenario, config):
+    """Recovery tracks the same capacity-conditioned reference as the actor."""
+    positions = torch.stack([agent.state.pos for agent in scenario.world.agents], dim=1)
+    velocities = torch.stack([agent.state.vel for agent in scenario.world.agents], dim=1)
+    center = positions.mean(dim=1)
+    batch = torch.arange(scenario.world.batch_dim, device=scenario.world.device)
+    target = scenario.waypoint_positions[batch, scenario.stage]
+    force = (
+        config.position_gain * (target[:, None] - center[:, None])
+        + config.slot_gain * (
+            scenario.current_assigned_slots - (positions - center[:, None])
+        )
+        - config.damping * velocities
+    ).clamp(-1, 1)
+    canonical = scenario._to_corridor_frame(force).clamp(-1, 1)
+    return torch.cat(
+        (
+            canonical,
+            torch.zeros((*canonical.shape[:-1], 4), device=scenario.world.device),
+        ),
+        dim=-1,
+    )
+
+
+def evaluate(arm, policy, task_config, recovery_config, seed, episodes, horizon, output):
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    contract = arm_contract(arm)
+    scenario = TaskPreservingDynamicScenario(contract["reference_mode"])
+    config = dict(task_config)
+    config.pop("max_steps", None)
+    config.pop("reference_method", None)
+    config.update(SAFETY)
+    config.update(
+        DYNAMIC_CONFIG,
+        episode_mode="mission",
+        geometry_split="train",
+        task_sequence_split="passage",
+        safety_filter_mode=contract["safety_filter_mode"],
+        tracking_gain=0.0,
+    )
+    env = vmas.make_env(
+        scenario,
+        num_envs=episodes,
+        device="cpu",
+        seed=seed,
+        continuous_actions=True,
+        max_steps=horizon,
+        **config,
+    )
+    obs = env.reset()
+    recovery = RecoveryControl(recovery_config, episodes, "cpu")
+    initial = {key: getattr(scenario, key).numpy().copy() for key in SCENE_FIELDS}
+    initial.update(
+        initial_contacts=initial_contacts(scenario).numpy().copy(),
+        dynamic_start_width=scenario.dynamic_start_width.numpy().copy(),
+        dynamic_min_width=scenario.dynamic_min_width.numpy().copy(),
+        dynamic_close_start=scenario.dynamic_close_start.numpy().copy(),
+        initial_positions=torch.stack(
+            [agent.state.pos.clone() for agent in env.agents], dim=1
+        ).numpy(),
+    )
+    positions = [torch.stack([agent.state.pos.clone() for agent in env.agents], dim=1)]
+    keys = (
+        "stage", "stage_before", "reached", "complete", "contact",
+        "exact_error", "reference_error", "applied_force", "requested_force",
+        "corridor_width", "projection_alpha", "geometry_demand",
+        "safety_intervention", "safety_residual", "recovery_active",
+    )
+    samples = {key: [] for key in keys}
+    started = time.perf_counter()
+    policy.eval()
+    with torch.no_grad(), set_exploration_type(ExplorationType.DETERMINISTIC):
+        for _ in range(horizon):
+            center = torch.stack(
+                [agent.state.pos for agent in env.agents], dim=1
+            ).mean(1)
+            batch = torch.arange(episodes)
+            target = scenario.waypoint_positions[batch, scenario.stage]
+            distance = torch.linalg.vector_norm(target - center, dim=-1)
+            if contract["recovery"]:
+                recovery_active, _ = recovery.decide(
+                    scenario.step_count, scenario.stage, distance
+                )
+            else:
+                recovery_active = torch.zeros(episodes, dtype=torch.bool)
+            actor_action = policy_action(policy, obs, scenario)
+            fallback = reference_pd_action(scenario, recovery_config)
+            action = torch.where(
+                recovery_active[:, None, None], fallback, actor_action
+            )
+            stage_before = scenario.stage.clone()
+            obs, _, _, _ = env.step(list(action.unbind(1)))
+            positions.append(torch.stack(
+                [agent.state.pos.clone() for agent in env.agents], dim=1
+            ))
+            values = {
+                "stage": scenario.stage,
+                "stage_before": stage_before,
+                "reached": scenario.just_reached_waypoint,
+                "complete": scenario.episode_completed,
+                "contact": scenario.collision_count,
+                "exact_error": scenario.exact_task_error,
+                "reference_error": scenario.current_formation_error,
+                "applied_force": scenario.applied_world_force,
+                "requested_force": scenario.requested_world_force,
+                "corridor_width": scenario.corridor_width_batch,
+                "projection_alpha": scenario.projection_alpha,
+                "geometry_demand": scenario._geometry_column_weight(
+                    torch.stack(
+                        [agent.state.pos for agent in env.agents], dim=1
+                    ).mean(1)
+                ),
+                "safety_intervention": scenario.safety_filter_intervention,
+                "safety_residual": scenario.safety_filter_max_residual,
+                "recovery_active": recovery_active,
+            }
+            for key, value in values.items():
+                samples[key].append(value.clone())
+
+    arrays = {key: torch.stack(value, dim=1).numpy() for key, value in samples.items()}
+    arrays.update(initial)
+    arrays["positions"] = torch.stack(positions, dim=1).numpy()
+    if not all(np.isfinite(value).all() for value in arrays.values()):
+        raise RuntimeError("non-finite task-preserving trace")
+    done = arrays["complete"].any(1)
+    first = np.where(done, arrays["complete"].argmax(1) + 1, horizon)
+    active_steps = np.arange(horizon)[None] < first[:, None]
+    unsafe = ((arrays["contact"] > 0) & active_steps).any(1) | (
+        arrays["initial_contacts"] > 0
+    )
+    reached_counts = arrays["reached"].sum(1)
+    row = {
+        "arm": arm,
+        "seed": seed,
+        "episodes": episodes,
+        "complete": int(done.sum()),
+        "contact_free_complete": int((done & ~unsafe).sum()),
+        "contact_episodes": int(unsafe.sum()),
+        "reached_a": int((reached_counts >= 1).sum()),
+        "reached_b": int((reached_counts >= 2).sum()),
+        "mean_steps_capped": float(first.mean()),
+        "mean_integrated_force_squared": float(
+            (np.square(arrays["applied_force"]).sum((2, 3)) * active_steps)
+            .sum(1).mean() * scenario.world.dt
+        ),
+        "mean_recovery_steps": float(
+            (arrays["recovery_active"] & active_steps).sum(1).mean()
+        ),
+        "mean_projection_alpha": float(
+            (arrays["projection_alpha"] * active_steps).sum() / active_steps.sum()
+        ),
+        "mean_safety_intervention": float(
+            (arrays["safety_intervention"] * active_steps).sum() / active_steps.sum()
+        ),
+        "elapsed_seconds": time.perf_counter() - started,
+    }
+    label = f"task_preserving_{arm}_seed{seed}"
+    np.savez_compressed(output / f"{label}.npz", **arrays)
+    write_json(output / f"{label}.json", row)
+    print(json.dumps(row), flush=True)
+    return row
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--arm", choices=ARMS, required=True)
+    parser.add_argument("--actor-run", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--episodes", type=int, default=16)
+    parser.add_argument("--seeds", type=int, default=1)
+    parser.add_argument("--seed-base", type=int, default=636000)
+    parser.add_argument("--horizon", type=int, default=600)
+    parser.add_argument(
+        "--shared-protocol",
+        type=Path,
+        default=ROOT / "results/stronger_controls_test_v1/protocol.json",
+    )
+    args = parser.parse_args()
+    if min(args.episodes, args.seeds, args.horizon) < 1:
+        raise ValueError("episodes, seeds, and horizon must be positive")
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    torch.set_num_threads(1)
+    shared_path = args.shared_protocol.resolve()
+    shared = read(shared_path)
+    gains = shared["frozen_selection"]["selected"]["gains"]
+    recovery_config = replace(
+        RECOVERY,
+        position_gain=float(gains[0]),
+        slot_gain=float(gains[1]),
+        damping=float(gains[2]),
+    )
+    actor_run = args.actor_run.resolve()
+    actor_path = actor_run / "final_actor.pt"
+    actor_parent = read(actor_run / "protocol.json")
+    if actor_parent["arguments"].get("method", "cc_mdfp") != "cc_mdfp":
+        raise ValueError("actor-run must contain a CC-MDFP actor")
+    actor_hash = digest(actor_path)
+    experiment = load_actor(
+        "cc_mdfp", actor_parent, actor_path, output / "load_cc_mdfp"
+    )
+    sources = (
+        Path(__file__),
+        ROOT / "scripts/run_architecture_ablation.py",
+        ROOT / "scripts/run_dynamic_corridor_benchmark.py",
+        ROOT / "src/tcfm_mappo/task_preserving_dynamic.py",
+        ROOT / "src/tcfm_mappo/dynamic_corridor.py",
+        ROOT / "src/tcfm_mappo/physical_learning.py",
+        ROOT / "src/tcfm_mappo/scenario.py",
+        ROOT / "src/tcfm_mappo/recovery.py",
+    )
+    protocol = {
+        "kind": "preregistered_task_preserving_dynamic_pilot_or_test",
+        "arm": args.arm,
+        "contract": arm_contract(args.arm),
+        "mission_command": "A/B/C repeat one sampled wide formation; column is never a task label",
+        "recovery_reference": "current capacity-conditioned assigned slots",
+        "arguments": {
+            key: str(value) if isinstance(value, Path) else value
+            for key, value in (vars(args) | {"output": output}).items()
+        },
+        "scene_seeds": list(range(args.seed_base, args.seed_base + args.seeds)),
+        "dynamic_config": DYNAMIC_CONFIG,
+        "shared_safety": SAFETY,
+        "recovery": asdict(recovery_config),
+        "actor_training_seed": actor_parent["arguments"]["seed"],
+        "actor_sha256": actor_hash,
+        "shared_protocol_sha256": digest(shared_path),
+        "source_sha256": {
+            str(path.relative_to(ROOT)): digest(path) for path in sources
+        },
+        "selection_boundary": (
+            "No task, policy, capacity, switch, recovery, or safety parameter is "
+            "selected from these outcomes."
+        ),
+    }
+    write_json(output / "protocol.json", protocol)
+    rows = []
+    try:
+        for seed in protocol["scene_seeds"]:
+            rows.append(evaluate(
+                args.arm,
+                experiment.policy,
+                actor_parent["task"],
+                recovery_config,
+                seed,
+                args.episodes,
+                args.horizon,
+                output,
+            ))
+    finally:
+        experiment.close()
+    assert digest(actor_path) == actor_hash
+    assert all(
+        digest(path) == protocol["source_sha256"][str(path.relative_to(ROOT))]
+        for path in sources
+    )
+    write_json(output / "summary.json", {"rows": rows})
+
+
+if __name__ == "__main__":
+    main()

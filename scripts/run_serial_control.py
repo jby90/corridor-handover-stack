@@ -38,7 +38,10 @@ import numpy as np
 
 ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[1])))
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(ROOT / "src"))
+if (ROOT / "third_party/VMAS").exists():
+    sys.path.insert(0, str(ROOT / "third_party/VMAS"))
 
 SCRATCH_HERE = Path(__file__).resolve().parent
 SCRATCH_PREV = Path(os.environ.get("CHS_ARCHIVE_ROOT", str(Path(__file__).resolve().parent))) / "corridor_funnel_and_slack_smoke_v1"
@@ -163,7 +166,14 @@ def run_single_arm(index: int, arm_mode: str, gpu: int):
     from research.mission_external_reference_v1 import run_job as external
     from vmas.simulator.core import World
 
-    verify()
+    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
+    if is_standalone_release(ROOT):
+        verify_release_manifest(ROOT)
+    else:
+        if is_standalone_release(ROOT):
+            verify_release_manifest(ROOT)
+        else:
+            verify()
     torch.set_num_threads(1)
     assert torch.cuda.device_count() == 1
     ref_job = next(j for j in jobs() if j["index"] == index and j["mode"] == "point_proj")
@@ -175,14 +185,14 @@ def run_single_arm(index: int, arm_mode: str, gpu: int):
         fault_seed=ref_job["fault_seed"],
         name=f"b{index}_{arm_mode}",
     )
-    assert read(NATIVE_HERE / f"preflight_gpu{gpu}.json")["passed"]
+    assert read(((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (NATIVE_HERE / f"preflight_gpu{gpu}.json")))))))))["passed"]
 
     output = SCRATCH_HERE / "runs" / job["name"]
     if output.exists():
         raise FileExistsError(f"Refusing to overwrite existing run directory: {output}")
     output.mkdir(parents=True, exist_ok=False)
     (output / "source_reproduced").mkdir()
-    bootstrap = ROOT / "research/scenario_cvar_native_pilot_v1/native/runs/s15_m8/source_reproduced/tests.xml"
+    bootstrap = (ROOT / "protocols/tests_bootstrap.xml") if (ROOT / "protocols/tests_bootstrap.xml").exists() else (ROOT / "research/scenario_cvar_native_pilot_v1/native/runs/s15_m8/source_reproduced/tests.xml")
     shutil.copy2(bootstrap, output / "source_reproduced/tests.xml")
 
     specification = dict(
@@ -281,7 +291,8 @@ def run_single_arm(index: int, arm_mode: str, gpu: int):
         ), patch.object(
             external, "installed", installed
         ):
-            base.main("source_reproduced")
+            with standalone_runtime_context(ROOT):
+                base.main("source_reproduced")
         assert len(specs) == 1
         for k in ("actor", "scene_seed", "fault_seed", "episodes", "horizon"):
             assert specs[0][k] == specification[k]
@@ -302,7 +313,10 @@ def run_single_arm(index: int, arm_mode: str, gpu: int):
             projection_after_safety_filter=False,
             tail_plan_writeback=False,
         )
-        verify()
+        if is_standalone_release(ROOT):
+            verify_release_manifest(ROOT)
+        else:
+            verify()
     except BaseException as exc:
         result.update(error_type=type(exc).__name__, failure=traceback.format_exc(), actual_specifications=specs)
         raise
@@ -521,7 +535,15 @@ def main():
 
     from research.native_24scene_mechanism_ablation_v1.common import verify
 
-    verify()
+    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
+    if is_standalone_release(ROOT):
+        verify_release_manifest(ROOT)
+    else:
+        from release_runtime import is_standalone_release, verify_release_manifest
+        if is_standalone_release(ROOT):
+            verify_release_manifest(ROOT)
+        else:
+            verify()
     gpu = 0
     py = str(ROOT / ".venv/Scripts/python.exe")
     env = os.environ.copy()
@@ -551,7 +573,15 @@ def main():
                 print(log_path.read_text(encoding="utf-8")[-3000:], flush=True)
                 raise RuntimeError(f"{mode} failed with code {rc}")
 
-    verify()
+    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
+    if is_standalone_release(ROOT):
+        verify_release_manifest(ROOT)
+    else:
+        from release_runtime import is_standalone_release, verify_release_manifest
+        if is_standalone_release(ROOT):
+            verify_release_manifest(ROOT)
+        else:
+            verify()
     runs_dir = SCRATCH_HERE / "runs"
     summary = {
         mode: evaluate_run_detailed(runs_dir / f"b0_{mode}")

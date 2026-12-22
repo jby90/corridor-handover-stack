@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "physical_gpu": 0,
+  "GPU": "NVIDIA GeForce RTX 4090",
+  "raw_full48_two_plans_exact": true,
+  "gated_off_both_losses_commands_plans_rng_refinements_exact": true,
+  "reused_not_fresh": true,
+  "source": "research/native_headroom_check_v1/preflight_gpu0.json"
+}

@@ -1,0 +1,70 @@
+{
+  "kind": "locked_c3mr_contact_mitigation_powered_replication_v1",
+  "method_name": "C3MR-DASR",
+  "method": {
+    "trigger": {
+      "pair_threshold": 0.17,
+      "hold_steps": 5,
+      "stage_only": 1
+    },
+    "separation": {
+      "desired_distance": 0.2,
+      "stiffness": 10.0,
+      "damping": 1.0
+    },
+    "description": "Unchanged delay-aware policy-preserving zero-centroid separation residual with original CMR liveness recovery."
+  },
+  "actors": [
+    {
+      "label": "actor_seed22",
+      "run": "checkpoints/actor_seed22",
+      "actor_sha256": "6e66f161f7dd9e93e925ee8425a14cd001fdb33cb5417b83c9d553dc44f461c0"
+    }
+  ],
+  "condition": "dual_mixed",
+  "episodes_per_actor": 48,
+  "total_paired_episodes": 144,
+  "horizon": 600,
+  "scene_seed": 812971,
+  "fault_seed": 912971,
+  "lead_scale": 0.25,
+  "stress_profile": "fast_close",
+  "primary_endpoint": "Per-episode active contact-frame burden, baseline minus proposed.",
+  "primary_gate": {
+    "informative_baseline": "baseline must contain at least 30 active contact frames",
+    "completion": "proposed completion must not be below baseline",
+    "contact_incidence": "proposed contact-episode count must not exceed baseline",
+    "burden_effect": "total active contact frames must decrease by at least 50 percent",
+    "significance": "exact one-sided paired sign-flip p must be below 0.05",
+    "efficiency": "mean capped-step penalty must not exceed 10 percent"
+  },
+  "power_rationale": {
+    "prior_summary": "results/c3mr_contact_mitigation_prospective_v1/summary.json",
+    "prior_summary_sha256": "522fd0780758b72acb0b86423181e5abeb6a8c9921b2b66881c5217527864960",
+    "prior_nonzero_pairs": 9,
+    "prior_exact_p": 0.0703125,
+    "conditional_p_if_effect_pattern_repeated": 0.00897216796875,
+    "decision": "Double the prospective cohort size once; do not alter the method, endpoint, or gates and do not add further cohorts based on outcome."
+  },
+  "excluded_scene_seeds": [
+    762921,
+    772931,
+    782941,
+    792951,
+    802961
+  ],
+  "claim_boundary": "Contact mitigation under delayed heterogeneous faults, not collision avoidance or formal safety.",
+  "source_sha256": {
+    "scripts/run_c3mr_contact_mitigation_prospective.py": "a3d3089b9e1ea5bd47a60b37fb67e95e2cb2cf8c1f1ce568a2e4dd126cc8c7dd",
+    "src/tcfm_mappo/risk_triggered_supervisor.py": "a807452498d3de5c56791062e4ba9073e828efcfd95216fc77e3b6814e9f873e",
+    "scripts/run_task_preserving_cmr_pilot.py": "f7bf7416eb83e0f9553de7638a5a52408ad0ee3844761f1b6109b6fda0f6642f",
+    "src/tcfm_mappo/predictive_delay_safety.py": "4c35dae291d476d39a38afb1e3d57bbc952196b5902fc32686bcc7de30b4dc49",
+    "src/tcfm_mappo/delay_lead_ablation.py": "0933ce0aa279e362c23866b9339cc205ae6ece63774bad24a6d6007e920c88ba",
+    "src/tcfm_mappo/delay_lead_compensation.py": "3441a8f33af0ce9279e3250a05e6a183b0d7b6542b6754cab9bdefffc6841925",
+    "src/tcfm_mappo/delay_estimated_execution.py": "860d7c2952ffc8de2ea9d89f5e5e1e0d3ec774b86979370cfc6ced15cfff8f36",
+    "src/tcfm_mappo/delay_online_scenario.py": "f451878cd74aa22284bcdb7c71e5fadd7196130ecc23a363c236c995ca09872b",
+    "src/tcfm_mappo/delayed_capacity_belief.py": "43ef575e05f21fb0d5d6214774b113af99c7c0795f07179751ebc14cec3bad5e",
+    "src/tcfm_mappo/heterogeneous_execution.py": "901e2a0495847d7d63034bd7d5b1750ba94f975d64559a76760931a8d486a514"
+  },
+  "protocol_sha256": "34094a0dd06826438357c949494e6635d65eb5a1d419e4fd19b7109fe2a44131"
+}

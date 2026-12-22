@@ -1,0 +1,791 @@
+{
+  "complete": true,
+  "statuses": [
+    {
+      "id": "healthy_pd",
+      "job": {
+        "condition": "healthy",
+        "arm": "pd",
+        "samples": 128,
+        "temperature": 1.0
+      },
+      "terminal": true,
+      "successful": true,
+      "completed_A": true,
+      "frames": 30,
+      "elapsed_seconds": 1.0719976425170898
+    },
+    {
+      "id": "healthy_mppi_l1_k128",
+      "job": {
+        "condition": "healthy",
+        "arm": "mppi_l1_k128",
+        "samples": 128,
+        "temperature": 1.0
+      },
+      "terminal": true,
+      "successful": true,
+      "completed_A": false,
+      "frames": 240,
+      "elapsed_seconds": 15.088271379470825
+    },
+    {
+      "id": "healthy_mppi_l1_k1024",
+      "job": {
+        "condition": "healthy",
+        "arm": "mppi_l1_k1024",
+        "samples": 1024,
+        "temperature": 1.0
+      },
+      "terminal": true,
+      "successful": true,
+      "completed_A": false,
+      "frames": 240,
+      "elapsed_seconds": 15.085728883743286
+    },
+    {
+      "id": "healthy_mppi_l0.1_k128",
+      "job": {
+        "condition": "healthy",
+        "arm": "mppi_l0.1_k128",
+        "samples": 128,
+        "temperature": 0.1
+      },
+      "terminal": true,
+      "successful": true,
+      "completed_A": true,
+      "frames": 153,
+      "elapsed_seconds": 9.950835943222046
+    },
+    {
+      "id": "healthy_mppi_l0.1_k1024",
+      "job": {
+        "condition": "healthy",
+        "arm": "mppi_l0.1_k1024",
+        "samples": 1024,
+        "temperature": 0.1
+      },
+      "terminal": true,
+      "successful": true,
+      "completed_A": true,
+      "frames": 179,
+      "elapsed_seconds": 11.468310356140137
+    },
+    {
+      "id": "healthy_mppi_l0.01_k128",
+      "job": {
+        "condition": "healthy",
+        "arm": "mppi_l0.01_k128",
+        "samples": 128,
+        "temperature": 0.01
+      },
+      "terminal": true,
+      "successful": true,
+      "completed_A": true,
+      "frames": 41,
+      "elapsed_seconds": 2.8090741634368896
+    },
+    {
+      "id": "healthy_mppi_l0.01_k1024",
+      "job": {
+        "condition": "healthy",
+        "arm": "mppi_l0.01_k1024",
+        "samples": 1024,
+        "temperature": 0.01
+      },
+      "terminal": true,
+      "successful": true,
+      "completed_A": true,
+      "frames": 39,
+      "elapsed_seconds": 2.48752498626709
+    },
+    {
+      "id": "dual_mixed_pd",
+      "job": {
+        "condition": "dual_mixed",
+        "arm": "pd",
+        "samples": 128,
+        "temperature": 1.0
+      },
+      "terminal": true,
+      "successful": true,
+      "completed_A": true,
+      "frames": 65,
+      "elapsed_seconds": 2.3117525577545166
+    },
+    {
+      "id": "dual_mixed_mppi_l1_k128",
+      "job": {
+        "condition": "dual_mixed",
+        "arm": "mppi_l1_k128",
+        "samples": 128,
+        "temperature": 1.0
+      },
+      "terminal": true,
+      "successful": true,
+      "completed_A": false,
+      "frames": 240,
+      "elapsed_seconds": 17.11370539665222
+    },
+    {
+      "id": "dual_mixed_mppi_l1_k1024",
+      "job": {
+        "condition": "dual_mixed",
+        "arm": "mppi_l1_k1024",
+        "samples": 1024,
+        "temperature": 1.0
+      },
+      "terminal": true,
+      "successful": true,
+      "completed_A": false,
+      "frames": 240,
+      "elapsed_seconds": 15.857870817184448
+    },
+    {
+      "id": "dual_mixed_mppi_l0.1_k128",
+      "job": {
+        "condition": "dual_mixed",
+        "arm": "mppi_l0.1_k128",
+        "samples": 128,
+        "temperature": 0.1
+      },
+      "terminal": true,
+      "successful": true,
+      "completed_A": false,
+      "frames": 240,
+      "elapsed_seconds": 13.78764533996582
+    },
+    {
+      "id": "dual_mixed_mppi_l0.1_k1024",
+      "job": {
+        "condition": "dual_mixed",
+        "arm": "mppi_l0.1_k1024",
+        "samples": 1024,
+        "temperature": 0.1
+      },
+      "terminal": true,
+      "successful": true,
+      "completed_A": false,
+      "frames": 240,
+      "elapsed_seconds": 14.439340353012085
+    },
+    {
+      "id": "dual_mixed_mppi_l0.01_k128",
+      "job": {
+        "condition": "dual_mixed",
+        "arm": "mppi_l0.01_k128",
+        "samples": 128,
+        "temperature": 0.01
+      },
+      "terminal": true,
+      "successful": true,
+      "completed_A": true,
+      "frames": 110,
+      "elapsed_seconds": 7.530390739440918
+    },
+    {
+      "id": "dual_mixed_mppi_l0.01_k1024",
+      "job": {
+        "condition": "dual_mixed",
+        "arm": "mppi_l0.01_k1024",
+        "samples": 1024,
+        "temperature": 0.01
+      },
+      "terminal": true,
+      "successful": true,
+      "completed_A": true,
+      "frames": 110,
+      "elapsed_seconds": 6.964474439620972
+    }
+  ],
+  "records": [
+    {
+      "id": "healthy_pd",
+      "job": {
+        "condition": "healthy",
+        "arm": "pd",
+        "samples": 128,
+        "temperature": 1.0
+      },
+      "complete": true,
+      "completed_A": true,
+      "frames": 30,
+      "capped_frames": 30,
+      "padded_geometry_contact_frames": 0,
+      "literal_overlap_frames": 0,
+      "force_active_frames": 0,
+      "initial_A_distance": 1.1016998291015625,
+      "final_distance": 0.15417955815792084,
+      "final_reference_error": 0.017603235319256783,
+      "waypoint_radius": 0.16,
+      "formation_tolerance": 0.16,
+      "command_change_square_sum": 8.025405439237227,
+      "mean_command_norm": {
+        "nominal": 1.0052490234375,
+        "proposed": 1.0052490234375,
+        "final": 1.0052490234375
+      },
+      "mean_sample_ESS": null,
+      "minimum_sample_ESS": null,
+      "mean_maximum_weight": null,
+      "maximum_update_reconstruction_error": null,
+      "elapsed_seconds": 1.0641922000795603,
+      "CMR": false,
+      "nominal": "frozen_selected_PD_not_actor",
+      "known_healthy_model_prior": true,
+      "scope": "single-team_A-calibration_not_full-mission",
+      "original_theory": false,
+      "goal_achieved": false
+    },
+    {
+      "id": "healthy_mppi_l1_k128",
+      "job": {
+        "condition": "healthy",
+        "arm": "mppi_l1_k128",
+        "samples": 128,
+        "temperature": 1.0
+      },
+      "complete": true,
+      "completed_A": false,
+      "frames": 240,
+      "capped_frames": 240,
+      "padded_geometry_contact_frames": 0,
+      "literal_overlap_frames": 0,
+      "force_active_frames": 0,
+      "initial_A_distance": 1.1016998291015625,
+      "final_distance": 0.606928825378418,
+      "final_reference_error": 0.17294812202453613,
+      "waypoint_radius": 0.16,
+      "formation_tolerance": 0.16,
+      "command_change_square_sum": 468.8849029397356,
+      "mean_command_norm": {
+        "nominal": 1.0120806694030762,
+        "proposed": 0.41013386845588684,
+        "final": 0.40699610114097595
+      },
+      "mean_sample_ESS": 1.3934859603643417,
+      "minimum_sample_ESS": 1.0,
+      "mean_maximum_weight": 0.8606864616274834,
+      "maximum_update_reconstruction_error": 1.7881393432617188e-07,
+      "elapsed_seconds": 15.084220899967477,
+      "CMR": false,
+      "nominal": "frozen_selected_PD_not_actor",
+      "known_healthy_model_prior": true,
+      "scope": "single-team_A-calibration_not_full-mission",
+      "original_theory": false,
+      "goal_achieved": false
+    },
+    {
+      "id": "healthy_mppi_l1_k1024",
+      "job": {
+        "condition": "healthy",
+        "arm": "mppi_l1_k1024",
+        "samples": 1024,
+        "temperature": 1.0
+      },
+      "complete": true,
+      "completed_A": false,
+      "frames": 240,
+      "capped_frames": 240,
+      "padded_geometry_contact_frames": 0,
+      "literal_overlap_frames": 0,
+      "force_active_frames": 0,
+      "initial_A_distance": 1.1016998291015625,
+      "final_distance": 0.8741061687469482,
+      "final_reference_error": 0.08517084270715714,
+      "waypoint_radius": 0.16,
+      "formation_tolerance": 0.16,
+      "command_change_square_sum": 320.8052301099037,
+      "mean_command_norm": {
+        "nominal": 1.02196204662323,
+        "proposed": 0.3364669680595398,
+        "final": 0.33400338888168335
+      },
+      "mean_sample_ESS": 1.5740652849276862,
+      "minimum_sample_ESS": 1.0,
+      "mean_maximum_weight": 0.826051963120699,
+      "maximum_update_reconstruction_error": 1.7881393432617188e-07,
+      "elapsed_seconds": 15.08201489993371,
+      "CMR": false,
+      "nominal": "frozen_selected_PD_not_actor",
+      "known_healthy_model_prior": true,
+      "scope": "single-team_A-calibration_not_full-mission",
+      "original_theory": false,
+      "goal_achieved": false
+    },
+    {
+      "id": "healthy_mppi_l0.1_k128",
+      "job": {
+        "condition": "healthy",
+        "arm": "mppi_l0.1_k128",
+        "samples": 128,
+        "temperature": 0.1
+      },
+      "complete": true,
+      "completed_A": true,
+      "frames": 153,
+      "capped_frames": 153,
+      "padded_geometry_contact_frames": 0,
+      "literal_overlap_frames": 0,
+      "force_active_frames": 0,
+      "initial_A_distance": 1.1016998291015625,
+      "final_distance": 0.15983973443508148,
+      "final_reference_error": 0.08027999103069305,
+      "waypoint_radius": 0.16,
+      "formation_tolerance": 0.16,
+      "command_change_square_sum": 326.4087955840632,
+      "mean_command_norm": {
+        "nominal": 0.9732337594032288,
+        "proposed": 0.4517933130264282,
+        "final": 0.44957777857780457
+      },
+      "mean_sample_ESS": 1.363053723098406,
+      "minimum_sample_ESS": 1.0,
+      "mean_maximum_weight": 0.8705107593068889,
+      "maximum_update_reconstruction_error": 1.1920928955078125e-07,
+      "elapsed_seconds": 9.947550100041553,
+      "CMR": false,
+      "nominal": "frozen_selected_PD_not_actor",
+      "known_healthy_model_prior": true,
+      "scope": "single-team_A-calibration_not_full-mission",
+      "original_theory": false,
+      "goal_achieved": false
+    },
+    {
+      "id": "healthy_mppi_l0.1_k1024",
+      "job": {
+        "condition": "healthy",
+        "arm": "mppi_l0.1_k1024",
+        "samples": 1024,
+        "temperature": 0.1
+      },
+      "complete": true,
+      "completed_A": true,
+      "frames": 179,
+      "capped_frames": 179,
+      "padded_geometry_contact_frames": 0,
+      "literal_overlap_frames": 0,
+      "force_active_frames": 0,
+      "initial_A_distance": 1.1016998291015625,
+      "final_distance": 0.15726745128631592,
+      "final_reference_error": 0.07533608376979828,
+      "waypoint_radius": 0.16,
+      "formation_tolerance": 0.16,
+      "command_change_square_sum": 247.69486942934472,
+      "mean_command_norm": {
+        "nominal": 0.9694584012031555,
+        "proposed": 0.36772283911705017,
+        "final": 0.36468416452407837
+      },
+      "mean_sample_ESS": 1.5813469107590574,
+      "minimum_sample_ESS": 1.0,
+      "mean_maximum_weight": 0.8188952061883564,
+      "maximum_update_reconstruction_error": 1.7881393432617188e-07,
+      "elapsed_seconds": 11.464606099994853,
+      "CMR": false,
+      "nominal": "frozen_selected_PD_not_actor",
+      "known_healthy_model_prior": true,
+      "scope": "single-team_A-calibration_not_full-mission",
+      "original_theory": false,
+      "goal_achieved": false
+    },
+    {
+      "id": "healthy_mppi_l0.01_k128",
+      "job": {
+        "condition": "healthy",
+        "arm": "mppi_l0.01_k128",
+        "samples": 128,
+        "temperature": 0.01
+      },
+      "complete": true,
+      "completed_A": true,
+      "frames": 41,
+      "capped_frames": 41,
+      "padded_geometry_contact_frames": 0,
+      "literal_overlap_frames": 0,
+      "force_active_frames": 0,
+      "initial_A_distance": 1.1016998291015625,
+      "final_distance": 0.15190444886684418,
+      "final_reference_error": 0.04628437012434006,
+      "waypoint_radius": 0.16,
+      "formation_tolerance": 0.16,
+      "command_change_square_sum": 110.95501651576923,
+      "mean_command_norm": {
+        "nominal": 0.9926497340202332,
+        "proposed": 0.8334274888038635,
+        "final": 0.8300802111625671
+      },
+      "mean_sample_ESS": 1.0740057898730766,
+      "minimum_sample_ESS": 1.0,
+      "mean_maximum_weight": 0.9681735940095855,
+      "maximum_update_reconstruction_error": 1.1920928955078125e-07,
+      "elapsed_seconds": 2.805088600027375,
+      "CMR": false,
+      "nominal": "frozen_selected_PD_not_actor",
+      "known_healthy_model_prior": true,
+      "scope": "single-team_A-calibration_not_full-mission",
+      "original_theory": false,
+      "goal_achieved": false
+    },
+    {
+      "id": "healthy_mppi_l0.01_k1024",
+      "job": {
+        "condition": "healthy",
+        "arm": "mppi_l0.01_k1024",
+        "samples": 1024,
+        "temperature": 0.01
+      },
+      "complete": true,
+      "completed_A": true,
+      "frames": 39,
+      "capped_frames": 39,
+      "padded_geometry_contact_frames": 0,
+      "literal_overlap_frames": 0,
+      "force_active_frames": 0,
+      "initial_A_distance": 1.1016998291015625,
+      "final_distance": 0.15771432220935822,
+      "final_reference_error": 0.051351357251405716,
+      "waypoint_radius": 0.16,
+      "formation_tolerance": 0.16,
+      "command_change_square_sum": 79.17312988447459,
+      "mean_command_norm": {
+        "nominal": 0.995619535446167,
+        "proposed": 0.8119599223136902,
+        "final": 0.8109545707702637
+      },
+      "mean_sample_ESS": 1.1656244840377417,
+      "minimum_sample_ESS": 1.0,
+      "mean_maximum_weight": 0.9363071979620518,
+      "maximum_update_reconstruction_error": 1.1920928955078125e-07,
+      "elapsed_seconds": 2.484308800077997,
+      "CMR": false,
+      "nominal": "frozen_selected_PD_not_actor",
+      "known_healthy_model_prior": true,
+      "scope": "single-team_A-calibration_not_full-mission",
+      "original_theory": false,
+      "goal_achieved": false
+    },
+    {
+      "id": "dual_mixed_pd",
+      "job": {
+        "condition": "dual_mixed",
+        "arm": "pd",
+        "samples": 128,
+        "temperature": 1.0
+      },
+      "complete": true,
+      "completed_A": true,
+      "frames": 65,
+      "capped_frames": 65,
+      "padded_geometry_contact_frames": 0,
+      "literal_overlap_frames": 0,
+      "force_active_frames": 0,
+      "initial_A_distance": 1.1016998291015625,
+      "final_distance": 0.007101823575794697,
+      "final_reference_error": 0.1619817018508911,
+      "waypoint_radius": 0.16,
+      "formation_tolerance": 0.16,
+      "command_change_square_sum": 10.31063657128394,
+      "mean_command_norm": {
+        "nominal": 0.7672147154808044,
+        "proposed": 0.7672147154808044,
+        "final": 0.7672027945518494
+      },
+      "mean_sample_ESS": null,
+      "minimum_sample_ESS": null,
+      "mean_maximum_weight": null,
+      "maximum_update_reconstruction_error": null,
+      "elapsed_seconds": 2.30852620000951,
+      "CMR": false,
+      "nominal": "frozen_selected_PD_not_actor",
+      "known_healthy_model_prior": false,
+      "scope": "single-team_A-calibration_not_full-mission",
+      "original_theory": false,
+      "goal_achieved": false
+    },
+    {
+      "id": "dual_mixed_mppi_l1_k128",
+      "job": {
+        "condition": "dual_mixed",
+        "arm": "mppi_l1_k128",
+        "samples": 128,
+        "temperature": 1.0
+      },
+      "complete": true,
+      "completed_A": false,
+      "frames": 240,
+      "capped_frames": 240,
+      "padded_geometry_contact_frames": 0,
+      "literal_overlap_frames": 0,
+      "force_active_frames": 0,
+      "initial_A_distance": 1.1016998291015625,
+      "final_distance": 0.8614642024040222,
+      "final_reference_error": 0.11702559143304825,
+      "waypoint_radius": 0.16,
+      "formation_tolerance": 0.16,
+      "command_change_square_sum": 546.3042179981118,
+      "mean_command_norm": {
+        "nominal": 1.2027480602264404,
+        "proposed": 0.43618500232696533,
+        "final": 0.43209436535835266
+      },
+      "mean_sample_ESS": 1.2620086466272673,
+      "minimum_sample_ESS": 1.0,
+      "mean_maximum_weight": 0.901195510973533,
+      "maximum_update_reconstruction_error": 2.384185791015625e-07,
+      "elapsed_seconds": 17.110492400010116,
+      "CMR": false,
+      "nominal": "frozen_selected_PD_not_actor",
+      "known_healthy_model_prior": false,
+      "scope": "single-team_A-calibration_not_full-mission",
+      "original_theory": false,
+      "goal_achieved": false
+    },
+    {
+      "id": "dual_mixed_mppi_l1_k1024",
+      "job": {
+        "condition": "dual_mixed",
+        "arm": "mppi_l1_k1024",
+        "samples": 1024,
+        "temperature": 1.0
+      },
+      "complete": true,
+      "completed_A": false,
+      "frames": 240,
+      "capped_frames": 240,
+      "padded_geometry_contact_frames": 0,
+      "literal_overlap_frames": 0,
+      "force_active_frames": 0,
+      "initial_A_distance": 1.1016998291015625,
+      "final_distance": 0.8354335427284241,
+      "final_reference_error": 0.15798833966255188,
+      "waypoint_radius": 0.16,
+      "formation_tolerance": 0.16,
+      "command_change_square_sum": 309.805784673062,
+      "mean_command_norm": {
+        "nominal": 1.2172613143920898,
+        "proposed": 0.3344106674194336,
+        "final": 0.33201295137405396
+      },
+      "mean_sample_ESS": 1.590844705204169,
+      "minimum_sample_ESS": 1.0,
+      "mean_maximum_weight": 0.810091749082009,
+      "maximum_update_reconstruction_error": 1.7881393432617188e-07,
+      "elapsed_seconds": 15.854227100033313,
+      "CMR": false,
+      "nominal": "frozen_selected_PD_not_actor",
+      "known_healthy_model_prior": false,
+      "scope": "single-team_A-calibration_not_full-mission",
+      "original_theory": false,
+      "goal_achieved": false
+    },
+    {
+      "id": "dual_mixed_mppi_l0.1_k128",
+      "job": {
+        "condition": "dual_mixed",
+        "arm": "mppi_l0.1_k128",
+        "samples": 128,
+        "temperature": 0.1
+      },
+      "complete": true,
+      "completed_A": false,
+      "frames": 240,
+      "capped_frames": 240,
+      "padded_geometry_contact_frames": 0,
+      "literal_overlap_frames": 0,
+      "force_active_frames": 0,
+      "initial_A_distance": 1.1016998291015625,
+      "final_distance": 0.30209994316101074,
+      "final_reference_error": 0.2220098078250885,
+      "waypoint_radius": 0.16,
+      "formation_tolerance": 0.16,
+      "command_change_square_sum": 528.1201746721749,
+      "mean_command_norm": {
+        "nominal": 1.131282925605774,
+        "proposed": 0.43916118144989014,
+        "final": 0.4385191798210144
+      },
+      "mean_sample_ESS": 1.2778380672136942,
+      "minimum_sample_ESS": 1.0,
+      "mean_maximum_weight": 0.8959787346422672,
+      "maximum_update_reconstruction_error": 1.7881393432617188e-07,
+      "elapsed_seconds": 13.784381499979645,
+      "CMR": false,
+      "nominal": "frozen_selected_PD_not_actor",
+      "known_healthy_model_prior": false,
+      "scope": "single-team_A-calibration_not_full-mission",
+      "original_theory": false,
+      "goal_achieved": false
+    },
+    {
+      "id": "dual_mixed_mppi_l0.1_k1024",
+      "job": {
+        "condition": "dual_mixed",
+        "arm": "mppi_l0.1_k1024",
+        "samples": 1024,
+        "temperature": 0.1
+      },
+      "complete": true,
+      "completed_A": false,
+      "frames": 240,
+      "capped_frames": 240,
+      "padded_geometry_contact_frames": 0,
+      "literal_overlap_frames": 0,
+      "force_active_frames": 0,
+      "initial_A_distance": 1.1016998291015625,
+      "final_distance": 0.30242323875427246,
+      "final_reference_error": 0.27859437465667725,
+      "waypoint_radius": 0.16,
+      "formation_tolerance": 0.16,
+      "command_change_square_sum": 329.2860545066361,
+      "mean_command_norm": {
+        "nominal": 1.0862977504730225,
+        "proposed": 0.3607162535190582,
+        "final": 0.35868167877197266
+      },
+      "mean_sample_ESS": 1.5288046965996425,
+      "minimum_sample_ESS": 1.0,
+      "mean_maximum_weight": 0.8319066407779853,
+      "maximum_update_reconstruction_error": 1.7881393432617188e-07,
+      "elapsed_seconds": 14.436016199993901,
+      "CMR": false,
+      "nominal": "frozen_selected_PD_not_actor",
+      "known_healthy_model_prior": false,
+      "scope": "single-team_A-calibration_not_full-mission",
+      "original_theory": false,
+      "goal_achieved": false
+    },
+    {
+      "id": "dual_mixed_mppi_l0.01_k128",
+      "job": {
+        "condition": "dual_mixed",
+        "arm": "mppi_l0.01_k128",
+        "samples": 128,
+        "temperature": 0.01
+      },
+      "complete": true,
+      "completed_A": true,
+      "frames": 110,
+      "capped_frames": 110,
+      "padded_geometry_contact_frames": 0,
+      "literal_overlap_frames": 0,
+      "force_active_frames": 0,
+      "initial_A_distance": 1.1016998291015625,
+      "final_distance": 0.11338905245065689,
+      "final_reference_error": 0.1614917367696762,
+      "waypoint_radius": 0.16,
+      "formation_tolerance": 0.16,
+      "command_change_square_sum": 301.12115614848636,
+      "mean_command_norm": {
+        "nominal": 0.9235616326332092,
+        "proposed": 0.6253936886787415,
+        "final": 0.6235998272895813
+      },
+      "mean_sample_ESS": 1.0902446367523886,
+      "minimum_sample_ESS": 1.0,
+      "mean_maximum_weight": 0.9619209836829793,
+      "maximum_update_reconstruction_error": 1.1920928955078125e-07,
+      "elapsed_seconds": 7.526438800035976,
+      "CMR": false,
+      "nominal": "frozen_selected_PD_not_actor",
+      "known_healthy_model_prior": false,
+      "scope": "single-team_A-calibration_not_full-mission",
+      "original_theory": false,
+      "goal_achieved": false
+    },
+    {
+      "id": "dual_mixed_mppi_l0.01_k1024",
+      "job": {
+        "condition": "dual_mixed",
+        "arm": "mppi_l0.01_k1024",
+        "samples": 1024,
+        "temperature": 0.01
+      },
+      "complete": true,
+      "completed_A": true,
+      "frames": 110,
+      "capped_frames": 110,
+      "padded_geometry_contact_frames": 0,
+      "literal_overlap_frames": 0,
+      "force_active_frames": 0,
+      "initial_A_distance": 1.1016998291015625,
+      "final_distance": 0.11743993312120438,
+      "final_reference_error": 0.1593812108039856,
+      "waypoint_radius": 0.16,
+      "formation_tolerance": 0.16,
+      "command_change_square_sum": 187.02060364669197,
+      "mean_command_norm": {
+        "nominal": 0.9046584367752075,
+        "proposed": 0.5599326491355896,
+        "final": 0.5579012632369995
+      },
+      "mean_sample_ESS": 1.2675274935635654,
+      "minimum_sample_ESS": 1.0,
+      "mean_maximum_weight": 0.8970313746820796,
+      "maximum_update_reconstruction_error": 1.1920928955078125e-07,
+      "elapsed_seconds": 6.962047000066377,
+      "CMR": false,
+      "nominal": "frozen_selected_PD_not_actor",
+      "known_healthy_model_prior": false,
+      "scope": "single-team_A-calibration_not_full-mission",
+      "original_theory": false,
+      "goal_achieved": false
+    }
+  ],
+  "pairing": [
+    {
+      "condition": "healthy",
+      "successful_jobs": 7,
+      "all_saved_exogenous_fields_equal": true
+    },
+    {
+      "condition": "dual_mixed",
+      "successful_jobs": 7,
+      "all_saved_exogenous_fields_equal": true
+    }
+  ],
+  "all_jobs_successful": true,
+  "eligible": [
+    {
+      "arm": "mppi_l0.01_k1024",
+      "index": 5,
+      "sum_capped_frames": 149,
+      "command_change_square_sum": 266.1937335311666,
+      "config": {
+        "condition": "healthy",
+        "arm": "mppi_l0.01_k1024",
+        "samples": 1024,
+        "temperature": 0.01
+      }
+    },
+    {
+      "arm": "mppi_l0.01_k128",
+      "index": 4,
+      "sum_capped_frames": 151,
+      "command_change_square_sum": 412.0761726642556,
+      "config": {
+        "condition": "healthy",
+        "arm": "mppi_l0.01_k128",
+        "samples": 128,
+        "temperature": 0.01
+      }
+    }
+  ],
+  "selected": {
+    "arm": "mppi_l0.01_k1024",
+    "index": 5,
+    "sum_capped_frames": 149,
+    "command_change_square_sum": 266.1937335311666,
+    "config": {
+      "condition": "healthy",
+      "arm": "mppi_l0.01_k1024",
+      "samples": 1024,
+      "temperature": 0.01
+    }
+  },
+  "original_theory": false,
+  "goal_achieved": false,
+  "calibration_only": true,
+  "independent_confirmation": false,
+  "selected_is_not_yet_full_mission_strong_baseline": true
+}

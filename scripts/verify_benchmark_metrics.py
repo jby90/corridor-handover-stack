@@ -8,6 +8,7 @@ telemetry across:
   3. 14-arm baseline and component/handover ablation suite on frozen `u0`--`u3` scenes
   4. Precommitted zero-retuning asymmetric offset narrow-corridor suite (`a0`--`a3`, 24 scenes x 5 arms)
   5. Counterbalanced 3x3 `b3` repeated timing audit
+  6. 44-run follow-up downstream-interface, 2x2 handover-factorial, and schedule-sensitivity suite
 
 Runs in <1 second using only the Python standard library and NumPy.
 """
@@ -115,7 +116,21 @@ def main() -> None:
     assert sum(int(r["bridge_h20_triggered"]) for r in gate_asym) == 0
     assert round(float(np.mean([int(r["delta_C_arm_minus_v3_ungated"]) for r in gate_asym])), 2) == 23.92
 
-    # 5. Figure source tables & JSON snapshots check
+    # 5. Follow-up 44-run interface, 2x2 handover-factorial, and schedule-sensitivity suite
+    sens_sum = {(r["suite"], r["arm"]): r for r in load_csv("interface_and_schedule_sensitivity_summary.csv")}
+    sens_eps = load_csv("interface_and_schedule_sensitivity_episodes.csv")
+    assert len(sens_sum) == 16 and len(sens_eps) == 264
+    assert int(sens_sum[("unseen_24", "u_ferr_gate")]["h20_fallbacks"]) == 1
+    assert int(sens_sum[("unseen_24", "u_dlb_screen_defer")]["h20_fallbacks"]) == 1
+    assert int(sens_sum[("unseen_24", "u_h12_retry_defer")]["h20_fallbacks"]) == 0
+    assert float(sens_sum[("unseen_24", "v3_ungated_no_bridge")]["mean_C_capped"]) == 305.67
+    assert float(sens_sum[("unseen_24", "sched_hard_050")]["mean_C_capped"]) == 301.21
+    assert float(sens_sum[("unseen_24", "fixed_compromise_wt")]["mean_C_capped"]) == 297.58
+    assert int(sens_sum[("asymmetric_24", "v3_ungated_no_bridge")]["safe_completed_ABC"]) == 24
+    assert int(sens_sum[("asymmetric_24", "v3_exit_no_bridge")]["safe_completed_ABC"]) == 23
+    assert float(sens_sum[("asymmetric_24", "sched_x0_065")]["mean_C_capped"]) == 322.96
+
+    # 6. Figure source tables & JSON snapshots check
     snap = json.loads((DATA_DIR / "fig1_panel_c_u0_ep4_snapshots.json").read_text(encoding="utf-8"))
     assert "v3_ungated" in snap and "v3_b_exit_base" in snap
     assert round(float(snap["v3_ungated"]["robot5_x_corr_m"]), 6) == 0.429666
@@ -135,6 +150,7 @@ def main() -> None:
     print(f"  - Holdout Bridge saved (Gate vs. Ung)       : {bridge_raw['v3_ungated'] - bridge_raw['v3_b_exit_base']:.2f} s")
     print(f"  - Paired steps Gate - pd_point_proj (24/24) : {np.mean(deltas_vs_pd):.2f} steps (all 24 scenes < 0)")
     print(f"  - Asymmetric safe completions (PD-PP / PP / Ung / Gate): {asym_safe['pd_point_proj']}/24, {asym_safe['point_proj']}/24, {asym_safe['v3_ungated']}/24, {asym_safe['v3_b_exit_base']}/24")
+    print("  - Follow-up 44-run sensitivity datasets     : 16 suite rows & 264 episode rows verified")
 
 
 if __name__ == "__main__":

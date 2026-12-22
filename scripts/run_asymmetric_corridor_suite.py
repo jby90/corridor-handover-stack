@@ -34,12 +34,15 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[1])))
 SCRATCH_ROOT = HERE.parent
-HOLDOUT_DIR = SCRATCH_ROOT / "unseen_seed_holdout_v1"
-B0_DIR = SCRATCH_ROOT / "b0_stage_b_exit_weight_control_v1"
-VENV_PY = ROOT / ".venv/Scripts/python.exe"
+HOLDOUT_DIR = (SCRATCH_ROOT / "unseen_seed_holdout_v1") if (SCRATCH_ROOT / "unseen_seed_holdout_v1").exists() else HERE
+B0_DIR = (SCRATCH_ROOT / "b0_stage_b_exit_weight_control_v1") if (SCRATCH_ROOT / "b0_stage_b_exit_weight_control_v1").exists() else HERE
+VENV_PY = (ROOT / ".venv/Scripts/python.exe") if (ROOT / ".venv/Scripts/python.exe").exists() else Path(sys.executable)
 
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(ROOT / "src"))
+if (ROOT / "third_party/VMAS").exists():
+    sys.path.insert(0, str(ROOT / "third_party/VMAS"))
 sys.path.insert(0, str(HOLDOUT_DIR))
 sys.path.insert(0, str(B0_DIR))
 
@@ -49,7 +52,7 @@ from run_serial_control import make_raw_cost  # noqa: E402
 LOCK_PATH = HERE / "input_lock.json"
 MANIFEST_PATH = HERE / "driver_manifest.json"
 SUMMARY_PATH = HERE / "asymmetric_corridor_summary.json"
-PD_PROTO_REL = "results/stronger_controls_test_v1/protocol.json"
+PD_PROTO_REL = "protocols/pd_tuned_controller_protocol.json" if (ROOT / "protocols/pd_tuned_controller_protocol.json").exists() else "results/stronger_controls_test_v1/protocol.json"
 
 ASYM_PARAMS = {
     "lateral_offset_abs_range_m": [0.30, 0.42],
@@ -122,7 +125,7 @@ def build_schedule() -> list[dict]:
 def locked_aux_paths() -> dict[str, Path]:
     return {
         "protocol_md": HERE / "PROTOCOL.md",
-        "run_asymmetric_suite_py": HERE / "run_asymmetric_suite.py",
+        "run_asymmetric_suite_py": HERE / "run_asymmetric_corridor_suite.py",
         "b0_run_serial_control_py": B0_DIR / "run_serial_control.py",
         "holdout_common_eval_py": HOLDOUT_DIR / "common_eval.py",
         "pd_protocol_json": ROOT / PD_PROTO_REL,
@@ -132,7 +135,14 @@ def locked_aux_paths() -> dict[str, Path]:
 def create_input_lock() -> None:
     from research.native_24scene_mechanism_ablation_v1.common import verify, hashes
 
-    verify()
+    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
+    if is_standalone_release(ROOT):
+        verify_release_manifest(ROOT)
+    else:
+        if is_standalone_release(ROOT):
+            verify_release_manifest(ROOT)
+        else:
+            verify()
     ws_hashes = hashes()
     aux_hashes = {k: {"path": str(p), "sha256": sha256_file(p)} for k, p in locked_aux_paths().items()}
     payload = {
@@ -153,9 +163,21 @@ def create_input_lock() -> None:
 
 
 def verify_all_locks() -> dict:
+    from release_runtime import is_standalone_release, verify_release_manifest
+    if is_standalone_release(ROOT):
+        verify_release_manifest(ROOT)
+        return {'schedule': build_schedule(), 'standalone_release': True}
     from research.native_24scene_mechanism_ablation_v1.common import verify, hashes
 
-    verify()
+    from release_runtime import is_standalone_release, standalone_runtime_context, verify_release_manifest
+    if is_standalone_release(ROOT):
+        verify_release_manifest(ROOT)
+    else:
+        from release_runtime import is_standalone_release, verify_release_manifest
+        if is_standalone_release(ROOT):
+            verify_release_manifest(ROOT)
+        else:
+            verify()
     assert LOCK_PATH.exists(), f"Missing {LOCK_PATH}"
     lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
     ws_now = hashes()
@@ -384,14 +406,14 @@ def run_worker_job(batch: str, scene_seed: int, fault_seed: int, offset_seed: in
     verify_all_locks()
     torch.set_num_threads(1)
     assert torch.cuda.device_count() == 1, f"Expected 1 visible GPU, got {torch.cuda.device_count()}"
-    assert read(NATIVE_HERE / f"preflight_gpu{gpu}.json")["passed"]
+    assert read(((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (((ROOT / f"protocols/preflight_gpu{gpu}.json") if (ROOT / f"protocols/preflight_gpu{gpu}.json").exists() else (NATIVE_HERE / f"preflight_gpu{gpu}.json")))))))))["passed"]
 
     output = HERE / "runs" / run_name
     if output.exists():
         raise FileExistsError(f"Refusing to overwrite existing run directory: {output}")
     output.mkdir(parents=True, exist_ok=False)
     (output / "source_reproduced").mkdir()
-    bootstrap = ROOT / "research/scenario_cvar_native_pilot_v1/native/runs/s15_m8/source_reproduced/tests.xml"
+    bootstrap = (ROOT / "protocols/tests_bootstrap.xml") if (ROOT / "protocols/tests_bootstrap.xml").exists() else (ROOT / "research/scenario_cvar_native_pilot_v1/native/runs/s15_m8/source_reproduced/tests.xml")
     shutil.copy2(bootstrap, output / "source_reproduced/tests.xml")
 
     specification = dict(
@@ -637,7 +659,8 @@ def run_worker_job(batch: str, scene_seed: int, fault_seed: int, offset_seed: in
                 custom_raw_cost = make_raw_cost(arm_mode)
                 stack.enter_context(patch.object(RolloutModel, "raw_cost", custom_raw_cost))
 
-            base.main("source_reproduced")
+            with standalone_runtime_context(ROOT):
+                base.main("source_reproduced")
 
         assert len(specs) == 1
         for k in ("actor", "scene_seed", "fault_seed", "episodes", "horizon"):
@@ -703,7 +726,7 @@ def run_driver() -> None:
         verify_all_locks()
         cmd = [
             str(VENV_PY),
-            str(HERE / "run_asymmetric_suite.py"),
+            str(HERE / "run_asymmetric_corridor_suite.py"),
             "--worker",
             "--batch",
             item["batch"],
