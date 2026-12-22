@@ -313,7 +313,7 @@
     "scripts/run_unseen_holdout.py": "d1ae87204f02ea0bd80ed655250ba43b7884b245119ee820d8e312db9f843064",
     "scripts/run_width_ablation.py": "fdaf5f0e5396dd763239934209b473da97098df468b1161a5c7da7e6b498f20d",
     "scripts/smoke_counterfactual_clone.py": "a9f614b09724f614cf833aeb2d693d4936c3ebe161a64d8819e7063abd462364",
-    "scripts/verify_benchmark_metrics.py": "36cef0c39da0997db75fb14d547fb51ffa0a25eda015e116e9972cbb5eea6ec2",
+    "scripts/verify_benchmark_metrics.py": "92639ee8bdef58d9976b71effa94bff2dd2d919a2cb45753cff3296bcb6372e2",
     "scripts/width_reference_control.py": "49863041774bed1fd6ff1c8e95f9a5b00124840fa84f7dc4740adb91e4a793fb",
     "third_party/VMAS/vmas/__init__.py": "301c511dd24d220407b02756235c625c61aa0df396d3dd53e3380472e48bd68f",
     "third_party/VMAS/vmas/examples/__init__.py": "de3c3f426f3df6f4afa40a033cab7ecd185d8d7bd777053a749c93195b0a419b",

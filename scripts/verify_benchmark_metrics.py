@@ -38,11 +38,13 @@ def load_csv(name: str) -> list[dict[str, str]]:
 
 
 def main() -> None:
-    # 1. Full SHA-256 checkpoint verification
+    # 1. Full 64-character SHA-256 checkpoint verification against locked protocols
     actor_sha = hashlib.sha256((CKPT_DIR / "actor_seed22/final_actor.pt").read_bytes()).hexdigest()
     pgnn_sha = hashlib.sha256((CKPT_DIR / "passage_gnn/8e2d2_4899.pt").read_bytes()).hexdigest()
-    assert actor_sha == "6e66f161f7dd9e939e14163e64ff9205543e21fe61124f20ecbb2f53a47d646b", actor_sha
-    assert pgnn_sha == "234c299087c098fa85be2d8cc10d17be56368952e3a1ee38fb4ad70f4a6f333a", pgnn_sha
+    prim_proto = json.loads((REPO_ROOT / "protocols/c3mr_primary_protocol.json").read_text(encoding="utf-8"))
+    s14_lock = json.loads((REPO_ROOT / "protocols/sota_14arms_input_lock.json").read_text(encoding="utf-8"))
+    assert actor_sha == prim_proto["actors"][0]["actor_sha256"] and actor_sha.startswith("6e66f161f7dd9e93"), actor_sha
+    assert pgnn_sha == s14_lock["aux_sha256"]["passage_gnn_pt"] and pgnn_sha.startswith("234c299087c098fa"), pgnn_sha
 
     # 2. Development (b0..b3) & Unseen holdout (u0..u3) + Figure 2, 3, 4 cross-recomputation
     dev_rows = load_csv("dev_24scenes_episode_summary.csv")
