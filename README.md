@@ -56,12 +56,14 @@ corridor-handover-stack/
 
 ## Quick Bottom-Up Dataset & Checkpoint Verification (<1 s, No GPU Required)
 
-To verify both checkpoint full SHA-256 digests and recompute suite-level and figure-level benchmark tables bottom-up from the shipped episode-level and batch-timing CSVs (note: this verifies dataset/checkpoint integrity without running GPU closed-loop simulations):
+To verify both frozen checkpoint full 64-character SHA-256 digests and recompute every derived summary, batch-timing, spatial-profile, and figure table across all 17 files in `data/` bottom-up from the shipped episode- and batch-level CSVs:
 
 ```bash
 pip install numpy
 python scripts/verify_benchmark_metrics.py
 ```
+
+*Verification scope*: `verify_benchmark_metrics.py` audits checkpoint SHA-256 digests and cross-table mathematical/statistical consistency across all 17 shipped CSV/JSON benchmark files without launching GPU rollouts. Reproducing raw `.npz` per-frame trajectories, contact arrays, and solver traces from scratch requires running the closed-loop GPU simulation drivers below.
 
 ## Tested Platform & Closed-Loop Simulation Dependencies
 
@@ -74,14 +76,16 @@ pip install -r requirements.txt
 Each suite runner writes its run logs, manifests, summaries, and `.npz` traces into its own isolated directory under `outputs/<suite_name>/` (leaving tracked repository files untouched and verifying `protocols/RELEASE_MANIFEST.json` before and after every job):
 
 ```bash
-# Single-batch worker smoke example (e.g., 6 episodes x 600 steps of safety-filtered PD on asymmetric batch a0):
-python scripts/run_asymmetric_corridor_suite.py --worker --batch a0 --scene-seed 867531501 --fault-seed 967531501 --offset-seed 767531501 --arm-mode pd_point_proj --gpu 0 --run-name a0_pd_point_proj
+# Single-batch worker smoke example (6 episodes x 600 steps of safety-filtered PD on asymmetric batch a0;
+# uses distinct `--run-name smoke_a0_pd_point_proj` so it does not collide with full-suite `a0_pd_point_proj`):
+python scripts/run_asymmetric_corridor_suite.py --worker --batch a0 --scene-seed 867531501 --fault-seed 967531501 --offset-seed 767531501 --arm-mode pd_point_proj --gpu 0 --run-name smoke_a0_pd_point_proj
 
-# Full suite drivers (write to outputs/unseen_seed_holdout, outputs/b3_timing_audit, outputs/sota_14arms, outputs/asymmetric_corridor, outputs/interface_and_schedule_sensitivity):
+# Full suite drivers (write to outputs/b0_serial_control, outputs/unseen_seed_holdout, outputs/b3_timing_audit, outputs/sota_14arms, outputs/asymmetric_corridor, outputs/interface_and_schedule_sensitivity):
+python scripts/run_serial_control.py
 python scripts/run_unseen_holdout.py
 python scripts/run_b3_timing_audit.py
 python scripts/run_14arms_baselines_ablations.py
-python scripts/run_asymmetric_corridor_suite.py --run-all
+python scripts/run_asymmetric_corridor_suite.py --driver
 python scripts/run_interface_and_schedule_sensitivity.py --driver
 ```
 

@@ -33,7 +33,15 @@ B13_DIR = Path(
     r"<ARCHIVE_ROOT>\b1_b3_dev_extension_v1"
 )
 FROZEN_B3_PP = ROOT / "research/native_24scene_mechanism_ablation_v1/runs/b3_point_proj"
-VENV_PY = (ROOT / ".venv/Scripts/python.exe") if (ROOT / ".venv/Scripts/python.exe").exists() else Path(sys.executable)
+VENV_PY = (
+    Path(sys.executable)
+    if (ROOT / "protocols/RELEASE_MANIFEST.json").exists()
+    else (
+        (ROOT / ".venv/Scripts/python.exe")
+        if (ROOT / ".venv/Scripts/python.exe").exists()
+        else ((ROOT / ".venv/bin/python") if (ROOT / ".venv/bin/python").exists() else Path(sys.executable))
+    )
+)
 
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -270,7 +278,9 @@ def inspect_b3_v3_divergence(ung_root: Path, gate_root: Path) -> list[dict]:
     return rows
 
 
-def _stat_series(vals: list[float]) -> dict:
+def _stat_series(vals: list[float]) -> dict | None:
+    if not vals:
+        return None
     arr = np.asarray(vals, dtype=float)
     return {
         "n": len(vals),
@@ -320,6 +330,9 @@ def evaluate_b3_timing() -> dict:
                 ev["telemetry_summary"] = manifest["runs"][rname]["telemetry_summary"]
                 ev["execution_order_index"] = manifest["runs"][rname]["job"]["index"]
                 ev["slot_in_block"] = manifest["runs"][rname]["job"]["slot_in_block"]
+            else:
+                ev["subprocess_wall_seconds"] = None
+                ev["telemetry_summary"] = None
             ev["stage_100_buckets"] = bucket_100_stage_timings(rroot)
             repeats_eval[rkey][arm] = ev
 
@@ -354,39 +367,47 @@ def evaluate_b3_timing() -> dict:
         "residual_glue_seconds",
     )
     arm_summaries: dict[str, dict] = {}
-    if not has_hist_b13:
-        r0_original = {arm: dict(repeats_eval['r1'][arm]) for arm in ARM_CHOICES}
     for arm in ARM_CHOICES:
         r123_list = [repeats_eval[r][arm] for r in ("r1", "r2", "r3")]
-        all4_list = ([r0_original[arm]] + r123_list) if has_hist_b13 else r123_list
+        ref_ev = r0_original[arm] if has_hist_b13 else repeats_eval["r1"][arm]
+        all_list = ([r0_original[arm]] + r123_list) if has_hist_b13 else r123_list
         arm_summaries[arm] = {
+            "historical_r0_raw_npz_present": bool(has_hist_b13),
             "work_counters": {
-                "completed_episodes": r0_original[arm]["completed"],
-                "C_frames": r0_original[arm]["C_frames"],
-                "forward_only_calls": r0_original[arm]["engine"]["forward_only_calls"],
-                "gradient_calls": r0_original[arm]["engine"]["gradient_calls"],
-                "bridge_h12_event_count": r0_original[arm]["bridge_h12_event_count"],
-                "bridge_h20_count": r0_original[arm]["bridge_h20_count"],
-                "qp_triggered_frames_all600_per_run": [x["qp_triggered_frames_all600"] for x in all4_list],
-                "qp_solver_calls_all600_per_run": [x["qp_solver_calls_all600"] for x in all4_list],
-                "qp_total_iterations_all600_per_run": [x["qp_total_iterations_all600"] for x in all4_list],
+                "completed_episodes": ref_ev["completed"],
+                "C_frames": ref_ev["C_frames"],
+                "forward_only_calls": ref_ev["engine"]["forward_only_calls"],
+                "gradient_calls": ref_ev["engine"]["gradient_calls"],
+                "bridge_h12_event_count": ref_ev["bridge_h12_event_count"],
+                "bridge_h20_count": ref_ev["bridge_h20_count"],
+                "qp_triggered_frames_all600_per_run": [x["qp_triggered_frames_all600"] for x in all_list],
+                "qp_solver_calls_all600_per_run": [x["qp_solver_calls_all600"] for x in all_list],
+                "qp_total_iterations_all600_per_run": [x["qp_total_iterations_all600"] for x in all_list],
             },
-            "r0_original_preserved": {
-                k: round(float(r0_original[arm][k]), 4) for k in timing_keys
-            },
-            "r0_original_stage_100_buckets": r0_original[arm]["stage_100_buckets"],
+            "r0_original_preserved": (
+                {k: round(float(r0_original[arm][k]), 4) for k in timing_keys} if has_hist_b13 else None
+            ),
+            "r0_original_stage_100_buckets": (
+                r0_original[arm]["stage_100_buckets"] if has_hist_b13 else None
+            ),
             "stats_fresh_repeats_r1_r3": {
-                k: _stat_series([float(x[k]) for x in r123_list]) for k in timing_keys
+                k: _stat_series([float(x[k]) for x in r123_list if x.get(k) is not None]) for k in timing_keys
             },
-            "stats_all_4_runs_including_r0_original": {
-                k: _stat_series([float(x[k]) for x in all4_list]) for k in timing_keys
-            },
+            "stats_all_4_runs_including_r0_original": (
+                {k: _stat_series([float(x[k]) for x in all_list if x.get(k) is not None]) for k in timing_keys}
+                if has_hist_b13
+                else None
+            ),
             "per_repeat_telemetry_and_buckets": {
                 r: {
                     "execution_order_index": repeats_eval[r][arm].get("execution_order_index"),
                     "slot_in_block": repeats_eval[r][arm].get("slot_in_block"),
                     "elapsed_seconds": round(repeats_eval[r][arm]["elapsed_seconds"], 4),
-                    "subprocess_wall_seconds": round(repeats_eval[r][arm]["subprocess_wall_seconds"], 4),
+                    "subprocess_wall_seconds": (
+                        round(repeats_eval[r][arm]["subprocess_wall_seconds"], 4)
+                        if repeats_eval[r][arm].get("subprocess_wall_seconds") is not None
+                        else None
+                    ),
                     "frame_100_deltas_seconds": repeats_eval[r][arm]["frame_100_deltas_seconds"],
                     "stage_100_buckets": repeats_eval[r][arm]["stage_100_buckets"],
                     "telemetry_summary": repeats_eval[r][arm].get("telemetry_summary"),
@@ -442,7 +463,7 @@ def main():
             fault_seed=int(f_seed_s),
             arm_mode=arm_mode,
             gpu=int(gpu_s),
-            output_base_dir=HERE,
+            output_base_dir=OUT_DIR,
         )
         return
 

@@ -531,9 +531,20 @@ def main():
 
     verify_release_manifest(ROOT) if is_standalone_release(ROOT) else verify()
     gpu = 0
-    py = str(ROOT / ".venv/Scripts/python.exe")
+    py = (
+        sys.executable
+        if is_standalone_release(ROOT)
+        else (
+            str(ROOT / ".venv/Scripts/python.exe")
+            if (ROOT / ".venv/Scripts/python.exe").exists()
+            else (str(ROOT / ".venv/bin/python") if (ROOT / ".venv/bin/python").exists() else sys.executable)
+        )
+    )
     env = os.environ.copy()
-    env["PYTHONPATH"] = f"{ROOT};{ROOT / 'src'};{ROOT / 'third_party/VMAS'}"
+    py_parts = [str(ROOT), str(ROOT / "src"), str(ROOT / "third_party" / "VMAS")]
+    if env.get("PYTHONPATH"):
+        py_parts.append(env["PYTHONPATH"])
+    env["PYTHONPATH"] = os.pathsep.join(py_parts)
     env["OMP_NUM_THREADS"] = "1"
     env["MKL_NUM_THREADS"] = "1"
     env["OPENBLAS_NUM_THREADS"] = "1"

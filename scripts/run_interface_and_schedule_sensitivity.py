@@ -40,7 +40,15 @@ HOLDOUT_DIR = (ROOT / "outputs/unseen_seed_holdout") if (ROOT / "outputs/unseen_
 B0_DIR = (SCRATCH_ROOT / "b0_stage_b_exit_weight_control_v1") if (SCRATCH_ROOT / "b0_stage_b_exit_weight_control_v1").exists() else HERE
 SOTA_DIR = (ROOT / "outputs/sota_14arms") if (ROOT / "outputs/sota_14arms/runs").exists() else ((SCRATCH_ROOT / "sota_traditional_ablation_suite_v1") if (SCRATCH_ROOT / "sota_traditional_ablation_suite_v1").exists() else HERE)
 ASYM_DIR = (ROOT / "outputs/asymmetric_corridor") if (ROOT / "outputs/asymmetric_corridor/runs").exists() else ((SCRATCH_ROOT / "asymmetric_offset_corridor_v1") if (SCRATCH_ROOT / "asymmetric_offset_corridor_v1").exists() else HERE)
-VENV_PY = (ROOT / ".venv/Scripts/python.exe") if (ROOT / ".venv/Scripts/python.exe").exists() else Path(sys.executable)
+VENV_PY = (
+    Path(sys.executable)
+    if (ROOT / "protocols/RELEASE_MANIFEST.json").exists()
+    else (
+        (ROOT / ".venv/Scripts/python.exe")
+        if (ROOT / ".venv/Scripts/python.exe").exists()
+        else ((ROOT / ".venv/bin/python") if (ROOT / ".venv/bin/python").exists() else Path(sys.executable))
+    )
+)
 
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -988,11 +996,25 @@ def run_driver() -> None:
 
 def summarize_suite() -> dict:
     verify_input_lock()
+    holdout_out = Path(os.environ.get("CHS_HOLDOUT_OUT_DIR", str(ROOT / "outputs/unseen_seed_holdout")))
+    sota_out = Path(os.environ.get("CHS_SOTA14_OUT_DIR", str(ROOT / "outputs/sota_14arms")))
+    asym_out = Path(os.environ.get("CHS_ASYM_OUT_DIR", str(ROOT / "outputs/asymmetric_corridor")))
+
+    def _pick_complete_base(candidates: list[Path], batches: list[dict], probe_arm: str) -> Path | None:
+        for base in candidates:
+            if all((base / "runs" / f"{b['batch']}_{probe_arm}").exists() for b in batches):
+                return base
+        return None
+
+    holdout_ref_base = _pick_complete_base([holdout_out, HOLDOUT_DIR], UNSEEN_BATCHES, "v3_ungated_serial_gpu0")
+    sota_ref_base = _pick_complete_base([sota_out, SOTA_DIR], UNSEEN_BATCHES, "v3_exit_no_bridge")
+    asym_ref_base = _pick_complete_base([asym_out, ASYM_DIR], ASYM_SUITE_BATCHES, "v3_ungated_serial_gpu0")
+
     # Evaluate all 44 new runs + cross-check bit-identical pairing against sealed u0-u3 and a0-a3 anchors!
     for b in UNSEEN_BATCHES:
         bname = b["batch"]
-        anchor = HOLDOUT_DIR / "runs" / f"{bname}_v3_ungated_serial_gpu0"
-        cands = ([anchor] if anchor.exists() else []) + [
+        anchor = (holdout_ref_base / "runs" / f"{bname}_v3_ungated_serial_gpu0") if holdout_ref_base else None
+        cands = ([anchor] if (anchor and anchor.exists()) else []) + [
             OUT_DIR / "runs" / f"{bname}_{arm}"
             for arm in (BLOCK1_INTERFACE_ARMS + BLOCK2_SCHEDULE_ARMS)
         ]
@@ -1000,8 +1022,8 @@ def summarize_suite() -> dict:
 
     for b in ASYM_SUITE_BATCHES:
         bname = b["batch"]
-        anchor = ASYM_DIR / "runs" / f"{bname}_v3_ungated_serial_gpu0"
-        cands = ([anchor] if anchor.exists() else []) + [OUT_DIR / "runs" / f"{bname}_{arm}" for arm in BLOCK3_ASYM_ARMS]
+        anchor = (asym_ref_base / "runs" / f"{bname}_v3_ungated_serial_gpu0") if asym_ref_base else None
+        cands = ([anchor] if (anchor and anchor.exists()) else []) + [OUT_DIR / "runs" / f"{bname}_{arm}" for arm in BLOCK3_ASYM_ARMS]
         assert common_eval.verify_paired_inputs_across_runs(cands), f"Asymmetric pairing mismatch in {bname}"
 
     def _agg_arm(suite_name: str, batches: list[dict], arm: str, run_base: Path, gate_ref_steps: list[int], ung_ref_steps: list[int]) -> dict:
@@ -1089,17 +1111,17 @@ def summarize_suite() -> dict:
         }
 
     # Reference step vectors from sealed u0-u3 and a0-a3
-    if (HOLDOUT_DIR / "runs/u0_v3_b_exit_base_serial_gpu0").exists():
-        u_gate_steps = [c for b in UNSEEN_BATCHES for c in evaluate_sensitivity_run(HOLDOUT_DIR / "runs" / f"{b['batch']}_v3_b_exit_base_serial_gpu0")["capped_C_frames"]]
-        u_ung_steps = [c for b in UNSEEN_BATCHES for c in evaluate_sensitivity_run(HOLDOUT_DIR / "runs" / f"{b['batch']}_v3_ungated_serial_gpu0")["capped_C_frames"]]
+    if holdout_ref_base is not None:
+        u_gate_steps = [c for b in UNSEEN_BATCHES for c in evaluate_sensitivity_run(holdout_ref_base / "runs" / f"{b['batch']}_v3_b_exit_base_serial_gpu0")["capped_C_frames"]]
+        u_ung_steps = [c for b in UNSEEN_BATCHES for c in evaluate_sensitivity_run(holdout_ref_base / "runs" / f"{b['batch']}_v3_ungated_serial_gpu0")["capped_C_frames"]]
     else:
         u_rows = list(csv.DictReader((ROOT / "data/unseen_24scenes_episode_summary.csv").open("r", encoding="utf-8")))
         u_gate_steps = [int(r["C_step"]) for r in u_rows if r["arm"] == "v3_b_exit_base"]
         u_ung_steps = [int(r["C_step"]) for r in u_rows if r["arm"] == "v3_ungated"]
 
-    if (ASYM_DIR / "runs/a0_v3_b_exit_base_serial_gpu0").exists():
-        a_gate_steps = [c for b in ASYM_SUITE_BATCHES for c in evaluate_sensitivity_run(ASYM_DIR / "runs" / f"{b['batch']}_v3_b_exit_base_serial_gpu0")["capped_C_frames"]]
-        a_ung_steps = [c for b in ASYM_SUITE_BATCHES for c in evaluate_sensitivity_run(ASYM_DIR / "runs" / f"{b['batch']}_v3_ungated_serial_gpu0")["capped_C_frames"]]
+    if asym_ref_base is not None:
+        a_gate_steps = [c for b in ASYM_SUITE_BATCHES for c in evaluate_sensitivity_run(asym_ref_base / "runs" / f"{b['batch']}_v3_b_exit_base_serial_gpu0")["capped_C_frames"]]
+        a_ung_steps = [c for b in ASYM_SUITE_BATCHES for c in evaluate_sensitivity_run(asym_ref_base / "runs" / f"{b['batch']}_v3_ungated_serial_gpu0")["capped_C_frames"]]
     else:
         a_rows = list(csv.DictReader((ROOT / "data/asymmetric_24scenes_5arms_summary.csv").open("r", encoding="utf-8")))
         a_gate_steps = [int(r["C_step_capped"]) for r in a_rows if r["arm"] == "v3_b_exit_base"]
@@ -1114,21 +1136,21 @@ def summarize_suite() -> dict:
     }
 
     # Reference arms + new unseen arms
-    if (HOLDOUT_DIR / "runs/u0_v3_ungated_serial_gpu0").exists():
-        summary["unseen_24_arms"]["v3_ungated_serial_gpu0"] = _agg_arm("unseen_24", UNSEEN_BATCHES, "v3_ungated_serial_gpu0", HOLDOUT_DIR, u_gate_steps, u_ung_steps)
-        summary["unseen_24_arms"]["v3_b_exit_base_serial_gpu0"] = _agg_arm("unseen_24", UNSEEN_BATCHES, "v3_b_exit_base_serial_gpu0", HOLDOUT_DIR, u_gate_steps, u_ung_steps)
-    if (SOTA_DIR / "runs/u0_v3_exit_no_bridge").exists():
-        summary["unseen_24_arms"]["v3_exit_no_bridge"] = _agg_arm("unseen_24", UNSEEN_BATCHES, "v3_exit_no_bridge", SOTA_DIR, u_gate_steps, u_ung_steps)
+    if holdout_ref_base is not None:
+        summary["unseen_24_arms"]["v3_ungated_serial_gpu0"] = _agg_arm("unseen_24", UNSEEN_BATCHES, "v3_ungated_serial_gpu0", holdout_ref_base, u_gate_steps, u_ung_steps)
+        summary["unseen_24_arms"]["v3_b_exit_base_serial_gpu0"] = _agg_arm("unseen_24", UNSEEN_BATCHES, "v3_b_exit_base_serial_gpu0", holdout_ref_base, u_gate_steps, u_ung_steps)
+    if sota_ref_base is not None:
+        summary["unseen_24_arms"]["v3_exit_no_bridge"] = _agg_arm("unseen_24", UNSEEN_BATCHES, "v3_exit_no_bridge", sota_ref_base, u_gate_steps, u_ung_steps)
     for arm in BLOCK1_INTERFACE_ARMS + BLOCK2_SCHEDULE_ARMS:
-        summary["unseen_24_arms"][arm] = _agg_arm("unseen_24", UNSEEN_BATCHES, arm, HERE, u_gate_steps, u_ung_steps)
+        summary["unseen_24_arms"][arm] = _agg_arm("unseen_24", UNSEEN_BATCHES, arm, OUT_DIR, u_gate_steps, u_ung_steps)
 
     # Reference arms + new asymmetric arms
-    if (ASYM_DIR / "runs/a0_v3_ungated_serial_gpu0").exists():
-        summary["asymmetric_24_arms"]["v3_ungated_serial_gpu0"] = _agg_arm("asymmetric_24", ASYM_SUITE_BATCHES, "v3_ungated_serial_gpu0", ASYM_DIR, a_gate_steps, a_ung_steps)
-        summary["asymmetric_24_arms"]["v3_b_exit_base_serial_gpu0"] = _agg_arm("asymmetric_24", ASYM_SUITE_BATCHES, "v3_b_exit_base_serial_gpu0", ASYM_DIR, a_gate_steps, a_ung_steps)
+    if asym_ref_base is not None:
+        summary["asymmetric_24_arms"]["v3_ungated_serial_gpu0"] = _agg_arm("asymmetric_24", ASYM_SUITE_BATCHES, "v3_ungated_serial_gpu0", asym_ref_base, a_gate_steps, a_ung_steps)
+        summary["asymmetric_24_arms"]["v3_b_exit_base_serial_gpu0"] = _agg_arm("asymmetric_24", ASYM_SUITE_BATCHES, "v3_b_exit_base_serial_gpu0", asym_ref_base, a_gate_steps, a_ung_steps)
     for arm in BLOCK3_ASYM_ARMS:
         summary["asymmetric_24_arms"][arm] = _agg_arm(
-            "asymmetric_24", ASYM_SUITE_BATCHES, arm, HERE, a_gate_steps, a_ung_steps
+            "asymmetric_24", ASYM_SUITE_BATCHES, arm, OUT_DIR, a_gate_steps, a_ung_steps
         )
 
     SUMMARY_PATH.write_text(json.dumps(summary, indent=2), encoding="utf-8")

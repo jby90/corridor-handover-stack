@@ -28,7 +28,15 @@ B0_DIR = Path(
 B13_DIR = Path(
     r"<ARCHIVE_ROOT>\b1_b3_dev_extension_v1"
 )
-VENV_PY = (ROOT / ".venv/Scripts/python.exe") if (ROOT / ".venv/Scripts/python.exe").exists() else Path(sys.executable)
+VENV_PY = (
+    Path(sys.executable)
+    if (ROOT / "protocols/RELEASE_MANIFEST.json").exists()
+    else (
+        (ROOT / ".venv/Scripts/python.exe")
+        if (ROOT / ".venv/Scripts/python.exe").exists()
+        else ((ROOT / ".venv/bin/python") if (ROOT / ".venv/bin/python").exists() else Path(sys.executable))
+    )
+)
 
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -538,7 +546,7 @@ def main():
             fault_seed=int(f_seed_s),
             arm_mode=arm_mode,
             gpu=int(gpu_s),
-            output_base_dir=HERE,
+            output_base_dir=OUT_DIR,
         )
         return
 

@@ -14,6 +14,7 @@ import argparse
 from collections import Counter
 from contextlib import ExitStack, contextmanager
 import copy
+import csv
 from dataclasses import replace
 import hashlib
 import io
@@ -34,7 +35,15 @@ ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().pa
 SCRATCH_ROOT = HERE.parent
 HOLDOUT_DIR = (SCRATCH_ROOT / "unseen_seed_holdout_v1") if (SCRATCH_ROOT / "unseen_seed_holdout_v1").exists() else HERE
 B0_DIR = (SCRATCH_ROOT / "b0_stage_b_exit_weight_control_v1") if (SCRATCH_ROOT / "b0_stage_b_exit_weight_control_v1").exists() else HERE
-VENV_PY = (ROOT / ".venv/Scripts/python.exe") if (ROOT / ".venv/Scripts/python.exe").exists() else Path(sys.executable)
+VENV_PY = (
+    Path(sys.executable)
+    if (ROOT / "protocols/RELEASE_MANIFEST.json").exists()
+    else (
+        (ROOT / ".venv/Scripts/python.exe")
+        if (ROOT / ".venv/Scripts/python.exe").exists()
+        else ((ROOT / ".venv/bin/python") if (ROOT / ".venv/bin/python").exists() else Path(sys.executable))
+    )
+)
 
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -878,21 +887,121 @@ def resolve_run_root(batch: str, arm: str) -> Path:
     return OUT_DIR / "runs" / f"{batch}_{arm}"
 
 
+def _load_sealed_arm_from_shipped_csv(arm: str) -> dict:
+    short_arm = arm.replace("_serial_gpu0", "")
+    b14_rows = [
+        r
+        for r in csv.DictReader((ROOT / "data/unseen_24scenes_14arms_full_benchmark.csv").open("r", encoding="utf-8"))
+        if r["arm"] == arm
+    ]
+    uns_rows = [
+        r
+        for r in csv.DictReader((ROOT / "data/unseen_24scenes_episode_summary.csv").open("r", encoding="utf-8"))
+        if r["arm"] == short_arm
+    ]
+    tim_rows = [
+        r
+        for r in csv.DictReader((ROOT / "data/stage_timing_and_b3_audit_summary.csv").open("r", encoding="utf-8"))
+        if r["dataset_group"] == "unseen_24" and r["arm"] == short_arm
+    ]
+    assert len(b14_rows) == 24 and len(uns_rows) == 24 and len(tim_rows) == 4
+    cap_C_all = [int(r["C_step_capped"]) for r in b14_rows]
+    C_all = [int(r["C_step"]) if int(r["completed_ABC"]) else None for r in uns_rows]
+    A_all = [int(r["A_step"]) if r["A_step"] != "" else None for r in uns_rows]
+    B_att_all = [int(r["B_att_step"]) for r in uns_rows]
+    B_all = [int(r["B_step"]) if r["B_step"] != "" else None for r in uns_rows]
+    act_con_all = [int(r["active_contact_frames"]) for r in uns_rows]
+    all600_con_all = [int(r["all600_contact_frames"]) for r in uns_rows]
+    act_ov_all = [int(r["active_overlap_frames"]) for r in uns_rows]
+    all600_ov_all = [int(r["all600_overlap_frames"]) for r in uns_rows]
+    gaps_mm_all = [float(r["min_literal_gap_mm"]) for r in uns_rows]
+    ent_all = [int(r["entrance_occ_frames_stage1"]) for r in uns_rows]
+    ent_r_all = [int(r["entrance_occ_robot_frames_stage1"]) for r in uns_rows]
+    q_ferrs = [float(r["bridge_query_ferr"]) for r in uns_rows if r["bridge_query_ferr"] != ""]
+    completed = sum(int(r["completed_ABC"]) for r in b14_rows)
+    safe_completed = sum(int(r["safe_completed_ABC"]) for r in b14_rows)
+    return {
+        "arm": arm,
+        "source": "shipped_csv_fallback",
+        "total_scenes": 24,
+        "completed": int(completed),
+        "safe_completed": int(safe_completed),
+        "incomplete": int(24 - completed),
+        "upstream_rollouts_per_world_root": int(tim_rows[0]["upstream_nominal_rollouts_per_root"]),
+        "mean_A_completed": float(np.mean([x for x in A_all if x is not None])),
+        "mean_B_completed": float(np.mean([x for x in B_all if x is not None])),
+        "mean_C_completed_only": float(np.mean([x for x in C_all if x is not None])),
+        "mean_C_capped": float(np.mean(cap_C_all)),
+        "median_C_capped": float(np.median(cap_C_all)),
+        "capped_C_frames": cap_C_all,
+        "C_frames": C_all,
+        "A_frames": A_all,
+        "B_att_frames": B_att_all,
+        "B_frames": B_all,
+        "contact_scenes": int(sum(x > 0 for x in act_con_all)),
+        "contact_frames": int(sum(act_con_all)),
+        "contact_frames_per_scene": act_con_all,
+        "all600_contact_scenes": int(sum(x > 0 for x in all600_con_all)),
+        "all600_contact_frames": int(sum(all600_con_all)),
+        "all600_contact_frames_per_scene": all600_con_all,
+        "overlap_scenes": int(sum(x > 0 for x in act_ov_all)),
+        "overlap_frames": int(sum(act_ov_all)),
+        "overlap_frames_per_scene": act_ov_all,
+        "all600_overlap_scenes": int(sum(x > 0 for x in all600_ov_all)),
+        "all600_overlap_frames": int(sum(all600_ov_all)),
+        "all600_overlap_frames_per_scene": all600_ov_all,
+        "min_literal_gap_mm": float(min(gaps_mm_all)),
+        "min_literal_gap_mm_per_scene": gaps_mm_all,
+        "scenes_below_8mm": int(sum(g < 8.0 for g in gaps_mm_all)),
+        "entrance_occ_frames_total": int(sum(ent_all)),
+        "entrance_occ_rframes_total": int(sum(ent_r_all)),
+        "entrance_occ_frames_per_scene": ent_all,
+        "mean_query_time_bridge_ferr": float(np.mean(q_ferrs)) if q_ferrs else None,
+        "bridge_h12_event_count": int(sum(1 for r in uns_rows if r["bridge_h12_status"] != "")),
+        "bridge_h20_count": int(sum(int(r["bridge_h20_triggered"]) for r in uns_rows)),
+        "bridge_h12_reject_reasons": dict(
+            Counter(
+                r["bridge_h12_status"]
+                for r in uns_rows
+                if r["bridge_h12_status"] not in ("", "accepted", "accepted_nominal_only")
+            )
+        ),
+        "bridge_h12_query_seconds": float(sum(float(r["bridge_h12_query_s"]) for r in tim_rows)),
+        "bridge_h20_query_seconds": float(sum(float(r["bridge_h20_query_s"]) for r in tim_rows)),
+        "bridge_wall_seconds": float(sum(float(r["bridge_total_s"]) for r in tim_rows)),
+        "hard_osqp_calls_600": int(sum(int(r["hard_osqp_calls_600"]) for r in tim_rows)),
+        "hard_osqp_iters_600": int(sum(int(r["hard_osqp_iters_600"]) for r in tim_rows)),
+        "soft_lp_calls_600": int(sum(int(r["soft_lp_calls_600"]) for r in tim_rows)),
+        "soft_osqp_calls_600": int(sum(int(r["soft_osqp_calls_600"]) for r in tim_rows)),
+        "soft_osqp_iters_600": int(sum(int(r["soft_osqp_iters_600"]) for r in tim_rows)),
+        "total_osqp_calls_600": int(sum(int(r["total_osqp_calls_600"]) for r in tim_rows)),
+        "total_osqp_iters_600": int(sum(int(r["total_osqp_iters_600"]) for r in tim_rows)),
+        "qp_wall_seconds": float(sum(float(r["point_proj_total_s"]) for r in tim_rows)),
+        "upstream_planning_stage_seconds": float(sum(float(r["upstream_planning_s"]) for r in tim_rows)),
+        "world_step_seconds": None,
+        "residual_glue_seconds": None,
+        "elapsed_seconds": float(sum(float(r["internal_elapsed_s"]) for r in tim_rows)),
+        "subprocess_wall_seconds": float(sum(float(r["subprocess_wall_clock_s"]) for r in tim_rows)),
+    }
+
+
 def evaluate_all_14_arms() -> dict:
     verify_input_lock()
     hm_path = (HOLDOUT_OUT_DIR / "driver_manifest.json") if (HOLDOUT_OUT_DIR / "driver_manifest.json").exists() else (HOLDOUT_DIR / "driver_manifest.json")
     hold_manifest = json.loads(hm_path.read_text(encoding="utf-8")) if hm_path.exists() else {"runs": {}}
     new_manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8")) if MANIFEST_PATH.exists() else {"runs": {}}
+    has_sealed_npz = all(resolve_run_root(b["batch"], arm).exists() for b in UNSEEN_BATCHES for arm in SEALED_ARMS)
+    eval_arms = list(ALL_14_ARMS) if has_sealed_npz else [a for a in ALL_14_ARMS if a not in SEALED_ARMS]
 
     per_batch: dict[str, dict] = {}
     paired_checks: dict[str, bool] = {}
 
     for b in UNSEEN_BATCHES:
         bkey = b["batch"]
-        roots = [resolve_run_root(bkey, arm) for arm in ALL_14_ARMS]
+        roots = [resolve_run_root(bkey, arm) for arm in eval_arms]
         paired_checks[bkey] = common_eval.verify_paired_inputs_across_runs(roots)
         per_batch[bkey] = {}
-        for arm in ALL_14_ARMS:
+        for arm in eval_arms:
             rname = f"{bkey}_{arm}"
             ev = evaluate_run_with_full_solver_and_occ(resolve_run_root(bkey, arm))
             m_src = hold_manifest if arm in SEALED_ARMS else new_manifest
@@ -904,6 +1013,9 @@ def evaluate_all_14_arms() -> dict:
     all_labels = [f"{b['batch']}_ep{ep}" for b in UNSEEN_BATCHES for ep in range(6)]
 
     for arm in ALL_14_ARMS:
+        if (not has_sealed_npz) and (arm in SEALED_ARMS):
+            agg_24[arm] = _load_sealed_arm_from_shipped_csv(arm)
+            continue
         b_list = [per_batch[b["batch"]][arm] for b in UNSEEN_BATCHES]
         m_src = hold_manifest if arm in SEALED_ARMS else new_manifest
         sw_list = [

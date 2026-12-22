@@ -37,7 +37,15 @@ ROOT = Path(os.environ.get("CHS_WORKSPACE_ROOT", str(Path(__file__).resolve().pa
 SCRATCH_ROOT = HERE.parent
 HOLDOUT_DIR = (SCRATCH_ROOT / "unseen_seed_holdout_v1") if (SCRATCH_ROOT / "unseen_seed_holdout_v1").exists() else HERE
 B0_DIR = (SCRATCH_ROOT / "b0_stage_b_exit_weight_control_v1") if (SCRATCH_ROOT / "b0_stage_b_exit_weight_control_v1").exists() else HERE
-VENV_PY = (ROOT / ".venv/Scripts/python.exe") if (ROOT / ".venv/Scripts/python.exe").exists() else Path(sys.executable)
+VENV_PY = (
+    Path(sys.executable)
+    if (ROOT / "protocols/RELEASE_MANIFEST.json").exists()
+    else (
+        (ROOT / ".venv/Scripts/python.exe")
+        if (ROOT / ".venv/Scripts/python.exe").exists()
+        else ((ROOT / ".venv/bin/python") if (ROOT / ".venv/bin/python").exists() else Path(sys.executable))
+    )
+)
 
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -733,8 +741,16 @@ def run_driver() -> None:
             rname,
         ]
         print(f"[START {item['index'] + 1:02d}/20] {rname} ({item['phase']}) ...", flush=True)
+        sub_env = os.environ.copy()
+        py_parts = [str(ROOT), str(ROOT / "src"), str(ROOT / "third_party" / "VMAS")]
+        if sub_env.get("PYTHONPATH"):
+            py_parts.append(sub_env["PYTHONPATH"])
+        sub_env["PYTHONPATH"] = os.pathsep.join(py_parts)
+        sub_env["CUDA_VISIBLE_DEVICES"] = str(item["gpu"])
+        for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+            sub_env[k] = "1"
         t0 = perf_counter()
-        proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
+        proc = subprocess.run(cmd, cwd=str(ROOT), env=sub_env, capture_output=True, text=True)
         wall = perf_counter() - t0
         (OUT_DIR / "logs").mkdir(parents=True, exist_ok=True)
         (OUT_DIR / "logs" / f"{rname}.stdout.log").write_text(proc.stdout, encoding="utf-8")

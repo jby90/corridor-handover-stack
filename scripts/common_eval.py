@@ -212,6 +212,10 @@ def run_subprocess_with_telemetry(
     sample_interval_s: float = 5.0,
 ) -> dict:
     env = os.environ.copy()
+    py_parts = [str(ROOT), str(ROOT / "src"), str(ROOT / "third_party" / "VMAS")]
+    if env.get("PYTHONPATH"):
+        py_parts.append(env["PYTHONPATH"])
+    env["PYTHONPATH"] = os.pathsep.join(py_parts)
     env["CUDA_VISIBLE_DEVICES"] = str(gpu)
     for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
         env[k] = "1"
